@@ -131,6 +131,7 @@ td.r,th.r{text-align:right}
 .big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .today{background:linear-gradient(160deg,#2C2440,var(--card) 60%);border:1px solid #45386A;border-radius:18px;padding:14px;margin-bottom:12px}
 .efr{padding:8px 0;border-bottom:1px solid var(--line,#333)}.efr:last-of-type{border-bottom:0}.efr .t{display:flex;justify-content:space-between;gap:8px;font-size:14px}.efr .t span{color:var(--tx3);font-size:12px}.efd{display:flex;gap:4px;margin:5px 0}.efd i{flex:1;height:5px;border-radius:3px;background:var(--line,#333)}.efd i.on{background:var(--acc,#E0567A)}
+.card.tmb{border-color:#6B2E85;background:linear-gradient(160deg,#2E1840,var(--card) 70%)}.tmh{display:flex;justify-content:space-between;align-items:center}.tmh span{font-size:28px;font-weight:700}.tmb p{margin:6px 0;font-size:14px}.tmf{display:flex;justify-content:space-between;align-items:center;gap:8px}.tmf small{color:var(--tx3)}.ctm{flex:1;padding:8px;font-size:15px}.ctr{display:block;margin-top:4px;font-size:11px;color:#C9A8E0}
 .chx{position:sticky;top:0;float:right;z-index:3;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:18px;line-height:36px;text-align:center;margin:-4px -4px 0 8px}
 .chs{font-size:12px;font-weight:400;color:var(--tx3);margin-left:6px}.chat{max-height:52vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin:8px 0;padding:2px}
 .cb{max-width:86%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.4;text-align:left}.cb.u{align-self:flex-end;background:#3A3550;color:#ddd;border-bottom-right-radius:4px}
@@ -570,7 +571,7 @@ const DEFMSG={pools:{
   week_good:['Tydzień: wszystkie cele zrobione.'],week_mixed:['Tydzień: część celów zrobiona.'],week_weak:['Tydzień: nowy start.'],
   challenge:['Wyzwanie zaliczone.'],ejac_ruined:['Zapisano.'],ctrl_done:['Kontrola zaliczona.'],record:['Nowy rekord.'],unlock:['Zakup odblokowany: {nazwa}.'],skill_3:['Rozmiar swobodny.'],skill_4:['Rozmiar za mały.'],event_done:['Event zaliczony.'],fist_up:['Awans: {etap}.'],ladder_up:['Nowy rozmiar opanowany.'],advent:['Okienko otwarte.'],month_done:['Wyzwanie miesiąca zaliczone.'],trophy:['Trofeum miesiąca zdobyte.'],night:['Noc zapisana. Razem: {n}.'],draw_yes:['Wylosowano: dziś wolno.'],draw_no:['Wylosowano: dziś nie.'],ejac_plan:['Zgodnie z planem.'],ejac_off:['Poza planem — zapisane.'],
   streak_ext:['Seria: {seria} dni.'],streak_risk:['Seria {seria} dni czeka na dzisiejszy wpis.'],streak_freeze_used:['Zamrożenie uratowało serię.'],
-  level_up:['Poziom {poziom}.'],fist_done:['Sesja zapisana.'],m_ask:['Prośba wymaga czekania.'],c_hello:['Słucham.'],c_horny:['Rozumiem.'],c_cum:['Nie teraz.'],c_what:['Kontynuuj.'],c_use:['Dobrze.'],c_tell:['Później.'],c_punish:['Przyjęte.'],c_praise:['Dobrze.'],c_thanks:['Dobrze.'],c_doubt:['To w porządku. Możesz przerwać w każdej chwili.'],c_after:['To minie. Odpocznij.'],c_much:['Zrób przerwę bez kar.'],c_pain:['Przerwij. Odpocznij. Jeśli nie minie, idź do lekarza.'],c_what_pen:['Masz otwartą pokutę: {pokuta}.'],c_skip:['Pominięte. Zapamiętam.'],c_skip_pen:['Drugie pominięcie. Pokuta:'],m_wait:['Czekaj.'],m_hold:['Wytrzymałeś.'],m_broke:['Zakaz złamany.'],m_grant:['Zgoda.'],m_deny:['Odmowa.'],m_pen_assign:['Pokuta przydzielona.'],m_pen_done:['Pokuta wykonana.'],m_pen_fail:['Pokuta niewykonana.'],m_t1:['Napięcie rośnie.'],m_t2:['Napięcie wysokie.'],m_t3:['Napięcie bardzo wysokie.'],ord_gen:['Kontynuuj.'],ord_done:['Dobrze.'],ord_skip:['Pominięte.'],ord_skip_pen:['Za dużo pominięć.'],pr_hi:['Powyżej Twojej średniej: +{proc}%.'],pr_goal:['Cel zaliczony: {cel}.'],pr_new:['Nowy rozmiar: {rozmiar}.'],pr_edge:['{edg}× kontrola. Dobrze.'],pr_dfist:['Sesja z dwoma etapami.'],pr_dmulti:['Kilka rozmiarów w jednej sesji.'],pr_dlick:['Sesja zapisana.'],
+  level_up:['Poziom {poziom}.'],fist_done:['Sesja zapisana.'],m_ask:['Prośba wymaga czekania.'],c_hello:['Słucham.'],c_horny:['Rozumiem.'],c_cum:['Nie teraz.'],c_what:['Kontynuuj.'],c_use:['Dobrze.'],c_tell:['Później.'],c_punish:['Przyjęte.'],c_praise:['Dobrze.'],c_thanks:['Dobrze.'],c_doubt:['To w porządku. Możesz przerwać w każdej chwili.'],c_after:['To minie. Odpocznij.'],c_much:['Zrób przerwę bez kar.'],c_pain:['Przerwij. Odpocznij. Jeśli nie minie, idź do lekarza.'],c_what_pen:['Masz otwartą pokutę: {pokuta}.'],c_skip:['Pominięte. Zapamiętam.'],tm_done:['Czas minął. Zaliczone.'],tm_fail:['Niezaliczone.'],c_skip_pen:['Drugie pominięcie. Pokuta:'],m_wait:['Czekaj.'],m_hold:['Wytrzymałeś.'],m_broke:['Zakaz złamany.'],m_grant:['Zgoda.'],m_deny:['Odmowa.'],m_pen_assign:['Pokuta przydzielona.'],m_pen_done:['Pokuta wykonana.'],m_pen_fail:['Pokuta niewykonana.'],m_t1:['Napięcie rośnie.'],m_t2:['Napięcie wysokie.'],m_t3:['Napięcie bardzo wysokie.'],ord_gen:['Kontynuuj.'],ord_done:['Dobrze.'],ord_skip:['Pominięte.'],ord_skip_pen:['Za dużo pominięć.'],pr_hi:['Powyżej Twojej średniej: +{proc}%.'],pr_goal:['Cel zaliczony: {cel}.'],pr_new:['Nowy rozmiar: {rozmiar}.'],pr_edge:['{edg}× kontrola. Dobrze.'],pr_dfist:['Sesja z dwoma etapami.'],pr_dmulti:['Kilka rozmiarów w jednej sesji.'],pr_dlick:['Sesja zapisana.'],
   ct_back:['{dni} dni przerwy: {kat}.'],ct_lad:['{rozmiar} → {poziom}: brakuje {brak}.'],ct_ef:['{kat}: do kolejnego etapu brakuje: {sesje}.'],ct_up:['{kat}: +{proc}% dłużej niż miesiąc temu.'],ct_keep:['Seria: {seria} dni.'],badge:['Nowa odznaka: {nazwa}.']
 }};
 const MILESTONES=[3,5,7,10,14,21,30,45,60,90,120,180,270,365];
@@ -662,6 +663,7 @@ function checks(){
   const ms=MILESTONES.filter(m=>st.streak>=m).pop()||0,mk=(st.lastE||S.created)+':'+ms;
   if(ms&&S.seen.ms!==mk){q.push([pick(['streak_'+ms,'streak'],{dni:st.streak}),null]);S.seen.ms=mk;}
   for(const e of efDue())q.push(e);
+  if(S.master&&S.master.timer&&tmLeft()<=0)setTimeout(tmFinish,600);
   if(mOn())for(const p of penSweep()){if(p.st==='fail'){const np=S.master.pens.find(z=>z.id===p.next);q.push([mpick('m_pen_fail'),`Niewykonane: ${esc(penLine(p))} · −40 XP`+(np?`<br>Nowa pokuta: ⛓ ${esc(penLine(np))}`:'')]);}else q.push([mpick('m_pen_done'),`⛓ ${esc(penLine(p))} · +${p.src==='task'?80:60} XP`]);}
   save();
   const run=()=>{const t=q.shift();if(t)showMsg(t[0],{sub:t[1],then:run});else celebrate();};run();
@@ -1096,8 +1098,8 @@ function computeGame0(now=Date.now()){
   let mHold=0,mNo=0,mPerm=0,mPen=0,mOrd=0;
   if(S.master){for(const a of S.master.asks){if(a.at>now)continue;if(a.res==='hold'){mHold++;add(a.at,40,'mhold');}else if(a.res==='no')mNo++;}
     for(const p of S.master.pens){if(p.st==='done'&&p.fin<=now){mPen++;add(p.fin,p.src==='task'?80:60,'pen');}else if(p.st==='fail'&&p.fin<=now)add(p.fin,-40,'penf');}}
-  for(const s of S.sessions)for(const o of (s.orders||[]))if(o.r==='d'&&o.at<=now){mOrd++;add(o.at,10,'ord');}
-  if(S.master){const pd={};for(const at of (S.master.chatDone||[])){if(at>now)continue;const k=dayKey(at);pd[k]=(pd[k]||0)+1;if(pd[k]<=10){mOrd++;add(at,10,'ord');}}}
+  for(const s of S.sessions)for(const o of (s.orders||[]))if(o.r==='d'&&o.at<=now){mOrd++;add(o.at,10+(o.t?Math.min(50,Math.round(o.t)):0),'ord');}
+  if(S.master){const pd={};for(const cd of (S.master.chatDone||[])){const at=typeof cd==='number'?cd:cd.at,tt=typeof cd==='number'?0:(cd.t||0);if(at>now)continue;const k=dayKey(at);pd[k]=(pd[k]||0)+1;if(pd[k]<=10||tt){mOrd++;add(at,10+(tt?Math.min(50,Math.round(tt)):0),'ord');}}}
   for(const e of S.events)if(e.perm&&e.at<=now){mPerm++;add(e.at,XPV.E||20,'E');}
   const xp=Math.round(log.reduce((a,x)=>a+x[1],0)),spent=S.streak.buys.length*300;let Lv=1;while(lvlReq(Lv+1)<=xp)Lv++;
   return{mHold,mNo,mPerm,mPen,mOrd,xp,spendable:xp-spent,todayRest,maxF:MAXF,level:Lv,from:lvlReq(Lv),to:lvlReq(Lv+1),streak,best,todayDone,freezes,used,hist,ao,big,d:dn,pHours:pH,r,e:E.length,bestNoE:Math.floor(bestNoE),perfectWeeks:pw,
@@ -1273,7 +1275,7 @@ function renderNow(){
   }
   {const dn=penSweep();for(const p of dn)if(p.st==='done')toast(`⛓ Pokuta wykonana: ${penLine(p)} · +${p.src==='task'?80:60} XP`);}
   if(S.master&&S.master.on&&S.master.breakUntil>Date.now())h+=`<div class="msg m2 mm"><small>⏸ przerwa od pana</small>Bez rozkazów i pokut do ${new Date(S.master.breakUntil).toLocaleString('pl-PL',{weekday:'short',hour:'2-digit',minute:'2-digit'})}. <button class="link" data-act="mback">wróć wcześniej</button></div>`;
-  h+=penCard()+masterLine()+todayCard(g)+tipCard()+seasonCard(g)+monthCard(g);
+  h+=tmBanner()+penCard()+masterLine()+todayCard(g)+tipCard()+seasonCard(g)+monthCard(g);
   h+='<div class="grid">';
   for(const c of CATS.filter(catOn)){
     const a=act.find(s=>s.cat===c&&!s.pauseAt)||act.find(s=>s.cat===c);
@@ -1286,7 +1288,7 @@ function renderNow(){
   $('#view').innerHTML=h;updateLive();animateXP(g);
 }
 function updateLive(){
-  if(S){ordTick();document.querySelectorAll('[data-mwait]').forEach(el=>{const l=+el.dataset.mwait-Date.now();el.textContent=l>0?hms(l).slice(-5):'00:00';if(l<=0){const b=document.querySelector('[data-x="decide"]');if(b&&b.disabled){b.disabled=false;b.style.opacity=1;}}});}
+  if(S){tmTick();ordTick();document.querySelectorAll('[data-mwait]').forEach(el=>{const l=+el.dataset.mwait-Date.now();el.textContent=l>0?hms(l).slice(-5):'00:00';if(l<=0){const b=document.querySelector('[data-x="decide"]');if(b&&b.disabled){b.disabled=false;b.style.opacity=1;}}});}
   if(!S||tab!=='now')return;const now=Date.now();
   document.querySelectorAll('[data-start]').forEach(el=>{if(!el.dataset.frozen)el.textContent=hms(now-+el.dataset.start);});
   document.querySelectorAll('[data-pause]').forEach(el=>el.textContent=hms(now-+el.dataset.pause));
@@ -1494,7 +1496,7 @@ function renderSet(){
   h+=`<div class="sec">Dostęp</div><button class="setbtn" data-act="lock">Zablokuj teraz</button><button class="setbtn" data-act="chpin">Zmień PIN</button>${META.wFace?'<button class="setbtn" data-act="faceOff">🙂 Wyłącz Face ID</button>':'<button class="setbtn" data-act="faceOn">🙂 Włącz Face ID</button>'}<div class="info" style="margin:-2px 0 10px">Face ID tworzy klucz dostępu „dziennik” w aplikacji Hasła (iOS 18+). PIN działa zawsze jako zapasowy; licznik błędnych prób dotyczy tylko PIN-u.</div>`;
   h+=`<div class="sec">Kopia zapasowa</div><button class="setbtn" data-act="exp">Eksportuj zaszyfrowaną kopię</button><button class="setbtn" data-act="imp">Importuj kopię</button>`;
   h+=`<div class="sec">Strefa ryzyka</div><button class="setbtn danger" data-act="wipeAll">Usuń wszystkie dane</button>`;
-  h+=`<div class="info">Dane są tylko na tym urządzeniu, zaszyfrowane AES-256-GCM kluczem z PIN-u (PBKDF2, ${ITER.toLocaleString('pl-PL')} iteracji). Aplikacja nie ma dostępu do sieci. Wersja: v35.<br>Sesji: ${S.sessions.length} · zdarzeń: ${S.events.length} · przedmiotów: ${S.items.length}</div>`;
+  h+=`<div class="info">Dane są tylko na tym urządzeniu, zaszyfrowane AES-256-GCM kluczem z PIN-u (PBKDF2, ${ITER.toLocaleString('pl-PL')} iteracji). Aplikacja nie ma dostępu do sieci. Wersja: v36.<br>Sesji: ${S.sessions.length} · zdarzeń: ${S.events.length} · przedmiotów: ${S.items.length}</div>`;
   $('#view').innerHTML=h;
 }
 
@@ -1753,17 +1755,19 @@ function mAfterE(e,prev,then){if(!mOn()||e.kind==='milk'||e.perm||e.plan===true)
 /* --- rozkazy --- */
 const OGAP={rare:[15,25],mid:[7,13],often:[3,6]};
 function ordGap(s){const f=OGAP[S.master.freq]||OGAP.mid,long=['P','K','R'].includes(s.cat)?3:1;return (f[0]+Math.random()*(f[1]-f[0]))*long*6e4;}
-function ordTick(){if(!mOn()||S.master.freq==='off'||!document.getElementById('sheet').hidden||document.hidden)return;const now=Date.now();
+function ordTick(){if(!mOn()||S.master.timer||S.master.freq==='off'||!document.getElementById('sheet').hidden||document.hidden)return;const now=Date.now();
   for(const s of S.sessions){if(s.end||s.pauseAt||s.ordOff||!['D','F','P','R','M','K'].includes(s.cat))continue;
     if(!s.ordNext){s.ordNext=Math.max(now,s.start)+ordGap(s);save();continue;}
     if(now>=s.ordNext){s.ordNext=now+ordGap(s);save();ordShow(s);return;}}}
 function ordShow(s){const t=tension(),c=s.cat==='P'&&isBig(s)?'g':s.cat.toLowerCase(),pools=s.cat==='M'&&t>=50?['ord_m_hands','ord_m']:t>=60?['ord_'+c+'_hi','ord_'+c,'ord_gen']:['ord_'+c,'ord_gen'];
   const txt=mpick(pools);if(!txt)return;navigator.vibrate&&navigator.vibrate([80,60,80]);
+  const du=ordDur(txt);
   openSheet(()=>`<div class="grab"></div><h3>👑 Rozkaz · ${sym(s.cat,'s')}</h3><button class="big-msg${S.settings.discreet?' blur':''}" data-x="rev">${esc(txt)}</button>
-    <button class="save" data-x="od">Wykonane, panie · +10 XP</button><div class="row2"><button class="link" data-x="os">pomiń</button><button class="link danger" data-x="ox">stop</button></div>
+    ${du?`<button class="save" data-x="ot"${S.master.timer?' disabled style="opacity:.4"':''}>▶ Start licznika · ${dur(du.min*6e4)}</button>${du.cat?`<p class="hint">Zaliczy się tylko, jeśli przez cały czas trwa sesja ${esc(alias(du.cat))}.</p>`:''}`:`<button class="save" data-x="od">Wykonane, panie · +10 XP</button>`}<div class="row2"><button class="link" data-x="os">pomiń</button><button class="link danger" data-x="ox">stop</button></div>
     <p class="hint">„stop” wyłącza rozkazy w tej sesji, bez kary. Zawsze, gdy coś boli albo jest za dużo.</p>`,
   (x,v,r,b)=>{if(x==='rev'){b.classList.toggle('blur');return;}const o=(s.orders=s.orders||[]);
     if(x==='od'){o.push({at:Date.now(),r:'d'});save();closeSheet();render();toast(mpick('ord_done'));}
+    else if(x==='ot'){if(S.master.timer)return;closeSheet();tmStart({txt,min:du.min,cat:du.cat,sid:s.id,src:'ord'});}
     else if(x==='os'){o.push({at:Date.now(),r:'s'});const sk=o.filter(z=>z.r==='s').length;save();closeSheet();render();
       if(sk>=2&&!s.ordPen){s.ordPen=1;const p=assignPens(2,'skip')[0];save();showMsg(mpick('ord_skip_pen'),{icon:'cel_skull',btn:'Tak, panie',sub:'Pokuta: ⛓ '+esc(penLine(p))});}else toast(mpick('ord_skip'));}
     else if(x==='ox'){o.push({at:Date.now(),r:'x'});s.ordOff=true;save();closeSheet();render();toast('Rozkazy wyłączone w tej sesji.');}
@@ -1776,6 +1780,35 @@ function masterLine(){if(!mOn()||!S.settings.msgs)return '';const t=tension(),k=
   if(masterLine.k!==k){masterLine.k=k;masterLine.t=mpick('m_t'+tTier(t));}
   return masterLine.t?`<button class="msg m2 mm${S.settings.discreet?' blur':''}" data-act="chat"><small>👑 pan · napięcie ${t}% · <u>porozmawiaj ›</u></small>${esc(masterLine.t)}</button>`:'';}
 
+const NUMW={'jedną':1,'jedna':1,'jeden':1,'dwie':2,'dwa':2,'trzy':3,'cztery':4,'pięć':5,'sześć':6,'siedem':7,'osiem':8,'dziewięć':9,'dziesięć':10,'piętnaście':15,'dwadzieścia':20,'trzydzieści':30,'czterdzieści':40,'sześćdziesiąt':60};
+const PL='a-ząćęłńóśźż';
+const DURRE=new RegExp('(?<!['+PL+'])(?:(\\d+|'+Object.keys(NUMW).join('|')+')\\s+)?(sekund[aęy]?|minut[aęy]?|godzin[aęy]?)(?!['+PL+'])|(?<!['+PL+'])(\\d+)\\s*(h|min)(?!['+PL+'])|(?<!['+PL+'])(kwadrans)|(pół godziny)','gi');
+function ordDur(t){let best=0;DURRE.lastIndex=0;let m;const lt=t.toLowerCase();
+  while((m=DURRE.exec(lt))){let mins=0;if(m[5])mins=15;else if(m[6])mins=30;else if(m[3]){mins=m[4]==='h'?+m[3]*60:+m[3];}else{const q=m[1]?(/^\d+$/.test(m[1])?+m[1]:NUMW[m[1]]):1,u=m[2];
+      if(!q)continue;mins=u.startsWith('sek')?q/60:u.startsWith('godz')?q*60:q;}
+    const pre=lt.slice(Math.max(0,m.index-12),m.index);if(/(po|co|za)\s+$/.test(pre)&&!/nie wcześniej/.test(lt.slice(Math.max(0,m.index-30),m.index)))continue;
+    if(mins>best)best=mins;}
+  if(best<0.5)return null;
+  const cat=/zamień korek na dildo/.test(lt)?'D':/korek|korka|korkiem|zatkan|gk/.test(lt)?'P':/(^|[^a-ząćęłńóśźż])ring/.test(lt)?'R':/dildo|nadziew|ruchaj|ujeżdżaj/.test(lt)?'D':null;
+  return{min:Math.round(best*10)/10,cat:best>=10?cat:null};}
+/* ---------- licznik rozkazów ---------- */
+function tmCover(t){if(!t.cat)return 1;const a=t.start,b=t.start+t.min*6e4;let cov=0;
+  for(const s of S.sessions){if(s.cat!==t.cat)continue;const e=s.end||Date.now();const o=Math.min(b,e)-Math.max(a,s.start);if(o>0){let pz=0;for(const p of (s.pauses||[])){const po=Math.min(b,p[1]||Date.now(),e)-Math.max(a,p[0]);if(po>0)pz+=po;}if(s.pauseAt){const po=Math.min(b,Date.now())-Math.max(a,s.pauseAt);if(po>0)pz+=po;}cov+=o-pz;}}
+  return cov/(b-a);}
+function tmStart(o){if(S.master.timer)return toast('Trwa już inny licznik.');S.master.timer=Object.assign({id:uid(),start:Date.now()},o);save();render();toast(`⏱ Start: ${dur(o.min*6e4)}`);}
+function tmLeft(){const t=S.master&&S.master.timer;return t?t.start+t.min*6e4-Date.now():0;}
+function tmFinish(){const t=S.master.timer;if(!t||t.fin)return;t.fin=true;const cov=tmCover(t),ok=cov>=0.9;S.master.timer=null;
+  const m=t.src==='chat'?chatLog.find(z=>z.tid===t.id):null;
+  if(ok){const ss=t.sid&&S.sessions.find(z=>z.id===t.sid);if(ss)(ss.orders=ss.orders||[]).push({at:Date.now(),r:'d',t:t.min});else S.master.chatDone=(S.master.chatDone||[]).concat([{at:Date.now(),t:t.min}]).slice(-300);
+    if(m)m.done=true;save();render();navigator.vibrate&&navigator.vibrate([120,80,120]);if(gfxOn())confetti();
+    showMsg(mpick('tm_done'),{icon:'ic_time',btn:'Dziękuję, panie',sub:`⏱ ${dur(t.min*6e4)} · +${10+Math.min(50,Math.round(t.min))} XP`+(t.cat?` · ✓ ${esc(alias(t.cat))} potwierdzone`:'')});}
+  else{if(m)m.skip=true;save();render();showMsg(mpick('tm_fail'),{icon:'cel_skull',btn:'Tak, panie',sub:`Nie widzę sesji ${esc(alias(t.cat))} przez cały czas licznika (${Math.round(cov*100)}%). Rozkaz niezaliczony.`});}}
+function tmCancel(){const t=S.master.timer;if(!t)return;S.master.timer=null;const m=t.src==='chat'?chatLog.find(z=>z.tid===t.id):null;if(m)m.skip=true;save();render();toast(mpick('ord_skip'));}
+function tmTick(){const t=S.master&&S.master.timer;if(!t)return;const l=tmLeft();document.querySelectorAll('[data-tend]').forEach(el=>{el.textContent=l>0?hms(l).replace(/^00:/,''):'00:00';});
+  if(l<=0&&document.getElementById('sheet').hidden)tmFinish();}
+function tmBanner(){const t=S.master&&S.master.timer;if(!t)return '';const l=tmLeft();
+  return `<div class="card tmb"><div class="tmh"><b>⏱ Rozkaz w toku</b><span class="num" data-tend>${l>0?hms(l).replace(/^00:/,''):'00:00'}</span></div><p class="${S.settings.discreet?'blur':''}">${esc(t.txt)}</p>
+    <div class="tmf"><small>${t.cat?`wymaga trwającej sesji ${esc(alias(t.cat))}`:'zaliczy się po upływie czasu'}</small><button class="link danger" data-act="tmcancel">przerwij</button></div></div>`;}
 /* ---------- rozmowa z panem ---------- */
 const CTOP=[['horny','🔥','Jestem napalony, panie'],['cum','💦','Chcę się spuścić'],['what','👉','Co mam teraz robić?'],['use','⛓','Użyj mnie, panie'],['tell','🗣','Powiedz, co mi zrobisz'],
   ['punish','💀','Ukarz mnie'],['praise','👑','Pochwal mnie'],['thanks','🙏','Dziękuję, panie'],['doubt','💭','Mam wątpliwości'],['after','😶','Czuję się źle po wytrysku'],['much','⏸','Chyba przesadzam'],['pain','🩹','Boli / coś jest nie tak']];
@@ -1793,7 +1826,10 @@ function chatOpen(){if(!chatLog.length){chatSkips=0;chatPenGiven=false;const r=c
 function chatDraw(showAll){const last=chatLog[chatLog.length-1],nx=showAll||!last||!last.top||last.top==='hello'?CTOP.map(t=>t[0]):(CNEXT[last.top]||[]);
   const {c,s}=chatCtx(),t=tension();
   openSheet(()=>`<div class="grab"></div><button class="chx" data-x="close" aria-label="Zamknij">✕</button><h3>👑 Pan <small class="chs">${s?`${sym(s.cat,'xs')} ${esc(alias(s.cat))} · ${dur(wearMs(s))} · `:''}napięcie ${t}%</small></h3>
-    <div class="chat" id="chat">${chatLog.map((m,i)=>m.who==='u'?`<div class="cb u">${esc(m.txt)}</div>`:`<div class="cb p${m.calm?' calm':''}${S.settings.discreet?' blur':''}" data-x="rev">${m.calm?'<small>poza rolą</small>':''}${esc(m.txt)}${m.ord?(m.done?`<div class="cdone">✓ wykonane</div>`:m.skip?`<div class="cdone">pominięte</div>`:`<div class="cord"><button data-x="cdo" data-v="${i}">Wykonane, panie · +10 XP</button><button data-x="csk" data-v="${i}">pomiń</button></div>`):''}</div>`).join('')}</div>
+    <div class="chat" id="chat">${chatLog.map((m,i)=>m.who==='u'?`<div class="cb u">${esc(m.txt)}</div>`:`<div class="cb p${m.calm?' calm':''}${S.settings.discreet?' blur':''}" data-x="rev">${m.calm?'<small>poza rolą</small>':''}${esc(m.txt)}${m.ord?(m.done?`<div class="cdone">✓ wykonane</div>`:m.skip?`<div class="cdone">pominięte</div>`:(()=>{const du=ordDur(m.txt),run=S.master.timer&&S.master.timer.id===m.tid;
+      if(run)return `<div class="cord"><span class="ctm">⏱ <b data-tend>${hms(tmLeft()).replace(/^00:/,'')}</b></span><button data-x="ccan">przerwij</button></div>`;
+      if(du)return `<div class="cord"><button data-x="cst" data-v="${i}"${S.master.timer?' disabled style="opacity:.4"':''}>▶ Start · ${dur(du.min*6e4)}</button><button data-x="csk" data-v="${i}">pomiń</button></div>${du.cat?`<small class="ctr">wymaga trwającej sesji ${esc(alias(du.cat))}</small>`:''}`;
+      return `<div class="cord"><button data-x="cdo" data-v="${i}">Wykonane, panie · +10 XP</button><button data-x="csk" data-v="${i}">pomiń</button></div>`;})()):''}</div>`).join('')}</div>
     ${last&&last.top==='cum'?`<button class="save" data-x="cask" style="margin-top:6px">👑 Proś o pozwolenie</button>`:''}
     ${last&&(last.top==='much'||last.top==='pain')?`<div class="row2"><button class="link" data-x="cbreak">⏸ 2 dni przerwy bez kar</button>${s?`<button class="link" data-x="cstop">zakończ sesję</button>`:''}</div>`:''}
     <div class="ctops">${nx.map(k=>{const T=CTOP.find(z=>z[0]===k);return T?`<button class="chip" data-x="ct" data-v="${k}">${T[1]} ${T[2]}</button>`:''}).join('')}${showAll?'':`<button class="chip" data-x="call">więcej…</button>`}</div>`,
@@ -1805,6 +1841,8 @@ function chatDraw(showAll){const last=chatLog[chatLog.length-1],nx=showAll||!las
         if(chatSkips>=2&&!chatPenGiven){chatPenGiven=true;const pz=assignPens(2,'skip')[0];chatLog.push({who:'p',txt:mpick(['c_skip_pen'])+' ⛓ '+penLine(pz),top:'punish'});}
         else{let t=mpick([`c_skip_${c}`,'c_skip'])||'…';const o=t.startsWith('!');if(o)t=t.slice(1).trim();chatLog.push({who:'p',txt:t,ord:o,top:'punish',sid:m.sid});}}closeSheet();chatDraw();}
     else if(x==='cask'){closeSheet();askSheet();}
+    else if(x==='cst'){const m=chatLog[+v];const du=m&&ordDur(m.txt);if(!du||S.master.timer)return;m.tid=uid();S.master.timer={id:m.tid,start:Date.now(),txt:m.txt,min:du.min,cat:du.cat,sid:m.sid,src:'chat'};save();closeSheet();chatDraw();}
+    else if(x==='ccan'){closeSheet();tmCancel();chatDraw();}
     else if(x==='cbreak'){S.master.breakUntil=Date.now()+2*864e5;S.master.pens.forEach(p=>{if(p.st==='open'){p.st='void';p.fin=Date.now();}});save();closeSheet();render();toast('⏸ Pan odpuszcza na 2 dni. Bez rozkazów i pokut.');}
     else if(x==='cstop'){closeSheet();if(s)ACT.stop({id:s.id});}
     else closeSheet();});
@@ -1853,6 +1891,7 @@ const ACT={
   event(){quickEjac();},
   ask(){askSheet();},
   chat(){if(!S.master.on){toast('Tryb pana jest wyłączony w Ustawieniach.');return;}chatOpen();},
+  tmcancel(){tmCancel();},
   mback(){S.master.breakUntil=0;save();render();},
   pen(d){const p=S.master.pens.find(z=>z.id===d.id);if(!p)return;showMsg(mpick('m_pen_'+p.kind,{n:p.n})||penLine(p),{icon:'cel_skull',sub:`⛓ ${esc(penLine(p))}<br>termin: ${new Date(p.due).toLocaleString('pl-PL',{weekday:'short',hour:'2-digit',minute:'2-digit'})}`+(PK[p.kind].hard?'<br>Zaliczy się samo, jeśli wytrzymasz do terminu.':'<br>Zaliczy się samo po zapisaniu pasującej sesji.')});},
   _evOld(){const prev=status().streak,ps=planState();const e={id:uid(),at:Date.now(),rating:null,sessionId:null,tag:'',note:'',sw:false};
