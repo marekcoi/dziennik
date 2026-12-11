@@ -1,5 +1,5 @@
 // Przy każdej aktualizacji plików zmień numer wersji.
-const C = 'dz-v36';
+const C = 'dz-v39';
 const F = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
