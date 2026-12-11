@@ -132,6 +132,14 @@ td.r,th.r{text-align:right}
 .today{background:linear-gradient(160deg,#2C2440,var(--card) 60%);border:1px solid #45386A;border-radius:18px;padding:14px;margin-bottom:12px}
 .efr{padding:8px 0;border-bottom:1px solid var(--line,#333)}.efr:last-of-type{border-bottom:0}.efr .t{display:flex;justify-content:space-between;gap:8px;font-size:14px}.efr .t span{color:var(--tx3);font-size:12px}.efd{display:flex;gap:4px;margin:5px 0}.efd i{flex:1;height:5px;border-radius:3px;background:var(--line,#333)}.efd i.on{background:var(--acc,#E0567A)}
 .gadd{width:auto!important;padding:8px 14px!important;margin:0!important}.ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.gcell{position:relative;aspect-ratio:1;overflow:hidden;border-radius:8px;background:#222;padding:0}
+.seg{display:flex;gap:4px;background:var(--card);border-radius:12px;padding:3px;margin:0 0 10px}.seg button{flex:1;padding:8px;border-radius:9px;font-size:13px;color:var(--tx3)}.seg button.on{background:#3A3550;color:var(--tx)}
+.glock{border-color:#8E2B3E;background:linear-gradient(160deg,#3A1620,var(--card) 70%);margin-bottom:10px}.seb{margin:0 0 10px;background:linear-gradient(160deg,#B33DFF,#E0567A)!important;color:#fff!important}
+.lnk.locked{filter:blur(6px);pointer-events:none}.lrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-top:1px solid rgba(255,255,255,.07)}.lrow:first-child{border-top:0}.lrow a{color:var(--tx);text-decoration:none;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lrow span{display:flex;gap:2px}.lrow button{font-size:13px;opacity:.3;padding:2px}.lrow button.on{opacity:1}
+.grate{display:flex;align-items:center;gap:4px;justify-content:center;margin:4px 0}.grate button{font-size:22px;opacity:.25}.grate button.on{opacity:1}.grate small{color:var(--tx3);margin-left:6px}
+.seans{position:relative;text-align:center}.sebar{height:4px;background:rgba(255,255,255,.1);border-radius:2px;margin:4px 40px 10px 0;overflow:hidden}.sebar i{display:block;height:100%;background:linear-gradient(90deg,#E0567A,#B33DFF)}
+.sehead{font-size:15px;font-weight:800;letter-spacing:2px;margin:4px 0 8px}.sehead span{display:block;font-size:46px;letter-spacing:0}.seans.s .sehead,.seans.f .sehead{color:#FF5C7A}
+.sevid{width:100%;max-height:52vh;object-fit:contain;border-radius:14px;background:#000}.seblack{height:34vh;border-radius:14px;background:#000}.setxt{margin:10px 4px;font-size:16px;line-height:1.4}
+.gcell .gph{background:linear-gradient(110deg,#222 30%,#2c2c2c 50%,#222 70%);background-size:200% 100%;animation:shim 1.2s linear infinite}@keyframes shim{to{background-position:-200% 0}}
 .gcell img,.gcell video,.gcell .gph{width:100%;height:100%;object-fit:cover;display:block}.gcell i{position:absolute;font-style:normal;font-size:12px;text-shadow:0 1px 3px #000}.gv{left:6px;bottom:4px}.gf{right:6px;top:4px}.gd{left:6px;top:4px}
 .gview{position:relative}.gmed{display:flex;justify-content:center;margin:8px 0}.gbig{max-width:100%;max-height:62vh;border-radius:12px}.gbar{flex-wrap:wrap;justify-content:space-between}
 .cimg .gdes{width:200px;height:200px;object-fit:cover;border-radius:18px;box-shadow:0 8px 28px rgba(0,0,0,.5);animation:popin .6s cubic-bezier(.2,1.6,.4,1) both}.mm .gmini{float:right;width:54px;height:54px;object-fit:cover;border-radius:10px;margin:0 0 4px 8px}.cb .gch{display:block;width:100%;max-height:260px;object-fit:cover;border-radius:10px;margin-top:6px}
@@ -583,7 +591,7 @@ const DEFMSG={pools:{
   week_good:['Tydzień: wszystkie cele zrobione.'],week_mixed:['Tydzień: część celów zrobiona.'],week_weak:['Tydzień: nowy start.'],
   challenge:['Wyzwanie zaliczone.'],ejac_ruined:['Zapisano.'],ctrl_done:['Kontrola zaliczona.'],record:['Nowy rekord.'],unlock:['Zakup odblokowany: {nazwa}.'],skill_3:['Rozmiar swobodny.'],skill_4:['Rozmiar za mały.'],event_done:['Event zaliczony.'],fist_up:['Awans: {etap}.'],ladder_up:['Nowy rozmiar opanowany.'],advent:['Okienko otwarte.'],month_done:['Wyzwanie miesiąca zaliczone.'],trophy:['Trofeum miesiąca zdobyte.'],night:['Noc zapisana. Razem: {n}.'],draw_yes:['Wylosowano: dziś wolno.'],draw_no:['Wylosowano: dziś nie.'],ejac_plan:['Zgodnie z planem.'],ejac_off:['Poza planem — zapisane.'],
   streak_ext:['Seria: {seria} dni.'],streak_risk:['Seria {seria} dni czeka na dzisiejszy wpis.'],streak_freeze_used:['Zamrożenie uratowało serię.'],
-  level_up:['Poziom {poziom}.'],fist_done:['Sesja zapisana.'],m_ask:['Prośba wymaga czekania.'],c_hello:['Słucham.'],c_horny:['Rozumiem.'],c_cum:['Nie teraz.'],c_what:['Kontynuuj.'],c_use:['Dobrze.'],c_tell:['Później.'],c_punish:['Przyjęte.'],c_praise:['Dobrze.'],c_thanks:['Dobrze.'],c_doubt:['To w porządku. Możesz przerwać w każdej chwili.'],c_after:['To minie. Odpocznij.'],c_much:['Zrób przerwę bez kar.'],c_pain:['Przerwij. Odpocznij. Jeśli nie minie, idź do lekarza.'],c_what_pen:['Masz otwartą pokutę: {pokuta}.'],c_skip:['Pominięte. Zapamiętam.'],tm_done:['Czas minął. Zaliczone.'],hy_done:['Prysznic zaliczony.'],sh_cmd:['Golenie: {strefy}.'],sh_cmd_kara:['Kara: golenie {strefy}.'],sh_cmd_odrost:['Golenie: {strefy}.'],c_show:['Patrz.'],c_show_none:['Galeria jest pusta.'],m_pen_shave:['Golenie na gładko.'],sh_none:['Dziś bez golenia.'],pd_done:['Dzień z korkiem zaliczony.'],pd_fail:['Dzień z korkiem niezaliczony.'],m_grace:['Termin minął. Możesz prosić.'],miss_pen:['Opuszczony dzień. Minus XP.'],lvl_down:['Spadek poziomu.'],m_post:['Odpocznij. Wracasz od zera, nie od niczego.'],c_post:['Odpocznij. Porozmawiamy jutro.'],m_risk:['Strefa ryzyka. Uważaj dziś.'],post_backup:['Zrób kopię zapasową.'],tm_fail:['Niezaliczone.'],c_skip_pen:['Drugie pominięcie. Pokuta:'],m_wait:['Czekaj.'],m_hold:['Wytrzymałeś.'],m_broke:['Zakaz złamany.'],m_grant:['Zgoda.'],m_deny:['Odmowa.'],m_pen_assign:['Pokuta przydzielona.'],m_pen_done:['Pokuta wykonana.'],m_pen_fail:['Pokuta niewykonana.'],m_t1:['Napięcie rośnie.'],m_t2:['Napięcie wysokie.'],m_t3:['Napięcie bardzo wysokie.'],ord_gen:['Kontynuuj.'],ord_done:['Dobrze.'],ord_skip:['Pominięte.'],ord_skip_pen:['Za dużo pominięć.'],pr_hi:['Powyżej Twojej średniej: +{proc}%.'],pr_goal:['Cel zaliczony: {cel}.'],pr_new:['Nowy rozmiar: {rozmiar}.'],pr_edge:['{edg}× kontrola. Dobrze.'],pr_dfist:['Sesja z dwoma etapami.'],pr_dmulti:['Kilka rozmiarów w jednej sesji.'],pr_dlick:['Sesja zapisana.'],
+  level_up:['Poziom {poziom}.'],fist_done:['Sesja zapisana.'],m_ask:['Prośba wymaga czekania.'],c_hello:['Słucham.'],c_horny:['Rozumiem.'],c_cum:['Nie teraz.'],c_what:['Kontynuuj.'],c_use:['Dobrze.'],c_tell:['Później.'],c_punish:['Przyjęte.'],c_praise:['Dobrze.'],c_thanks:['Dobrze.'],c_doubt:['To w porządku. Możesz przerwać w każdej chwili.'],c_after:['To minie. Odpocznij.'],c_much:['Zrób przerwę bez kar.'],c_pain:['Przerwij. Odpocznij. Jeśli nie minie, idź do lekarza.'],c_what_pen:['Masz otwartą pokutę: {pokuta}.'],c_skip:['Pominięte. Zapamiętam.'],tm_done:['Czas minął. Zaliczone.'],gal_locked_plug:['Najpierw coś do środka.'],gal_locked_risk:['Galeria zamknięta w strefie ryzyka.'],gal_locked_post:['Galeria odpoczywa.'],gal_locked_pen:['Najpierw pokuta.'],se_watch:['Oglądaj.'],se_stop:['Stop. Ręce precz.'],se_final:['Trzymaj.'],se_end:['Seans ukończony.'],se_abort:['Seans przerwany.'],gal_reward:['Nagroda.'],hy_done:['Prysznic zaliczony.'],sh_cmd:['Golenie: {strefy}.'],sh_cmd_kara:['Kara: golenie {strefy}.'],sh_cmd_odrost:['Golenie: {strefy}.'],c_show:['Patrz.'],c_show_none:['Galeria jest pusta.'],m_pen_shave:['Golenie na gładko.'],sh_none:['Dziś bez golenia.'],pd_done:['Dzień z korkiem zaliczony.'],pd_fail:['Dzień z korkiem niezaliczony.'],m_grace:['Termin minął. Możesz prosić.'],miss_pen:['Opuszczony dzień. Minus XP.'],lvl_down:['Spadek poziomu.'],m_post:['Odpocznij. Wracasz od zera, nie od niczego.'],c_post:['Odpocznij. Porozmawiamy jutro.'],m_risk:['Strefa ryzyka. Uważaj dziś.'],post_backup:['Zrób kopię zapasową.'],tm_fail:['Niezaliczone.'],c_skip_pen:['Drugie pominięcie. Pokuta:'],m_wait:['Czekaj.'],m_hold:['Wytrzymałeś.'],m_broke:['Zakaz złamany.'],m_grant:['Zgoda.'],m_deny:['Odmowa.'],m_pen_assign:['Pokuta przydzielona.'],m_pen_done:['Pokuta wykonana.'],m_pen_fail:['Pokuta niewykonana.'],m_t1:['Napięcie rośnie.'],m_t2:['Napięcie wysokie.'],m_t3:['Napięcie bardzo wysokie.'],ord_gen:['Kontynuuj.'],ord_done:['Dobrze.'],ord_skip:['Pominięte.'],ord_skip_pen:['Za dużo pominięć.'],pr_hi:['Powyżej Twojej średniej: +{proc}%.'],pr_goal:['Cel zaliczony: {cel}.'],pr_new:['Nowy rozmiar: {rozmiar}.'],pr_edge:['{edg}× kontrola. Dobrze.'],pr_dfist:['Sesja z dwoma etapami.'],pr_dmulti:['Kilka rozmiarów w jednej sesji.'],pr_dlick:['Sesja zapisana.'],
   ct_back:['{dni} dni przerwy: {kat}.'],ct_lad:['{rozmiar} → {poziom}: brakuje {brak}.'],ct_ef:['{kat}: do kolejnego etapu brakuje: {sesje}.'],ct_up:['{kat}: +{proc}% dłużej niż miesiąc temu.'],ct_keep:['Seria: {seria} dni.'],badge:['Nowa odznaka: {nazwa}.']
 }};
 const MILESTONES=[3,5,7,10,14,21,30,45,60,90,120,180,270,365];
@@ -1118,6 +1126,7 @@ function computeGame0(now=Date.now()){
   if(S.master){for(const a of S.master.asks){if(a.at>now)continue;if(a.res==='hold'){mHold++;add(a.at,40,'mhold');}else if(a.res==='no')mNo++;}
     for(const p of S.master.pens){if(p.st==='done'&&p.fin<=now){mPen++;add(p.fin,p.src==='task'?80:60,'pen');}else if(p.st==='fail'&&p.fin<=now)add(p.fin,-40,'penf');}}
   for(const x of ((S.hyg&&S.hyg.log)||[]))if(x.at<=now)add(x.at,40+(x.lew?20:0)+(x.sh||[]).length*10,'hyg');
+  for(const x of (S.seans||[]))if(x.at<=now)add(x.at,60,'ord');
   const pdN=((S.plugDay&&S.plugDay.done)||[]).filter(t=>t<=now).length;for(const t of ((S.plugDay&&S.plugDay.done)||[]))if(t<=now)add(t,150,'P');
   const hygN=((S.hyg&&S.hyg.log)||[]).filter(x=>x.at<=now).length,lewN=((S.hyg&&S.hyg.log)||[]).filter(x=>x.lew&&x.at<=now).length;
   for(const s of S.sessions)for(const o of (s.orders||[]))if(o.r==='d'&&o.at<=now){mOrd++;add(o.at,10+(o.t?Math.min(50,Math.round(o.t)):0),'ord');}
@@ -1314,7 +1323,7 @@ function renderNow(){
   $('#view').innerHTML=h;updateLive();animateXP(g);
 }
 function updateLive(){
-  if(S){tmTick();ordTick();document.querySelectorAll('[data-mwait]').forEach(el=>{const l=+el.dataset.mwait-Date.now();el.textContent=l>0?hms(l).slice(-5):'00:00';if(l<=0){const b=document.querySelector('[data-x="decide"]');if(b&&b.disabled){b.disabled=false;b.style.opacity=1;}}});}
+  if(S){seansTick();tmTick();ordTick();document.querySelectorAll('[data-mwait]').forEach(el=>{const l=+el.dataset.mwait-Date.now();el.textContent=l>0?hms(l).slice(-5):'00:00';if(l<=0){const b=document.querySelector('[data-x="decide"]');if(b&&b.disabled){b.disabled=false;b.style.opacity=1;}}});}
   if(!S||tab!=='now')return;const now=Date.now();
   document.querySelectorAll('[data-start]').forEach(el=>{if(!el.dataset.frozen)el.textContent=hms(now-+el.dataset.start);});
   document.querySelectorAll('[data-pause]').forEach(el=>el.textContent=hms(now-+el.dataset.pause));
@@ -1509,6 +1518,7 @@ function renderSet(){
    <div class="setrow"><label class="grow">komunikaty${yn('msgs',S.settings.msgs)}</label><label class="grow">tryb dyskretny${yn('discreet',S.settings.discreet)}</label></div>
    <div class="setrow"><label class="grow">👑 tryb pana${yn('master',mOn())}</label><label class="grow">rozkazy w sesji<select data-set="mord">${[['off','wyłączone'],['rare','rzadko'],['mid','średnio'],['often','często']].map(([a,b])=>`<option value="${a}"${(S.master.freq||'mid')===a?' selected':''}>${b}</option>`).join('')}</select></label></div>
    <div class="setrow"><label class="grow">🎞 GIF-y z galerii w celebracjach<select data-set="galdes">${[['off','nie'],['some','czasem'],['always','zawsze']].map(([a,b])=>`<option value="${a}"${(S.settings.galDes||'some')===a?' selected':''}>${b}</option>`).join('')}</select></label><span class="grow info" style="margin:0">Tylko pliki oznaczone 🎨 w Galerii.</span></div>
+   <div class="setrow"><label class="grow">🎞 oglądanie tylko w trakcie sesji P/D/F${yn('galplug',S.settings.galPlug??true)}</label><label class="grow">linki otwieraj w<select data-set="linkapp">${[['chrome','Chrome'],['safari','Safari']].map(([a,b])=>`<option value="${a}"${(S.settings.linkApp||'chrome')===a?' selected':''}>${b}</option>`).join('')}</select></label></div>
    <div class="setrow"><label class="grow">🚿 rytuał prysznica${yn('hyg',hygOn())}</label><label class="grow">golenie co<select data-set="hevery">${[5,7,10,14].map(n=>`<option value="${n}"${(S.hyg.every||7)===n?' selected':''}>${n} dni</option>`).join('')}</select></label></div>
    <div class="setrow"><label class="grow">🍑 dzień zatkanej dupy${yn('pday',!!(S.plugDay&&S.plugDay.on))}</label><label class="grow">w<select data-set="pdow">${['pn','wt','śr','cz','pt','sb','nd'].map((d,i)=>`<option value="${i}"${S.plugDay.dow===i?' selected':''}>${d}</option>`).join('')}</select></label></div>
    <div class="setrow"><span class="grow">dni prysznica</span><div class="chips">${['pn','wt','śr','cz','pt','sb','nd'].map((d,i)=>`<button class="chip${S.hyg.days.includes(i)?' on':''}" data-act="hday" data-v="${i}">${d}</button>`).join('')}</div></div>
@@ -1526,7 +1536,7 @@ function renderSet(){
   h+=`<div class="sec">Dostęp</div><button class="setbtn" data-act="lock">Zablokuj teraz</button><button class="setbtn" data-act="chpin">Zmień PIN</button>${META.wFace?'<button class="setbtn" data-act="faceOff">🙂 Wyłącz Face ID</button>':'<button class="setbtn" data-act="faceOn">🙂 Włącz Face ID</button>'}<div class="info" style="margin:-2px 0 10px">Face ID tworzy klucz dostępu „dziennik” w aplikacji Hasła (iOS 18+). PIN działa zawsze jako zapasowy; licznik błędnych prób dotyczy tylko PIN-u.</div>`;
   h+=`<div class="sec">Kopia zapasowa</div><p class="info">Ostatnia kopia: ${S.seen.lastExp?Math.floor((Date.now()-S.seen.lastExp)/864e5)+' d temu':'nigdy'}</p><button class="setbtn" data-act="exp">Eksportuj zaszyfrowaną kopię</button><button class="setbtn" data-act="imp">Importuj kopię</button>`;
   h+=`<div class="sec">Strefa ryzyka</div><button class="setbtn danger" data-act="wipeAll">Usuń wszystkie dane</button>`;
-  h+=`<div class="info">Dane są tylko na tym urządzeniu, zaszyfrowane AES-256-GCM kluczem z PIN-u (PBKDF2, ${ITER.toLocaleString('pl-PL')} iteracji). Aplikacja nie ma dostępu do sieci. Wersja: v40.<br>Sesji: ${S.sessions.length} · zdarzeń: ${S.events.length} · przedmiotów: ${S.items.length}</div>`;
+  h+=`<div class="info">Dane są tylko na tym urządzeniu, zaszyfrowane AES-256-GCM kluczem z PIN-u (PBKDF2, ${ITER.toLocaleString('pl-PL')} iteracji). Aplikacja nie ma dostępu do sieci. Wersja: v42.<br>Sesji: ${S.sessions.length} · zdarzeń: ${S.events.length} · przedmiotów: ${S.items.length}</div>`;
   $('#view').innerHTML=h;
 }
 
@@ -1702,37 +1712,51 @@ function pwSheet(title,hint,fields,onOk){
 
 /* ---------- actions ---------- */
 /* ---------- galeria (lokalna, zaszyfrowana) ---------- */
-const GURL=new Map(),GLOAD=new Map();const GMAX=40*1024*1024;
+const GURL=new Map(),GLOAD=new Map(),TURL=new Map();const GMAX=40*1024*1024;
+function makeThumb(blob,mime){return new Promise(res=>{const u=URL.createObjectURL(blob);let done=false;const fin=b=>{if(done)return;done=true;URL.revokeObjectURL(u);res(b);};setTimeout(()=>fin(null),6000);
+  const draw=el=>{try{const w=el.videoWidth||el.naturalWidth,h=el.videoHeight||el.naturalHeight;if(!w||!h)return fin(null);const k=320/Math.min(w,h),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(el,0,0,c.width,c.height);c.toBlob(b=>fin(b),'image/jpeg',.72);}catch(e){fin(null);}};
+  if(mime.startsWith('video/')){const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=u;v.onloadeddata=()=>{v.currentTime=Math.min(1,(v.duration||2)/3);};v.onseeked=()=>draw(v);v.onerror=()=>fin(null);v.load();}
+  else{const i=new Image();i.onload=()=>draw(i);i.onerror=()=>fin(null);i.src=u;}});}
+async function saveThumb(id,blob){if(!blob)return false;const box=await sealBin(KEY,await blob.arrayBuffer());await idb.set('tmb_'+id,box);return true;}
+async function thumbUrl(m){if(TURL.has(m.id))return TURL.get(m.id);let box=m.th?await idb.get('tmb_'+m.id):null;
+  if(!box){const fb=await idb.get('med_'+m.id);if(!fb)return null;const b=new Blob([await unsealBin(KEY,fb)],{type:m.mime});const tb=await makeThumb(b,m.mime);if(tb&&await saveThumb(m.id,tb)){m.th=true;save();box=await idb.get('tmb_'+m.id);}else return null;}
+  const buf=await unsealBin(KEY,box);const tu=URL.createObjectURL(new Blob([buf],{type:'image/jpeg'}));TURL.set(m.id,tu);return tu;}
 async function sealBin(key,buf){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,buf);return{iv,ct};}
 async function unsealBin(key,box){return crypto.subtle.decrypt({name:'AES-GCM',iv:box.iv},key,box.ct);}
 function galUrl(id){if(GURL.has(id))return Promise.resolve(GURL.get(id));if(GLOAD.has(id))return GLOAD.get(id);
   const m=(S.media||[]).find(x=>x.id===id);if(!m||!KEY)return Promise.resolve(null);
   const pr=idb.get('med_'+id).then(async box=>{if(!box)return null;const buf=await unsealBin(KEY,box);const u=URL.createObjectURL(new Blob([buf],{type:m.mime}));GURL.set(id,u);return u;}).catch(()=>null).finally(()=>GLOAD.delete(id));
   GLOAD.set(id,pr);return pr;}
-function galClear(){render.gp=0;for(const u of GURL.values())URL.revokeObjectURL(u);GURL.clear();}
+function galClear(){render.gp=0;for(const u of TURL.values())URL.revokeObjectURL(u);TURL.clear();for(const u of GURL.values())URL.revokeObjectURL(u);GURL.clear();}
 const isVid=m=>m.mime.startsWith('video/');
 function galEl(m,cls='',ctrl=false){const u=GURL.get(m.id);if(!u)return `<div class="gph ${cls}" data-gid="${m.id}"></div>`;
   return isVid(m)?`<video class="${cls}" src="${u}" muted loop playsinline ${ctrl?'autoplay controls':'preload="metadata"'}></video>`:`<img class="${cls}" src="${u}" alt="">`;}
 async function galAdd(files){let n=0,big=0;busy(true,'Szyfrowanie…');
   try{for(const f of files){if(!/^(image|video)\//.test(f.type))continue;if(f.size>GMAX){big++;continue;}const id=uid();const box=await sealBin(KEY,await f.arrayBuffer());await idb.set('med_'+id,box);
-    (S.media=S.media||[]).push({id,mime:f.type,size:f.size,at:Date.now(),fav:false,des:false});n++;}}finally{busy(false);}
+    const th=await saveThumb(id,await makeThumb(f,f.type)).catch(()=>false);(S.media=S.media||[]).push({id,mime:f.type,size:f.size,at:Date.now(),fav:false,des:false,th});n++;}}finally{busy(false);}
   save();render();toast(`Dodano: ${n}`+(big?` · pominięte (za duże >40 MB): ${big}`:''));}
-async function galDel(id){await idb.del('med_'+id);const u=GURL.get(id);if(u){URL.revokeObjectURL(u);GURL.delete(id);}S.media=S.media.filter(x=>x.id!==id);save();}
-let galFilter='all';
-function renderGal(){const M=(S.media||[]).slice().reverse().filter(m=>galFilter==='fav'?m.fav:galFilter==='des'?m.des:true);const tot=(S.media||[]).reduce((a,m)=>a+m.size,0);
-  let h=`<div class="hdr"><b>Galeria</b><label class="setbtn gadd">＋ Dodaj<input type="file" id="galin" accept="image/*,video/*" multiple hidden></label></div>
-   <div class="chips" style="margin:0 0 10px">${[['all','wszystkie'],['fav','⭐ ulubione'],['des','🎨 w designie']].map(([k,l])=>`<button class="chip${galFilter===k?' on':''}" data-act="galf" data-v="${k}">${l}</button>`).join('')}</div>`;
+async function galDel(id){await idb.del('med_'+id);await idb.del('tmb_'+id);const tu=TURL.get(id);if(tu){URL.revokeObjectURL(tu);TURL.delete(id);}const u=GURL.get(id);if(u){URL.revokeObjectURL(u);GURL.delete(id);}S.media=S.media.filter(x=>x.id!==id);save();}
+let galFilter='all',galSeg='pl';
+function renderGal(){const LK=galLock();const all=S.media||[];const M=all.slice().reverse().filter(m=>galFilter==='fav'?m.fav:galFilter==='des'?m.des:galFilter==='top'?(m.r||0)>=4:true);const tot=all.reduce((a,m)=>a+m.size,0);
+  let h=`<div class="hdr"><b>Galeria</b><span>${galSeg==='pl'?`<label class="add">+ Dodaj<input type="file" id="galin" accept="image/*,video/*" multiple hidden></label>`:`<button class="add" data-act="linkadd">+ Link</button>`}</span></div>
+   <div class="seg"><button class="${galSeg==='pl'?'on':''}" data-act="gseg" data-v="pl">Pliki · ${all.length}</button><button class="${galSeg==='ln'?'on':''}" data-act="gseg" data-v="ln">Linki · ${(S.links||[]).length}</button></div>`;
+  if(LK)h+=lockHTML(LK);
+  if(galSeg==='ln'){const Ls=(S.links||[]).slice().reverse();
+    h+=Ls.length?`<div class="card lnk${LK?' locked':''}">${Ls.map(l=>`<div class="lrow"><a ${LK?'':`href="${esc(chromeUrl(l.url))}"`} data-act="lopen" data-id="${l.id}" rel="noreferrer">${esc(l.t||l.url.replace(/^https?:\/\//,'').slice(0,40))}</a><span>${[1,2,3,4,5].map(n=>`<button data-act="lrate" data-id="${l.id}" data-v="${n}" class="${(l.r||0)>=n?'on':''}">🔥</button>`).join('')}<button data-act="ldel" data-id="${l.id}">✕</button></span></div>`).join('')}</div>`:`<div class="card"><p class="hint">Skopiuj link do filmu i dodaj go tutaj. Otwiera się w ${(S.settings.linkApp||'chrome')==='chrome'?'Chrome':'Safari'}.</p></div>`;
+    $('#view').innerHTML=h;return;}
+  if(all.length&&!LK)h+=`<button class="save seb" data-act="seans">▶ Seans pana · ok. 17 min</button>`;
+  h+=`<div class="chips" style="margin:0 0 10px">${[['all','wszystkie'],['top','🔥 4–5'],['fav','⭐'],['des','🎨']].map(([k,l])=>`<button class="chip${galFilter===k?' on':''}" data-act="galf" data-v="${k}">${l}</button>`).join('')}</div>`;
   if(!M.length)h+=`<div class="card"><p class="hint">Zapisz GIF albo film na telefonie (Zdjęcia albo Pliki) i dodaj go tutaj. Pliki są szyfrowane i zostają tylko w tej aplikacji — możesz potem usunąć oryginał z telefonu.</p></div>`;
-  h+=`<div class="ggrid${S.settings.discreet?' blur':''}">${M.map(m=>`<button class="gcell" data-act="gview" data-id="${m.id}">${galEl(m)}${isVid(m)?'<i class="gv">▶</i>':''}${m.fav?'<i class="gf">⭐</i>':''}${m.des?'<i class="gd">🎨</i>':''}</button>`).join('')}</div>
-   <p class="info">${(S.media||[]).length} plików · ${fnum(tot/1048576,1)} MB · galeria nie wchodzi do kopii zapasowej.</p>`;
-  $('#app').innerHTML=h;const inp=$('#galin');if(inp)inp.onchange=e=>{const f=[...e.target.files];e.target.value='';if(f.length)galAdd(f);};
-  M.forEach(m=>{if(!GURL.has(m.id))galUrl(m.id).then(u=>{const el=document.querySelector(`.gph[data-gid="${m.id}"]`);if(u&&el)el.outerHTML=galEl(m);});});}
-function galView(id){const L0=(S.media||[]).slice().reverse().filter(m=>galFilter==='fav'?m.fav:galFilter==='des'?m.des:true);let i=L0.findIndex(m=>m.id===id);if(i<0)return;
+  h+=`<div class="ggrid${S.settings.discreet||LK?' blur':''}">${M.map(m=>`<button class="gcell" ${LK?'':`data-act="gview" data-id="${m.id}"`}>${TURL.has(m.id)?`<img src="${TURL.get(m.id)}" alt="">`:`<div class="gph" data-gid="${m.id}"></div>`}${isVid(m)?'<i class="gv">▶</i>':''}${m.r?`<i class="gf">${'🔥'.repeat(Math.min(m.r,3))}</i>`:''}${m.des?'<i class="gd">🎨</i>':''}</button>`).join('')}</div>
+   <p class="info">${all.length} plików · ${fnum(tot/1048576,1)} MB · galeria nie wchodzi do kopii zapasowej.</p>`;
+  $('#view').innerHTML=h;const inp=$('#galin');if(inp)inp.onchange=e=>{const f=[...e.target.files];e.target.value='';if(f.length)galAdd(f);};
+  (async()=>{for(const m of M){if(TURL.has(m.id))continue;const u=await thumbUrl(m).catch(()=>null);const el=document.querySelector(`.gph[data-gid="${m.id}"]`);if(u&&el)el.outerHTML=`<img src="${u}" alt="">`;}})();}
+function galView(id){if(galLock())return render();const L0=(S.media||[]).slice().reverse().filter(m=>galFilter==='fav'?m.fav:galFilter==='des'?m.des:galFilter==='top'?(m.r||0)>=4:true);let i=L0.findIndex(m=>m.id===id);if(i<0)return;
   const draw=()=>{const m=L0[i];return `<div class="gview"><button class="chx" data-x="close">✕</button><div class="gmed">${galEl(m,'gbig',true)}</div>
-    <div class="row2 gbar"><button class="link" data-x="prev">‹</button><button class="link" data-x="fav">${m.fav?'⭐ ulubiony':'☆ ulubiony'}</button><button class="link" data-x="des">${m.des?'🎨 w designie':'🎨 do designu'}</button><button class="link danger" data-x="del">usuń</button><button class="link" data-x="next">›</button></div></div>`;};
+    <div class="grate">${[1,2,3,4,5].map(n=>`<button data-x="rate" data-v="${n}" class="${(m.r||0)>=n?'on':''}">🔥</button>`).join('')}<small>jak bardzo cię nakręca</small></div><div class="row2 gbar"><button class="link" data-x="prev">‹</button><button class="link" data-x="fav">${m.fav?'⭐ ulubiony':'☆ ulubiony'}</button><button class="link" data-x="des">${m.des?'🎨 w designie':'🎨 do designu'}</button><button class="link danger" data-x="del">usuń</button><button class="link" data-x="next">›</button></div></div>`;};
   const load=()=>galUrl(L0[i].id).then(()=>{if(!document.getElementById('sheet').hidden)rd();});let rd=()=>{};
   openSheet(draw,(x,v,r)=>{rd=r;const m=L0[i];if(x==='prev'||x==='next'){i=(i+(x==='next'?1:L0.length-1))%L0.length;r();load();}
-    else if(x==='fav'){m.fav=!m.fav;save();r();}else if(x==='des'){m.des=!m.des;save();r();}
+    else if(x==='fav'){m.fav=!m.fav;save();r();}else if(x==='rate'){m.r=m.r===+v?0:+v;save();r();}else if(x==='des'){m.des=!m.des;save();r();}
     else if(x==='del'){if(!confirmDel){confirmDel=true;toast('Dotknij „usuń” jeszcze raz, by potwierdzić');setTimeout(()=>confirmDel=false,3000);return;}confirmDel=false;galDel(m.id).then(()=>{closeSheet();render();});}
     else{closeSheet();render();}});load();}
 let confirmDel=false;
@@ -1740,7 +1764,41 @@ let confirmDel=false;
 function galPickDesign(){const D=(S.media||[]).filter(m=>m.des);if(!D.length||!gfxOn()||S.settings.discreet)return null;return D[Math.floor(Math.random()*D.length)];}
 function galDesignHTML(cls){const r=S.settings.galDes||'some';if(r==='off')return '';const m=galPickDesign();if(!m||!GURL.has(m.id))return '';if(r==='some'&&Math.random()<.5)return '';const u=GURL.get(m.id);return isVid(m)?`<video class="${cls}" src="${u}" autoplay muted loop playsinline></video>`:`<img class="${cls}" src="${u}" alt="">`;}
 function galPreload(){const D=(S.media||[]).filter(m=>m.des).slice(-8);D.forEach(m=>galUrl(m.id));}
-/* ---------- higiena: prysznic · lewatywa · golenie · czysta dupa · termin łaski ---------- */
+/* ---------- galeria: blokady · seans · nagrody · linki ---------- */
+function galLock(){if(!mOn())return null;const op=S.master.pens.find(p=>p.st==='open');
+  if(postE())return{k:'post',why:'36 h po wytrysku'};
+  const rk=riskInfo();if(rk&&rk.on)return{k:'risk',why:`strefa ryzyka · ${rk.d}. dzień`};
+  if(op)return{k:'pen',why:'otwarta pokuta: '+penLine(op)};
+  if((S.settings.galPlug??true)&&!S.sessions.some(s=>!s.end&&!s.pauseAt&&['P','D','F'].includes(s.cat)))return{k:'plug',why:'brak trwającej sesji P, D albo F'};
+  return null;}
+const galPool=()=>{const M=S.media||[];const w=M.map(m=>({m,w:m.r?m.r*m.r:(m.fav?6:3)}));return w;};
+function galPickW(ex){const W=galPool().filter(x=>!ex||!ex.has(x.m.id));const t=W.reduce((a,x)=>a+x.w,0);if(!t)return null;let r=Math.random()*t;for(const x of W){r-=x.w;if(r<=0)return x.m;}return W[0].m;}
+function lockHTML(L){return `<div class="card glock"><b>🔒 ${esc(pick('gal_locked_'+L.k)||'Galeria zamknięta.')}</b><p class="hint">${esc(L.why)}</p>${L.k==='plug'?`<div class="chips"><button class="chip" data-act="start" data-cat="P">▶ ${esc(alias('P'))}</button><button class="chip" data-act="start" data-cat="D">▶ ${esc(alias('D'))}</button></div>`:''}</div>`;}
+/* seans */
+const SE=[['w',120],['s',60],['w',150],['s',60],['w',180],['s',60],['w',210],['s',90],['w',150],['f',60]];
+let SEANS=null;
+function seansStart(){if(!(S.media||[]).length)return toast('Dodaj najpierw pliki do galerii.');SEANS={t0:Date.now(),i:0,ps:Date.now(),used:new Set(),m:null,txt:''};seansPhase();}
+function seansPhase(){const ph=SE[SEANS.i];SEANS.ps=Date.now();if(ph[0]==='w'){SEANS.m=galPickW(SEANS.used)||galPickW();if(SEANS.m)SEANS.used.add(SEANS.m.id);galUrl(SEANS.m.id).then(()=>seansDraw());SEANS.txt=mpick('se_watch');}else{SEANS.m=null;SEANS.txt=mpick(ph[0]==='s'?'se_stop':'se_final');}seansDraw();}
+function seansDraw(){if(!SEANS)return;const ph=SE[SEANS.i],left=Math.max(0,SEANS.ps+ph[1]*1e3-Date.now()),tot=SE.reduce((a,p)=>a+p[1],0),el=SE.slice(0,SEANS.i).reduce((a,p)=>a+p[1],0);
+  const m=SEANS.m,u=m&&GURL.get(m.id);
+  openSheet(()=>`<div class="seans ${ph[0]}"><button class="chx" data-x="abort">✕</button>
+    <div class="sebar"><i style="width:${el/tot*100}%"></i></div>
+    <div class="sehead">${ph[0]==='w'?'OGLĄDAJ':ph[0]==='s'?'STOP · RĘCE PRECZ':'TRZYMAJ'} <span class="num" data-seleft>${Math.ceil(left/1e3)}</span></div>
+    ${ph[0]==='w'?(u?(isVid(m)?`<video class="sevid" src="${u}" autoplay muted loop playsinline></video>`:`<img class="sevid" src="${u}" alt="">`):'<div class="sevid gph"></div>'):`<div class="seblack"></div>`}
+    <div class="setxt">${esc(SEANS.txt)}</div></div>`,
+  (x)=>{if(x==='abort'){SEANS=null;closeSheet();render();showMsg(mpick('se_abort'),{icon:'cel_skull',sub:'Seans przerwany · bez XP'});}});}
+function seansTick(){if(!SEANS)return;const ph=SE[SEANS.i],left=SEANS.ps+ph[1]*1e3-Date.now();const el=document.querySelector('[data-seleft]');if(el)el.textContent=Math.max(0,Math.ceil(left/1e3));
+  if(left<=0){SEANS.i++;navigator.vibrate&&navigator.vibrate(SE[SEANS.i]&&SE[SEANS.i][0]==='s'?[200,100,200]:[60]);
+    if(SEANS.i>=SE.length){const t0=SEANS.t0;SEANS=null;(S.seans=S.seans||[]).push({at:Date.now(),t0});save();closeSheet();render();if(gfxOn())confetti();showMsg(mpick('se_end'),{icon:'cel_edge',btn:'Dziękuję, panie',sub:'Seans ukończony · +60 XP'});}
+    else seansPhase();}}
+/* nagroda */
+function galReward(){if(galLock()&&galLock().k!=='plug')return false;const m=galPickW();if(!m)return false;galUrl(m.id).then(u=>{if(!u)return;
+  openSheet(()=>`<div class="grab"></div><button class="chx" data-x="close">✕</button><h3>🎞 Nagroda od pana</h3><div class="cb p" style="max-width:100%">${esc(mpick('gal_reward'))}${isVid(m)?`<video class="gch" src="${u}" autoplay muted loop playsinline></video>`:`<img class="gch" src="${u}" alt="">`}</div><button class="save" data-x="close">Dziękuję, panie</button>`,()=>closeSheet());});return true;}
+/* linki */
+const chromeUrl=u=>/^https:\/\//i.test(u)&&(S.settings.linkApp||'chrome')==='chrome'?'googlechromes://'+u.slice(8):/^http:\/\//i.test(u)&&(S.settings.linkApp||'chrome')==='chrome'?'googlechrome://'+u.slice(7):u;
+function linkAddSheet(){const w={url:'',t:''};openSheet(()=>`<div class="grab"></div><h3>🔗 Nowy link</h3><span class="f">ADRES</span><input data-k="url" placeholder="https://…" value="${esc(w.url)}" inputmode="url" autocapitalize="off"><span class="f">OPIS (dla ciebie)</span><input data-k="t" value="${esc(w.t)}"><p class="hint">Link jest szyfrowany razem z danymi. Otwiera się w ${(S.settings.linkApp||'chrome')==='chrome'?'Chrome':'Safari'} — aplikacja sama się nie łączy.</p><button class="save" data-x="ok">Zapisz</button>`,
+  (x)=>{if(x==='ok'){if(!/^https?:\/\/\S+$/i.test(w.url.trim()))return toast('Podaj pełny adres https://');(S.links=S.links||[]).push({id:uid(),url:w.url.trim(),t:w.t.trim(),at:Date.now(),r:0});save();closeSheet();render();}},e=>{const k=e.target.dataset.k;if(k)w[k]=e.target.value;});}
+/* ---------- higiena: prysznic · lewatywa · golenie · okno po lewatywie · termin łaski ---------- */
 const SHZ=[['b','sh_b'],['c','sh_c'],['a','sh_a']];
 function hygOn(){return !!(S.hyg&&S.hyg.on);}
 function lastEnema(){let t=0;for(const x of (S.hyg&&S.hyg.log)||[])if(x.lew&&x.at>t)t=x.at;return t;}
@@ -1754,7 +1812,7 @@ function hygCard(){if(!hygOn())return '';const td=showerToday(),dn=showerDoneTod
   if(!td&&!cleanAss())return '';
   if(dn&&!cleanAss())return '';
   const ca=cleanAss();
-  return `<div class="card hyg"><div class="mch-h"><b>🚿 ${dn?'Prysznic zaliczony':td?'Dziś prysznic':'Higiena'}</b><span>${ca?`czysta dupa · jeszcze ${hm2(lastEnema()+3*36e5-Date.now())}`:td&&!dn?(()=>{const o=shaveOrder();const wy=shaveWhy();return o.length?(Object.values(wy).includes('kara')?'pan: golenie za karę — ':'pan: golisz ')+o.map(z=>esc(L(SHZ.find(q=>q[0]===z)[1]))).join(', '):'pan: dziś bez golenia';})():''}</span></div>
+  return `<div class="card hyg"><div class="mch-h"><b>🚿 ${dn?'Prysznic zaliczony':td?'Dziś prysznic':'Higiena'}</b><span>${ca?`po lewatywie · jeszcze ${hm2(lastEnema()+3*36e5-Date.now())}`:td&&!dn?(()=>{const o=shaveOrder();const wy=shaveWhy();return o.length?(Object.values(wy).includes('kara')?'pan: golenie za karę — ':'pan: golisz ')+o.map(z=>esc(L(SHZ.find(q=>q[0]===z)[1]))).join(', '):'pan: dziś bez golenia';})():''}</span></div>
     ${!dn?`<button class="save" data-act="shower" style="margin-top:8px">Zacznij rytuał</button>`:''}</div>`;}
 const hm2=ms=>{const m=Math.max(0,Math.round(ms/6e4));return m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')+' min':m+' min';};
 function showerSheet(){const ord=shaveOrder(),w={lew:false,sh:{},t0:Date.now(),ord,shTxt:(()=>{const wy=shaveWhy(),str=ord.map(z=>L(SHZ.find(q=>q[0]===z)[1])).join(', ');if(!ord.length)return mpick('sh_none');if(Object.values(wy).includes('kara'))return mpick(['sh_cmd_kara','sh_cmd'],{strefy:str});if(ord.length===1&&wy.a==='odrost')return mpick(['sh_cmd_odrost','sh_cmd'],{strefy:str});return mpick('sh_cmd',{strefy:str});})()};const F=fistState(),gk=S.items.find(i=>i.big&&!i.planned);
@@ -1776,7 +1834,7 @@ function showerSheet(){const ord=shaveOrder(),w={lew:false,sh:{},t0:Date.now(),o
     else if(x==='sd'){S.sessions.push({id:uid(),cat:'D',start:Date.now(),end:null,itemId:null,rating:null,note:'',shower:1});save();r();toast('▶ '+alias('D'));}
     else if(x==='sg'){S.sessions.push({id:uid(),cat:'P',start:Date.now(),end:null,itemId:gk.id,rating:null,note:'',shower:1});save();r();toast('▶ '+gk.alias);}
     else if(x==='fin'){const now=Date.now(),sh=Object.keys(w.sh).filter(z=>w.sh[z]&&w.ord.includes(z));S.hyg.log.push({at:now,lew:w.lew,sh});S.hyg.log=S.hyg.log.slice(-400);S.hyg.shave=S.hyg.shave||{};for(const z of sh)S.hyg.shave[z]=now;save();closeSheet();render();
-      if(gfxOn())confetti();showMsg(pick(w.lew?['hy_done_lew','hy_done']:'hy_done'),{icon:'ic_drop',btn:'Dalej',sub:`+${40+(w.lew?20:0)+sh.length*10} XP`+(w.lew?'<br>🧼 czysta dupa przez 3 h':'')+(S.sessions.some(s=>!s.end)?'<br>Trwające sesje zakończ jak zwykle.':'')});}
+      if(gfxOn())confetti();showMsg(pick(w.lew?['hy_done_lew','hy_done']:'hy_done'),{icon:'ic_drop',btn:'Dalej',sub:`+${40+(w.lew?20:0)+sh.length*10} XP`+(w.lew?'<br>🧼 okno po lewatywie: 3 h':'')+(S.sessions.some(s=>!s.end)?'<br>Trwające sesje zakończ jak zwykle.':'')});}
     else closeSheet();});}
 /* ---------- golenie wg pana · dzień zatkanej dupy ---------- */
 function shaveWhy(){const now=Date.now(),why={};const sh=S.hyg.shave||{};
@@ -1889,7 +1947,7 @@ function mAfterE(e,prev,then0){const then=()=>{const le=S.seen.lastExp||0;if(e.k
 /* --- rozkazy --- */
 const OGAP={rare:[15,25],mid:[7,13],often:[3,6]};
 function ordGap(s){const f=OGAP[S.master.freq]||OGAP.mid,long=['P','K','R'].includes(s.cat)?3:1;return (f[0]+Math.random()*(f[1]-f[0]))*long*6e4;}
-function ordTick(){if(!mOn()||postE()||S.master.timer||S.master.freq==='off'||!document.getElementById('sheet').hidden||document.hidden)return;const now=Date.now();
+function ordTick(){if(!mOn()||SEANS||postE()||S.master.timer||S.master.freq==='off'||!document.getElementById('sheet').hidden||document.hidden)return;const now=Date.now();
   for(const s of S.sessions){if(s.end||s.pauseAt||s.ordOff||!['D','F','P','R','M','K'].includes(s.cat))continue;
     if(!s.ordNext){s.ordNext=Math.max(now,s.start)+ordGap(s);save();continue;}
     if(now>=s.ordNext){s.ordNext=now+ordGap(s);save();ordShow(s);return;}}}
@@ -1900,7 +1958,7 @@ function ordShow(s){const t=tension(),c=s.cat==='P'&&isBig(s)?'g':s.cat.toLowerC
     ${du?`<button class="save" data-x="ot"${S.master.timer?' disabled style="opacity:.4"':''}>▶ Start licznika · ${dur(du.min*6e4)}</button>${du.cat?`<p class="hint">Zaliczy się tylko, jeśli przez cały czas trwa sesja ${esc(alias(du.cat))}.</p>`:''}`:`<button class="save" data-x="od">Wykonane, panie · +10 XP</button>`}<div class="row2"><button class="link" data-x="os">pomiń</button><button class="link danger" data-x="ox">stop</button></div>
     <p class="hint">„stop” wyłącza rozkazy w tej sesji, bez kary. Zawsze, gdy coś boli albo jest za dużo.</p>`,
   (x,v,r,b)=>{if(x==='rev'){b.classList.toggle('blur');return;}const o=(s.orders=s.orders||[]);
-    if(x==='od'){o.push({at:Date.now(),r:'d'});save();closeSheet();render();toast(mpick('ord_done'));}
+    if(x==='od'){o.push({at:Date.now(),r:'d'});save();closeSheet();render();toast(mpick('ord_done'));if(Math.random()<.3)setTimeout(galReward,900);}
     else if(x==='ot'){if(S.master.timer)return;closeSheet();tmStart({txt,min:du.min,cat:du.cat,sid:s.id,src:'ord'});}
     else if(x==='os'){o.push({at:Date.now(),r:'s'});const sk=o.filter(z=>z.r==='s').length;save();closeSheet();render();
       if(sk>=2&&!s.ordPen){s.ordPen=1;const p=assignPens(2,'skip')[0];save();showMsg(mpick('ord_skip_pen'),{icon:'cel_skull',btn:'Tak, panie',sub:'Pokuta: ⛓ '+esc(penLine(p))});}else toast(mpick('ord_skip'));}
@@ -1939,7 +1997,7 @@ function tmFinish(){const t=S.master.timer;if(!t||t.fin)return;t.fin=true;const 
   const m=t.src==='chat'?chatLog.find(z=>z.tid===t.id):null;
   if(ok){const ss=t.sid&&S.sessions.find(z=>z.id===t.sid);if(ss)(ss.orders=ss.orders||[]).push({at:Date.now(),r:'d',t:t.min});else S.master.chatDone=(S.master.chatDone||[]).concat([{at:Date.now(),t:t.min}]).slice(-300);
     if(m)m.done=true;save();render();navigator.vibrate&&navigator.vibrate([120,80,120]);if(gfxOn())confetti();
-    showMsg(mpick('tm_done'),{icon:'ic_time',btn:'Dziękuję, panie',sub:`⏱ ${dur(t.min*6e4)} · +${10+Math.min(50,Math.round(t.min))} XP`+(t.cat?` · ✓ ${esc(alias(t.cat))} potwierdzone`:'')});}
+    showMsg(mpick('tm_done'),{then:()=>{if(Math.random()<.4)galReward();else render();},icon:'ic_time',btn:'Dziękuję, panie',sub:`⏱ ${dur(t.min*6e4)} · +${10+Math.min(50,Math.round(t.min))} XP`+(t.cat?` · ✓ ${esc(alias(t.cat))} potwierdzone`:'')});}
   else{if(m)m.skip=true;save();render();showMsg(mpick('tm_fail'),{icon:'cel_skull',btn:'Tak, panie',sub:`Nie widzę sesji ${esc(alias(t.cat))} przez cały czas licznika (${Math.round(cov*100)}%). Rozkaz niezaliczony.`});}}
 function tmCancel(){const t=S.master.timer;if(!t)return;S.master.timer=null;const m=t.src==='chat'?chatLog.find(z=>z.tid===t.id):null;if(m)m.skip=true;save();render();toast(mpick('ord_skip'));}
 function tmTick(){const t=S.master&&S.master.timer;if(!t)return;const l=tmLeft();document.querySelectorAll('[data-tend]').forEach(el=>{el.textContent=l>0?hms(l).replace(/^00:/,''):'00:00';});
@@ -1953,7 +2011,7 @@ const CTOP=[['horny','🔥','Jestem napalony, panie'],['cum','💦','Chcę się 
 const CNEXT={horny:['what','use','show'],show:['horny','what','show'],cum:['what','horny','punish'],what:['horny','tell','thanks'],use:['what','tell','praise'],tell:['horny','use','what'],punish:['thanks','what','use'],praise:['thanks','what','horny'],thanks:['what','horny','tell'],doubt:['what','much','thanks'],after:['doubt','thanks','what'],much:['doubt','thanks','what'],pain:['much','thanks']};
 let chatLog=[],chatSkips=0,chatPenGiven=false;
 function chatCtx(){const a=S.sessions.filter(s=>!s.end&&!s.pauseAt);const pr=['F','D','G','P','M','R','K'];for(const c of pr){const s=a.find(z=>kOf(z)===c);if(s)return{c:c.toLowerCase(),s};}return{c:'0',s:null};}
-function chatReply(top){if(top==='show'){const F=(S.media||[]);const fav=F.filter(m=>m.fav||m.des),src=fav.length?fav:F;if(!src.length)return{txt:pick('c_show_none')||'Galeria jest pusta.',ord:false,top};const m=src[Math.floor(Math.random()*src.length)];galUrl(m.id);return{txt:mpick('c_show'),ord:false,top,media:m.id};}if(postE()&&(top==='hello'||top==='horny'||top==='what')){return{txt:pick('c_post')||'…',ord:false,calm:true,top,sid:null};}const {c,s}=chatCtx(),t=tension(),hi=t>=60;const op=S.master.pens.find(p=>p.st==='open');
+function chatReply(top){if(top==='show'){const LK=galLock();if(LK)return{txt:(pick('gal_locked_'+LK.k)||'Nie.')+' ('+LK.why+')',ord:false,top};const F=(S.media||[]);const fav=F.filter(m=>m.fav||m.des),src=fav.length?fav:F;if(!src.length)return{txt:pick('c_show_none')||'Galeria jest pusta.',ord:false,top};const m=src[Math.floor(Math.random()*src.length)];galUrl(m.id);return{txt:mpick('c_show'),ord:false,top,media:m.id};}if(postE()&&(top==='hello'||top==='horny'||top==='what')){return{txt:pick('c_post')||'…',ord:false,calm:true,top,sid:null};}const {c,s}=chatCtx(),t=tension(),hi=t>=60;const op=S.master.pens.find(p=>p.st==='open');
   const it=s?S.items.find(i=>i.id===s.itemId):null;
   const v={czas:s?dur(wearMs(s)):'',rozmiar:it?it.alias:(s?alias(s.cat):''),pokuta:op?penLine(op):''};
   let pools=[];if(top==='what'&&op&&Math.random()<.5)pools=['c_what_pen'];
@@ -2031,6 +2089,10 @@ const ACT={
   chat(){if(!S.master.on){toast('Tryb pana jest wyłączony w Ustawieniach.');return;}chatOpen();},
   tmcancel(){tmCancel();},
   galf(d){galFilter=d.v;render();},
+  gseg(d){galSeg=d.v;render();},seans(){if(galLock())return render();seansStart();},linkadd(){linkAddSheet();},
+  lrate(d){const l=(S.links||[]).find(z=>z.id===d.id);if(l){l.r=l.r===+d.v?0:+d.v;save();render();}},
+  ldel(d){if(!confirmDel){confirmDel=true;toast('Dotknij ✕ jeszcze raz');setTimeout(()=>confirmDel=false,3000);return;}confirmDel=false;S.links=S.links.filter(z=>z.id!==d.id);save();render();},
+  lopen(d){if(galLock()){toast('Galeria zamknięta przez pana.');return;}const l=(S.links||[]).find(z=>z.id===d.id);if(!l)return;l.last=Date.now();save();if((S.settings.linkApp||'chrome')==='chrome')location.href=chromeUrl(l.url);else window.open(l.url,'_blank','noopener');},
   gview(d){galView(d.id);},
   shower(){showerSheet();},
   hday(d){const i=+d.v,a=S.hyg.days;const j=a.indexOf(i);if(j>=0)a.splice(j,1);else a.push(i);save();render();},
@@ -2186,6 +2248,8 @@ $('#view').addEventListener('change',ev=>{
   else if(s==='fx')S.settings.fx=el.value==='1';
   else if(s==='master')S.master.on=el.value==='1';
   else if(s==='mord')S.master.freq=['off','rare','mid','often'].includes(el.value)?el.value:'mid';
+  else if(s==='galplug')S.settings.galPlug=el.value==='1';
+  else if(s==='linkapp')S.settings.linkApp=el.value==='safari'?'safari':'chrome';
   else if(s==='galdes')S.settings.galDes=['off','some','always'].includes(el.value)?el.value:'some';
   else if(s==='pday')S.plugDay.on=el.value==='1';
   else if(s==='pdow')S.plugDay.dow=+el.value;
