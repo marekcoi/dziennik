@@ -1548,7 +1548,7 @@ function renderSet(){
   h+=`<div class="sec">Dostęp</div><button class="setbtn" data-act="lock">Zablokuj teraz</button><button class="setbtn" data-act="chpin">Zmień PIN</button>${META.wFace?'<button class="setbtn" data-act="faceOff">🙂 Wyłącz Face ID</button>':'<button class="setbtn" data-act="faceOn">🙂 Włącz Face ID</button>'}<div class="info" style="margin:-2px 0 10px">Face ID tworzy klucz dostępu „dziennik” w aplikacji Hasła (iOS 18+). PIN działa zawsze jako zapasowy; licznik błędnych prób dotyczy tylko PIN-u.</div>`;
   h+=`<div class="sec">Kopia zapasowa</div><p class="info">Ostatnia kopia: ${S.seen.lastExp?Math.floor((Date.now()-S.seen.lastExp)/864e5)+' d temu':'nigdy'}</p><button class="setbtn" data-act="exp">Eksportuj zaszyfrowaną kopię</button><button class="setbtn" data-act="imp">Importuj kopię</button>`;
   h+=`<div class="sec">Strefa ryzyka</div><button class="setbtn danger" data-act="wipeAll">Usuń wszystkie dane</button>`;
-  h+=`<div class="info">Dane są tylko na tym urządzeniu, zaszyfrowane AES-256-GCM kluczem z PIN-u (PBKDF2, ${ITER.toLocaleString('pl-PL')} iteracji). Aplikacja nie ma dostępu do sieci. Wersja: v46.<br>Sesji: ${S.sessions.length} · zdarzeń: ${S.events.length} · przedmiotów: ${S.items.length}</div>`;
+  h+=`<div class="info">Dane są tylko na tym urządzeniu, zaszyfrowane AES-256-GCM kluczem z PIN-u (PBKDF2, ${ITER.toLocaleString('pl-PL')} iteracji). Aplikacja nie ma dostępu do sieci. Wersja: v47.<br>Sesji: ${S.sessions.length} · zdarzeń: ${S.events.length} · przedmiotów: ${S.items.length}</div>`;
   $('#view').innerHTML=h;
 }
 
@@ -2183,12 +2183,12 @@ const AGK={
   mperm:{lab:p=>`${alias('M')} z ${p.e}× edging, bez ${alias('E')}`,xp:p=>30+p.e*5,start:'M'},
   milk:{lab:()=>L('k_milk'),xp:()=>40},
   mch:{lab:p=>`Wyzwanie miesiąca: ${p.lab} +${p.k}`,xp:p=>25+p.k*10},
-  nopen:{lab:p=>`bez ${alias('M')} do ${hmd(p.until)}`,xp:()=>30},
+  nopen:{lab:p=>`Zakaz: ${alias('M')} do ${hmd(p.until)}`,xp:()=>30},
   rest:{lab:()=>'odpoczynek — bez zadań',xp:()=>0},
-  pstreak:{lab:p=>`${alias('P')} non stop ${p.d} ${plF(p.d,['dzień','dni','dni'])} · przerwy ≤ 45 min`,xp:p=>100*p.d,start:'P'},
+  pstreak:{lab:p=>`${alias('P')} non stop ${p.d} ${plF(p.d,['dzień','dni','dni'])} · przerwy ≤ 45 min · duży też się liczy`,xp:p=>100*p.d,start:'P'},
   gsess:{lab:p=>`${(S.items.find(i=>i.big&&!i.planned)||{}).alias||alias('P')} ≥ ${p.min} min`,xp:p=>40+Math.round(p.min/2)},
   quick:{lab:p=>p.t,xp:()=>15,quick:1}};
-function smallGap(a,b){const iv=[];for(const s of S.sessions){if(s.cat!=='P'||isBig(s))continue;const st=s.start,en=s.end||Date.now();if(en<=a||st>=b)continue;let segs=[[Math.max(a,st),Math.min(b,en)]];const pz=[...(s.pauses||[])];if(s.pauseAt&&!s.end)pz.push([s.pauseAt,Date.now()]);
+function smallGap(a,b){const iv=[];for(const s of S.sessions){if(s.cat!=='P')continue;const st=s.start,en=s.end||Date.now();if(en<=a||st>=b)continue;let segs=[[Math.max(a,st),Math.min(b,en)]];const pz=[...(s.pauses||[])];if(s.pauseAt&&!s.end)pz.push([s.pauseAt,Date.now()]);
   for(const [p0,p1] of pz){const nx=[];for(const [x,y] of segs){if(p1<=x||p0>=y){nx.push([x,y]);continue;}if(p0>x)nx.push([x,p0]);if(p1<y)nx.push([p1,y]);}segs=nx;}iv.push(...segs);}
   iv.sort((x,y)=>x[0]-y[0]);let last=a,mg=0,worn=0;for(const [x,y] of iv){if(x>last)mg=Math.max(mg,x-last);if(y>last){worn+=y-Math.max(x,last);last=y;}}mg=Math.max(mg,b-last);return{mg,worn};}
 const hmd=t=>{const d=new Date(t),td=dayStart(Date.now());const day=dayStart(t)===td?'':dayStart(t)===td+864e5?'jutro ':DN[d.getDay()]+' ';return day+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
@@ -2211,7 +2211,7 @@ function agCheck(o,now=Date.now()){const a=o.at,b=o.due,p=o.p;const ss=S.session
     case 'pstreak':{const e=Math.min(b,now),g=smallGap(a,e);if(g.mg>45*6e4)return'fail';return now>=b?'done':'open';}
     case 'gsess':return ss.some(s=>s.cat==='P'&&isBig(s)&&s.end&&wearMs(s)>=p.min*6e4)?'done':now>b?'fail':'open';
     case 'quick':return p.ok?'done':now>b?'fail':'open';}return'open';}
-function agSweep(){if(!S.master||!S.master.ag)return[];const out=[];for(const o of S.master.ag){if(o.st!=='open')continue;const r=agCheck(o);if(r!=='open'){o.st=r;o.fin=Date.now();out.push(o);}}if(out.length)save();return out;}
+function agSweep(){if(!S.master||!S.master.ag)return[];const out=[];if(S.master.ag.some(o=>o.st==='open'&&o.kind==='pstreak'))for(const o of S.master.ag)if(o.st==='open'&&o.kind==='keep'&&o.p.cat==='P'){o.st='void';o.fin=Date.now();}for(const o of S.master.ag){if(o.st!=='open')continue;const r=agCheck(o);if(r!=='open'){o.st=r;o.fin=Date.now();out.push(o);}}if(out.length)save();return out;}
 function mkOrd(kind,p,dueH,due){const now=Date.now();return{id:uid(),kind,p,at:now,due:due||now+dueH*36e5,st:'open',seen:false};}
 const endOfDay=()=>dayStart(Date.now())+23.98*36e5;
 const round15=t=>Math.ceil(t/9e5)*9e5;
@@ -2219,7 +2219,7 @@ function agendaGen(){if(!leadOn())return[];const M=S.master;M.ag=M.ag||[];agSwee
   const op=agOpen(),add=[],has=k=>op.some(o=>o.kind===k)||add.some(o=>o.kind===k);const b=brain(),act=S.sessions.filter(s=>!s.end);
   if(postE()){if(!has('rest'))add.push(mkOrd('rest',{},0,status().lastE+36*36e5));}
   else{
-    for(const s of act){if(['P','R','K'].includes(s.cat)&&!op.some(o=>o.kind==='keep'&&o.p.sid===s.id)&&!s.pauseAt){
+    for(const s of act){if(['P','R','K'].includes(s.cat)&&!(s.cat==='P'&&op.some(o=>o.kind==='pstreak'))&&!op.some(o=>o.kind==='keep'&&o.p.sid===s.id)&&!s.pauseAt){
       const day=dayStart(now),rnd=(a,b)=>a+Math.random()*(b-a);let until;
       if(s.cat==='R'){const cap=Math.min(s.start+16*36e5,day+23*36e5);until=round15(Math.min(cap,now+rnd(3,10)*36e5));}
       else if(s.cat==='P'&&isBig(s)){until=round15(Math.min(s.start+2*36e5,now+rnd(0.75,1.5)*36e5,day+22.5*36e5));}
@@ -2274,7 +2274,7 @@ function leadCard(){if(!leadOn())return '';agSweep();const op=agOpen().filter(o=
   return `<div class="card lead"><div class="mch-h"><b>👑 Pan</b><span>${op.length?op.length+' '+plF(op.length,['rozkaz','rozkazy','rozkazów']):'brak rozkazów'}</span></div>
    <button class="msg m2 mm${S.settings.discreet?' blur':''}" data-act="chat">${esc(leadCard.t||'')}</button>
    ${op.map(o=>{const pr=agProg(o),st=AGK[o.kind].start,can=st&&!S.sessions.some(s=>!s.end&&s.cat===st);return `<div class="agr"><div class="agt"><span>${esc(agLine(o))}</span><small class="num">do ${hmd(o.due)} · +${o.xp} XP</small></div>${pr>0?`<div class="tb"><i style="width:${Math.round(pr*100)}%"></i></div>`:''}
-     <div class="aga">${AGK[o.kind].quick?`<button class="chip on" data-act="agq" data-id="${o.id}">Wykonane, panie</button>`:''}${o.kind==='pstreak'?(()=>{const g=smallGap(o.at,Math.min(o.due,Date.now()));return `<small class="hint">najdłuższa przerwa: ${Math.round(g.mg/6e4)} min · teraz ${S.sessions.some(z=>z.cat==='P'&&!isBig(z)&&!z.end&&!z.pauseAt)?'✓ w środku':'<b style="color:#FF9AAE">pusto</b>'}</small>`;})():''}${can?`<button class="chip" data-act="start" data-cat="${st}">▶ ${esc(alias(st))}</button>`:''}${AGK[o.kind].shower&&!showerDoneToday()?`<button class="chip" data-act="shower">▶ prysznic</button>`:''}</div></div>`;}).join('')}</div>`;}
+     <div class="aga">${AGK[o.kind].quick?`<button class="chip on" data-act="agq" data-id="${o.id}">Wykonane, panie</button>`:''}${o.kind==='pstreak'?(()=>{const g=smallGap(o.at,Math.min(o.due,Date.now()));return `<small class="hint">najdłuższa przerwa: ${Math.round(g.mg/6e4)} min · teraz ${S.sessions.some(z=>z.cat==='P'&&!z.end&&!z.pauseAt)?'✓ w środku':'<b style="color:#FF9AAE">pusto</b>'}</small>`;})():''}${can?`<button class="chip" data-act="start" data-cat="${st}">▶ ${esc(alias(st))}</button>`:''}${AGK[o.kind].shower&&!showerDoneToday()?`<button class="chip" data-act="shower">▶ prysznic</button>`:''}</div></div>`;}).join('')}</div>`;}
 /* ---------- rozmowa z panem ---------- */
 const CTOP=[['horny','🔥','Jestem napalony, panie'],['cum','💦','Chcę się spuścić'],['what','👉','Co mam teraz robić?'],['use','⛓','Użyj mnie, panie'],['tell','🗣','Powiedz, co mi zrobisz'],
   ['punish','💀','Ukarz mnie'],['praise','👑','Pochwal mnie'],['thanks','🙏','Dziękuję, panie'],['doubt','💭','Mam wątpliwości'],['after','😶','Czuję się źle po wytrysku'],['much','⏸','Chyba przesadzam'],['pain','🩹','Boli / coś jest nie tak'],['show','🎞','Pokaż mi coś, panie']];
