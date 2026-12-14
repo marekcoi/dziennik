@@ -1346,7 +1346,7 @@ function renderNow(){
   $('#view').innerHTML=h;updateLive();animateXP(g);
 }
 function updateLive(){
-  if(S){vTick();seansTick();tmTick();ordTick();document.querySelectorAll('[data-mwait]').forEach(el=>{const l=+el.dataset.mwait-Date.now();el.textContent=l>0?hms(l).slice(-5):'00:00';if(l<=0){const b=document.querySelector('[data-x="decide"]');if(b&&b.disabled){b.disabled=false;b.style.opacity=1;}}});}
+  if(S){vTick();seansTick();tmTick();ordTick();snTick();document.querySelectorAll('[data-mwait]').forEach(el=>{const l=+el.dataset.mwait-Date.now();el.textContent=l>0?hms(l).slice(-5):'00:00';if(l<=0){const b=document.querySelector('[data-x="decide"]');if(b&&b.disabled){b.disabled=false;b.style.opacity=1;}}});}
   if(!S||tab!=='now')return;const now=Date.now();
   document.querySelectorAll('[data-start]').forEach(el=>{if(!el.dataset.frozen)el.textContent=hms(now-+el.dataset.start);});
   document.querySelectorAll('[data-pause]').forEach(el=>el.textContent=hms(now-+el.dataset.pause));
@@ -1563,7 +1563,7 @@ function renderSet(){
   h+=`<div class="sec">Dostęp</div><button class="setbtn" data-act="lock">Zablokuj teraz</button><button class="setbtn" data-act="chpin">Zmień PIN</button>${META.wFace?'<button class="setbtn" data-act="faceOff">🙂 Wyłącz Face ID</button>':'<button class="setbtn" data-act="faceOn">🙂 Włącz Face ID</button>'}<div class="info" style="margin:-2px 0 10px">Face ID tworzy klucz dostępu „dziennik” w aplikacji Hasła (iOS 18+). PIN działa zawsze jako zapasowy; licznik błędnych prób dotyczy tylko PIN-u.</div>`;
   h+=`<div class="sec">Kopia zapasowa</div><p class="info">Ostatnia kopia: ${S.seen.lastExp?Math.floor((Date.now()-S.seen.lastExp)/864e5)+' d temu':'nigdy'}</p><button class="setbtn" data-act="exp">Eksportuj zaszyfrowaną kopię</button><button class="setbtn" data-act="imp">Importuj kopię</button>`;
   h+=`<div class="sec">Strefa ryzyka</div><button class="setbtn danger" data-act="wipeAll">Usuń wszystkie dane</button>`;
-  h+=`<div class="info">Dane są tylko na tym urządzeniu, zaszyfrowane AES-256-GCM kluczem z PIN-u (PBKDF2, ${ITER.toLocaleString('pl-PL')} iteracji). Aplikacja nie ma dostępu do sieci. Wersja: v52.<br>Sesji: ${S.sessions.length} · zdarzeń: ${S.events.length} · przedmiotów: ${S.items.length}</div>`;
+  h+=`<div class="info">Dane są tylko na tym urządzeniu, zaszyfrowane AES-256-GCM kluczem z PIN-u (PBKDF2, ${ITER.toLocaleString('pl-PL')} iteracji). Aplikacja nie ma dostępu do sieci. Wersja: v53.<br>Sesji: ${S.sessions.length} · zdarzeń: ${S.events.length} · przedmiotów: ${S.items.length}</div>`;
   $('#view').innerHTML=h;
 }
 
@@ -2303,11 +2303,30 @@ function agendaGen(){if(!leadOn())return[];const M=S.master;M.ag=M.ag||[];agSwee
   const room=Math.max(0,5-agOpen().filter(o=>o.kind!=='rest').length);const pri=['rest','keep','nopen','shower','pstreak','quick','pwear','dsess','gsess','mch','rwear','mperm','milk'];add.sort((x,y)=>pri.indexOf(x.kind)-pri.indexOf(y.kind));
   for(const o of add.slice(0,Math.min(4,room+(add[0]&&add[0].kind==='rest'?1:0)))){o.xp=AGK[o.kind].xp(o.p);M.ag.push(o);}
   M.ag=M.ag.slice(-200);M.agAt=now;if(add.length)save();return add.slice(0,3);}
-function agLine(o){return AGK[o.kind].lab(o.p);}
-function leadPop(){const nw=((S.master&&S.master.ag)||[]).filter(o=>o.st==='open'&&!o.seen);if(!nw.length||!document.getElementById('sheet').hidden)return;nw.forEach(o=>o.seen=true);save();
-  const rest=nw.find(o=>o.kind==='rest');navigator.vibrate&&navigator.vibrate([60,40,60]);const lt=mpick(rest?'ld_rest':'ld_new');say(lt+' '+nw.filter(o=>o.kind!=='rest').map(agLine).join('. '));
+function agLine(o){return AGK[o.kind].lab(o.p)+(o.p&&o.p.tw?' · '+o.p.tw:'');}
+function leadPop(){snWake();const nw=((S.master&&S.master.ag)||[]).filter(o=>o.st==='open'&&!o.seen);if(!nw.length||!document.getElementById('sheet').hidden)return;nw.forEach(o=>o.seen=true);save();
+  const rest=nw.find(o=>o.kind==='rest');navigator.vibrate&&navigator.vibrate([60,40,60]);const lt=mpick(rest?'ld_rest':nw.every(o=>o.snPing)?'sn_wake':'ld_new');say(lt+' '+nw.filter(o=>o.kind!=='rest').map(agLine).join('. '));
   showMsg(lt,{icon:rest?null:'ic_crown',btn:'Tak, panie',sub:nw.filter(o=>o.kind!=='rest').map(o=>`👉 ${esc(agLine(o))} · do ${hmd(o.due)}`).join('<br>')});}
 function agProg(o){const now=Date.now(),p=o.p;if(o.kind==='pstreak')return Math.min(1,(now-o.at)/(o.due-o.at));if(o.kind==='pwear')return Math.min(1,wearIn('P',o.at,now,false)/(p.h*36e5));if(o.kind==='rwear')return Math.min(1,wearIn('R',o.at,now)/(p.h*36e5));if(o.kind==='keep'||o.kind==='nopen'||o.kind==='rest')return Math.min(1,(now-o.at)/Math.max(1,o.due-o.at));if(o.kind==='mch')return Math.min(1,(mchV(p.id)-p.v0)/p.k);return 0;}
+/* ---------- odkładanie rozkazów ---------- */
+const SNK=['quick','pwear','dsess','gsess','rwear','shower','insp','milk','fsess','mch'];
+function snLeft(){const now=Date.now(),M=S.master;M.snz=(M.snz||[]).filter(t=>now-t<24*36e5);return Math.max(0,4-M.snz.length);}
+function snChance(o){let p=85;const m=mood();if(m==='okrutny')p-=25;else if(m==='laskawy')p+=10;if(o.kind==='insp')p-=30;if(o.sn)p-=25;if(S.master.cruelUntil>Date.now())p-=15;return Math.max(10,Math.min(95,Math.round(p*Math.min(1.1,adapt().chance))));}
+function snTick(){if(!leadOn()||!document.getElementById('sheet').hidden)return;const now=Date.now();if(((S.master&&S.master.ag)||[]).some(o=>o.st==='open'&&o.snUntil&&now>=o.snUntil&&!o.snPing)){snWake();render();setTimeout(leadPop,300);}}
+function snWake(){const now=Date.now();let ch=false;for(const o of agOpen())if(o.snUntil&&now>=o.snUntil&&!o.snPing){o.snPing=true;o.seen=false;ch=true;}if(ch)save();}
+function snSheet(id){const o=(S.master.ag||[]).find(z=>z.id===id);if(!o||o.st!=='open')return;const left=snLeft(),p=snChance(o),now=Date.now();
+  const opts=[[30,'30 min'],[60,'1 h'],[120,'2 h'],[240,'4 h']];const tm=new Date(now);tm.setDate(tm.getDate()+(tm.getHours()>=5?1:0));tm.setHours(8,0,0,0);const toMorning=Math.round((tm.getTime()-now)/6e4);
+  if(new Date().getHours()>=20&&o.kind!=='insp')opts.push([toMorning,'do rana (8:00)']);
+  openSheet(()=>`<div class="grab"></div><button class="chx" data-x="close">✕</button><h3>⏰ Odłożyć rozkaz?</h3><div class="kt">${esc(agLine(o))}</div>
+    ${left&&(o.sn||0)<2?`<p class="hint">Pan zgadza się w ok. ${p}% przypadków. Każde odłożenie: −15% XP za ten rozkaz i ryzyko „odsetek” — pan może coś dołożyć. Zostało ${left} z 4 odłożeń na dobę, ten rozkaz: ${2-(o.sn||0)} z 2.</p>
+    <div class="chips">${opts.map(([m,l])=>`<button class="chip" data-x="sn" data-v="${m}">${l}</button>`).join('')}</div>`:`<p class="hint">${!left?'Wykorzystałeś już 4 odłożenia w ciągu doby.':'Ten rozkaz był już odkładany dwa razy.'} Teraz albo wcale.</p>`}
+    <button class="link" data-x="close">jednak zrobię teraz</button>`,
+  (x,v)=>{if(x!=='sn')return closeSheet();const min=+v,M=S.master;M.snz.push(Date.now());
+    if(Math.random()*100>=p){save();closeSheet();const t=mpick('sn_no');say(t);showMsg(t,{icon:'cel_cage',btn:'Tak, panie',sub:`szansa była ${p}% · rozkaz zostaje: ${esc(agLine(o))}`});return;}
+    const now2=Date.now(),until=now2+min*6e4;o.sn=(o.sn||0)+1;o.snUntil=until;o.snPing=false;o.xp=Math.max(5,Math.round(o.xp*0.85));
+    if(o.kind==='quick'||o.kind==='insp')o.due=Math.max(o.due,until+(o.kind==='insp'?15:60)*6e4);else o.due=Math.max(o.due+min*6e4,until+30*6e4);
+    let tw='';if(Math.random()<.4){tw=mpick('sn_twist')||'';if(tw)o.p.tw=((o.p.tw?o.p.tw+' ':'')+tw).trim();}
+    save();closeSheet();render();const t=mpick('sn_yes');say(t);showMsg(t,{icon:'ic_crown',btn:'Dziękuję, panie',sub:`odłożone do ${hmd(until)} · termin ${hmd(o.due)} · +${o.xp} XP${tw?'<br>Odsetki pana: <b>'+esc(tw)+'</b>':''}`});});}
 function leadAllowed(cat){if(!leadOn())return true;if(['P','R','K','E'].includes(cat))return true;const op=agOpen();
   if(cat==='M')return op.some(o=>o.kind==='mperm');
   if(cat==='D'||cat==='F'){if(op.some(o=>o.kind===(cat==='D'?'dsess':'fsess')||o.kind==='shower'||o.kind==='mch'))return true;if(hygOn()&&showerToday()&&!showerDoneToday()&&!(xsToday()&&!xsToday().plan.d&&cat==='D')&&!(xsToday()&&!xsToday().plan.f&&cat==='F'))return true;if(((S.hyg&&S.hyg.log)||[]).some(x=>Date.now()-x.at<2*36e5))return true;}
@@ -2322,7 +2341,7 @@ function leadCard(){if(!leadOn())return '';agSweep();const op=agOpen().filter(o=
   const md=MOODS[mood()];return `<div class="card lead"><div class="mch-h"><b>👑 Pan <span class="eye"></span> <small class="mood">${md.em} ${md.lab}</small> <small class="mood">${dayChip()}</small></b><span>${op.length?op.length+' '+plF(op.length,['rozkaz','rozkazy','rozkazów']):'brak rozkazów'}</span></div>
    <button class="msg m2 mm${S.settings.discreet?' blur':''}" data-act="chat">${esc(leadCard.t||'')}</button>
    ${op.map(o=>{const pr=agProg(o),st=AGK[o.kind].start,can=st&&!S.sessions.some(s=>!s.end&&s.cat===st);return `<div class="agr"><div class="agt"><span>${esc(agLine(o))}</span><small class="num">do ${hmd(o.due)} · +${o.xp} XP</small></div>${pr>0?`<div class="tb"><i style="width:${Math.round(pr*100)}%"></i></div>`:''}
-     <div class="aga">${AGK[o.kind].quick?`<button class="chip on" data-act="agq" data-id="${o.id}">Wykonane, panie</button>`:''}${o.kind==='pstreak'?(()=>{const g=smallGap(o.at,Math.min(o.due,Date.now()));return `<small class="hint">najdłuższa przerwa: ${Math.round(g.mg/6e4)} min · teraz ${S.sessions.some(z=>z.cat==='P'&&!z.end&&!z.pauseAt)?'✓ w środku':'<b style="color:#FF9AAE">pusto</b>'}</small>`;})():''}${can?`<button class="chip" data-act="start" data-cat="${st}">▶ ${esc(alias(st))}</button>`:''}${AGK[o.kind].shower&&!showerDoneToday()?`<button class="chip" data-act="shower">▶ prysznic</button>`:''}</div></div>`;}).join('')}</div>`;}
+     <div class="aga">${AGK[o.kind].quick?`<button class="chip on" data-act="agq" data-id="${o.id}">Wykonane, panie</button>`:''}${o.kind==='pstreak'?(()=>{const g=smallGap(o.at,Math.min(o.due,Date.now()));return `<small class="hint">najdłuższa przerwa: ${Math.round(g.mg/6e4)} min · teraz ${S.sessions.some(z=>z.cat==='P'&&!z.end&&!z.pauseAt)?'✓ w środku':'<b style="color:#FF9AAE">pusto</b>'}</small>`;})():''}${can?`<button class="chip" data-act="start" data-cat="${st}">▶ ${esc(alias(st))}</button>`:''}${AGK[o.kind].shower&&!showerDoneToday()?`<button class="chip" data-act="shower">▶ prysznic</button>`:''}${SNK.includes(o.kind)&&(o.sn||0)<2&&!(o.snUntil>Date.now())?`<button class="chip" data-act="agsn" data-id="${o.id}">⏰ odłóż</button>`:''}${o.snUntil>Date.now()?`<small class="hint">⏰ odłożone do ${hmd(o.snUntil)}</small>`:''}</div></div>`;}).join('')}</div>`;}
 /* ---------- v49: głos · pakty · nastroje · kontrole · kampania · kasetka · plan · wykresy ---------- */
 /* głos pana */
 let VOICE=null;
@@ -2542,7 +2561,7 @@ const ACT={
   ask(){askSheet();},
   chat(){if(!S.master.on){toast('Tryb pana jest wyłączony w Ustawieniach.');return;}chatOpen();},
   tmcancel(){tmCancel();},
-  agq(d){const o=(S.master.ag||[]).find(z=>z.id===d.id);if(o&&o.st==='open'){o.p.ok=true;o.st='done';o.fin=Date.now();save();render();toast(mpick('ord_done')+' +15 XP');}},
+  agsn(d){snSheet(d.id);},agq(d){const o=(S.master.ag||[]).find(z=>z.id===d.id);if(o&&o.st==='open'){o.p.ok=true;o.st='done';o.fin=Date.now();save();render();toast(mpick('ord_done')+' +15 XP');}},
   vault(){vaultSheet();},week(){weekSheet();},calendar(){calSheet();},box(){boxSheet();},shortcuts(){scSheet();},vtest(){S.master.voice=true;say(mpick('m_t2')||'Słyszysz mnie?');},report(){reportSheet(false);},contract(){contractSheet();},
   galf(d){galFilter=d.v;render();},
   gseg(d){galSeg=d.v;render();},seans(){if(galLock())return render();seansStart();},linkadd(){linkAddSheet();},
