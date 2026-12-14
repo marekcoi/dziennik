@@ -1563,7 +1563,7 @@ function renderSet(){
   h+=`<div class="sec">Dostęp</div><button class="setbtn" data-act="lock">Zablokuj teraz</button><button class="setbtn" data-act="chpin">Zmień PIN</button>${META.wFace?'<button class="setbtn" data-act="faceOff">🙂 Wyłącz Face ID</button>':'<button class="setbtn" data-act="faceOn">🙂 Włącz Face ID</button>'}<div class="info" style="margin:-2px 0 10px">Face ID tworzy klucz dostępu „dziennik” w aplikacji Hasła (iOS 18+). PIN działa zawsze jako zapasowy; licznik błędnych prób dotyczy tylko PIN-u.</div>`;
   h+=`<div class="sec">Kopia zapasowa</div><p class="info">Ostatnia kopia: ${S.seen.lastExp?Math.floor((Date.now()-S.seen.lastExp)/864e5)+' d temu':'nigdy'}</p><button class="setbtn" data-act="exp">Eksportuj zaszyfrowaną kopię</button><button class="setbtn" data-act="imp">Importuj kopię</button>`;
   h+=`<div class="sec">Strefa ryzyka</div><button class="setbtn danger" data-act="wipeAll">Usuń wszystkie dane</button>`;
-  h+=`<div class="info">Dane są tylko na tym urządzeniu, zaszyfrowane AES-256-GCM kluczem z PIN-u (PBKDF2, ${ITER.toLocaleString('pl-PL')} iteracji). Aplikacja nie ma dostępu do sieci. Wersja: v51.<br>Sesji: ${S.sessions.length} · zdarzeń: ${S.events.length} · przedmiotów: ${S.items.length}</div>`;
+  h+=`<div class="info">Dane są tylko na tym urządzeniu, zaszyfrowane AES-256-GCM kluczem z PIN-u (PBKDF2, ${ITER.toLocaleString('pl-PL')} iteracji). Aplikacja nie ma dostępu do sieci. Wersja: v52.<br>Sesji: ${S.sessions.length} · zdarzeń: ${S.events.length} · przedmiotów: ${S.items.length}</div>`;
   $('#view').innerHTML=h;
 }
 
@@ -1833,27 +1833,54 @@ const cleanAss=()=>Date.now()-lastEnema()<3*36e5;
 const ATMRE=/zliż|wysmaruj (sobie )?(twarz|usta|policz)|śluz.{0,25}(twarz|usta|policz|ust)|rozsmaruj.{0,25}(twarz|usta|policz)|po wyjęciu.{0,30}(poliż|liż)|wyjmij.{0,40}(poliż|liż|usta)|prosto z dupy|w usta|przyłóż go do policzka|po ustach/i;
 let PFILT=null;
 function shaveDue(z){const l=(S.hyg.shave||{})[z]||0;return Date.now()-l>=(S.hyg.every||7)*864e5;}
-function showerToday(){return hygOn()&&S.hyg.days.includes((new Date().getDay()+6)%7);}
+function showerToday(){return hygOn()&&(S.hyg.days.includes((new Date().getDay()+6)%7)||!!xsToday());}
 function showerDoneToday(){const k=dayKey(Date.now());return (S.hyg.log||[]).some(x=>dayKey(x.at)===k);}
+/* ---------- prysznic poza planem ---------- */
+function xsToday(){const x=S.hyg&&S.hyg.extra;return x&&x.k===dayKey(Date.now())?x:null;}
+function xsPlan(){const now=Date.now(),D=864e5,b=brain(),F=fistState(),gk=S.items.find(i=>i.big&&!i.planned),md=MOODS[mood()],rk=riskInfo();
+  const lastLew=Math.max(0,...(S.hyg.log||[]).filter(x=>x.lew).map(x=>x.at)),lastG=Math.max(0,...S.sessions.filter(s=>s.cat==='P'&&isBig(s)).map(s=>s.start)),lastF=Math.max(0,...S.sessions.filter(s=>s.cat==='F').map(s=>s.start));
+  const calm=postE()||(rk&&rk.on);const free=typeof isFree==='function'&&isFree();
+  const pl={lew:(b.afterLew>b.noLew||now-lastLew>3*D||Math.random()<.4)?1:0,
+    d:calm?0:Math.round((15+5*Math.floor(Math.random()*4)+(free?10:0))*md.dur),
+    g:(!calm&&gk&&!F.inRest&&now-lastG>2*D&&Math.random()<.6)?Math.round((15+5*Math.floor(Math.random()*4))*md.dur):0,
+    f:(!calm&&F.un>=1&&!F.inRest&&now-lastF>5*D&&Math.random()<.35)?F.un:0,
+    nh:!calm&&Math.random()<.7?1:0,
+    tw:calm?'':(mpick('xs_twist')||'')};
+  if(pl.f)pl.lew=1;return pl;}
+function xsLines(pl){const gk=S.items.find(i=>i.big&&!i.planned),L0=[];
+  L0.push(pl.lew?'💧 lewatywa — obowiązkowa':'💧 lewatywa — nie dziś');
+  const o=shaveOrder();L0.push(o.length?'🪒 golisz: '+o.map(z=>L(SHZ.find(q=>q[0]===z)[1])).join(', '):'🪒 bez golenia');
+  L0.push(pl.d?`🍆 ${alias('D')} ${pl.d} min${pl.nh?', bez dotykania się':''}`:`🚫 bez ${alias('D')} — tylko mycie`);
+  if(pl.g&&gk)L0.push(`🍑 ${gk.alias} ${pl.g} min`);if(pl.f)L0.push(`✊ ${alias('F')}: etap ${pl.f}`);if(pl.tw)L0.push('👑 '+pl.tw);return L0;}
+function xsAsk(){if(!hygOn())return toast('Rytuał prysznica jest wyłączony w ustawieniach.');if(showerDoneToday())return toast('Prysznic już dziś zaliczony.');
+  const pl=xsPlan(),txt=mpick(pl.d?'xs_plan':'xs_plan_calm')||'Dobrze. Oto plan.';say(txt);
+  openSheet(()=>`<div class="grab"></div><button class="chx" data-x="close">✕</button><h3>🚿 Prysznic poza planem</h3><div class="cb p${S.settings.discreet?' blur':''}" style="max-width:100%">${esc(txt)}</div>
+    <div class="kt" style="margin-top:10px;line-height:1.7">${xsLines(pl).map(esc).join('<br>')}</div><p class="hint">Plan ustala pan. Przyjęty prysznic trzeba zaliczyć do końca dnia${leadOn()?' — inaczej rozkaz przepada z karą':''}.</p>
+    <button class="save" data-x="go">Tak, panie — idę pod prysznic</button><button class="link" data-x="close">jednak nie</button>`,
+  (x)=>{if(x!=='go')return closeSheet();S.hyg.extra={k:dayKey(Date.now()),plan:pl,at:Date.now()};
+    if(leadOn()){const M=S.master;M.ag=(M.ag||[]).filter(o=>!(o.kind==='shower'&&o.st==='open'));const o=mkOrd('shower',{lew:!!pl.lew,d:pl.d||0,f:!!pl.f,x:1},0,endOfDay());o.xp=AGK.shower.xp(o.p);o.seen=true;M.ag.push(o);}
+    save();closeSheet();render();showerSheet();});}
+function xsCard(){if(!hygOn()||showerToday()||showerDoneToday())return '';return `<div class="card hyg" style="padding:10px 14px"><div class="mch-h"><b>🚿 Prysznic poza planem</b><button class="chip" data-act="xshower">pan ustali plan</button></div></div>`;}
 function hygCard(){if(!hygOn())return '';const td=showerToday(),dn=showerDoneToday(),due=SHZ.filter(([z])=>shaveDue(z));
-  if(!td&&!cleanAss())return '';
+  if(!td&&!cleanAss())return xsCard();
   if(dn&&!cleanAss())return '';
   const ca=cleanAss();
-  return `<div class="card hyg"><div class="mch-h"><b>🚿 ${dn?'Prysznic zaliczony':td?'Dziś prysznic':'Higiena'}</b><span>${ca?`po lewatywie · jeszcze ${hm2(lastEnema()+3*36e5-Date.now())}`:td&&!dn?(()=>{const o=shaveOrder();const wy=shaveWhy();return o.length?(Object.values(wy).includes('kara')?'pan: golenie za karę — ':'pan: golisz ')+o.map(z=>esc(L(SHZ.find(q=>q[0]===z)[1]))).join(', '):'pan: dziś bez golenia';})():''}</span></div>
+  return `<div class="card hyg"><div class="mch-h"><b>🚿 ${dn?'Prysznic zaliczony':xsToday()?'Prysznic poza planem':td?'Dziś prysznic':'Higiena'}</b><span>${ca?`po lewatywie · jeszcze ${hm2(lastEnema()+3*36e5-Date.now())}`:td&&!dn?(()=>{const o=shaveOrder();const wy=shaveWhy();return o.length?(Object.values(wy).includes('kara')?'pan: golenie za karę — ':'pan: golisz ')+o.map(z=>esc(L(SHZ.find(q=>q[0]===z)[1]))).join(', '):'pan: dziś bez golenia';})():''}</span></div>
     ${!dn?`<button class="save" data-act="shower" style="margin-top:8px">Zacznij rytuał</button>`:''}</div>`;}
 const hm2=ms=>{const m=Math.max(0,Math.round(ms/6e4));return m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')+' min':m+' min';};
-function showerSheet(){const ord=shaveOrder(),w={lew:false,sh:{},t0:Date.now(),ord,shTxt:(()=>{const wy=shaveWhy(),str=ord.map(z=>L(SHZ.find(q=>q[0]===z)[1])).join(', ');if(!ord.length)return mpick('sh_none');if(Object.values(wy).includes('kara'))return mpick(['sh_cmd_kara','sh_cmd'],{strefy:str});if(ord.length===1&&wy.a==='odrost')return mpick(['sh_cmd_odrost','sh_cmd'],{strefy:str});return mpick('sh_cmd',{strefy:str});})()};const F=fistState(),gk=S.items.find(i=>i.big&&!i.planned);
+function showerSheet(){const ord=shaveOrder(),w={lew:false,sh:{},t0:Date.now(),ord,shTxt:(()=>{const wy=shaveWhy(),str=ord.map(z=>L(SHZ.find(q=>q[0]===z)[1])).join(', ');if(!ord.length)return mpick('sh_none');if(Object.values(wy).includes('kara'))return mpick(['sh_cmd_kara','sh_cmd'],{strefy:str});if(ord.length===1&&wy.a==='odrost')return mpick(['sh_cmd_odrost','sh_cmd'],{strefy:str});return mpick('sh_cmd',{strefy:str});})()};const F=fistState(),gk=S.items.find(i=>i.big&&!i.planned),XP=xsToday()&&xsToday().plan;if(XP)w.lew=w.lew;
   openSheet(()=>{const act=S.sessions.filter(s=>!s.end&&s.start>=w.t0-6e4);const hasD=act.some(s=>s.cat==='D'),hasG=act.some(s=>s.cat==='P'&&isBig(s));
-    return `<div class="grab"></div><button class="chx" data-x="close">✕</button><h3>🚿 Rytuał prysznica</h3>
+    return `<div class="grab"></div><button class="chx" data-x="close">✕</button><h3>🚿 Rytuał prysznica${XP?' · plan pana':''}</h3>${XP&&XP.tw?`<div class="cb p${S.settings.discreet?' blur':''}" style="max-width:100%;margin-bottom:6px">👑 ${esc(XP.tw)}</div>`:''}
     <ol class="rit">
-      <li><b>${esc(L('h_lew'))}</b> <small>opcjonalnie · +20 XP</small><br><button class="chip${w.lew?' on':''}" data-x="lew">💧 ${w.lew?'zrobione ✓':'zaznacz'}</button><p class="hint">Letnia czysta woda, 200–300 ml, 2–3 płukania aż do czystej. Odczekaj 10–15 min.</p></li>
+      <li><b>${esc(L('h_lew'))}</b> <small>${XP?(XP.lew?'pan: obowiązkowa':'pan: nie dziś'):'opcjonalnie'} · +20 XP</small><br><button class="chip${w.lew?' on':''}" data-x="lew">💧 ${w.lew?'zrobione ✓':'zaznacz'}</button><p class="hint">Letnia czysta woda, 200–300 ml, 2–3 płukania aż do czystej. Odczekaj 10–15 min.</p></li>
       <li><b>Golenie wg pana</b> <small>przed zabawą · +10 XP za strefę z rozkazu</small>
         <div class="cb p${S.settings.discreet?' blur':''}" style="max-width:100%;margin:6px 0">${esc(w.shTxt)}</div>
         ${w.ord.length?`<div class="chips">${w.ord.map(z=>{const k=SHZ.find(q=>q[0]===z)[1],wy=shaveWhy()[z];return `<button class="chip${w.sh[z]?' on':''}" data-x="sh" data-v="${z}">🪒 ${esc(L(k))}${w.sh[z]?' ✓':''} <small>${SHWHY[wy]||''}</small></button>`;}).join('')}</div>`:''}
         <p class="hint">Trymer, potem nowe ostrze, napięta skóra. Krem bez alkoholu. Jeśli się zatniesz, omiń tę strefę przy zabawie.</p></li>
       <li><b>Rozgrzewka</b> <small>5 min</small><p class="hint">Ciepła woda, palce, rozluźnianie. Gęsty lubrykant wodny albo hybrydowy.</p></li>
-      <li><b>${esc(alias('D'))} na przyssawce</b> <small>15 min</small><br>${hasD?'<span class="ok">▶ trwa</span>':`<button class="chip" data-x="sd">▶ start sesji ${esc(alias('D'))}</button>`}</li>
-      ${gk?`<li><b>${esc(gk.alias)}</b> <small>15–20 min</small><br>${F.inRest?'<span class="hint">przerwa regeneracyjna — pomiń</span>':hasG?'<span class="ok">▶ trwa</span>':`<button class="chip" data-x="sg">▶ start ${esc(gk.alias)}</button>`}</li>`:''}
+      ${XP&&!XP.d?`<li><b>🚫 Bez ${esc(alias('D'))}</b><p class="hint">Pan dziś nie pozwala. Tylko mycie.</p></li>`:`<li><b>${esc(alias('D'))} na przyssawce</b> <small>${XP?XP.d+' min'+(XP.nh?' · bez dotykania':''):'15 min'}</small><br>${hasD?'<span class="ok">▶ trwa</span>':`<button class="chip" data-x="sd">▶ start sesji ${esc(alias('D'))}</button>`}</li>`}
+      ${gk&&(!XP||XP.g)?`<li><b>${esc(gk.alias)}</b> <small>${XP?XP.g+' min':'15–20 min'}</small><br>${F.inRest?'<span class="hint">przerwa regeneracyjna — pomiń</span>':hasG?'<span class="ok">▶ trwa</span>':`<button class="chip" data-x="sg">▶ start ${esc(gk.alias)}</button>`}</li>`:''}
+      ${XP&&XP.f?`<li><b>${esc(alias('F'))}</b> <small>etap ${XP.f}</small><p class="hint">Tylko po lewatywie, z dużą ilością lubrykantu. Ból = koniec. Sesję uruchom zwykłym przyciskiem na ekranie Teraz.</p></li>`:''}
       <li><b>Mycie zabawek</b><p class="hint">Ciepła woda i łagodne mydło. Odbyt tylko z zewnątrz.</p></li></ol>
     <button class="save" data-x="fin">Zapisz prysznic · +40 XP</button>`;},
   (x,v,r)=>{if(x==='lew'){w.lew=!w.lew;r();}
@@ -2283,7 +2310,7 @@ function leadPop(){const nw=((S.master&&S.master.ag)||[]).filter(o=>o.st==='open
 function agProg(o){const now=Date.now(),p=o.p;if(o.kind==='pstreak')return Math.min(1,(now-o.at)/(o.due-o.at));if(o.kind==='pwear')return Math.min(1,wearIn('P',o.at,now,false)/(p.h*36e5));if(o.kind==='rwear')return Math.min(1,wearIn('R',o.at,now)/(p.h*36e5));if(o.kind==='keep'||o.kind==='nopen'||o.kind==='rest')return Math.min(1,(now-o.at)/Math.max(1,o.due-o.at));if(o.kind==='mch')return Math.min(1,(mchV(p.id)-p.v0)/p.k);return 0;}
 function leadAllowed(cat){if(!leadOn())return true;if(['P','R','K','E'].includes(cat))return true;const op=agOpen();
   if(cat==='M')return op.some(o=>o.kind==='mperm');
-  if(cat==='D'||cat==='F'){if(op.some(o=>o.kind===(cat==='D'?'dsess':'fsess')||o.kind==='shower'||o.kind==='mch'))return true;if(hygOn()&&showerToday()&&!showerDoneToday())return true;if(((S.hyg&&S.hyg.log)||[]).some(x=>Date.now()-x.at<2*36e5))return true;}
+  if(cat==='D'||cat==='F'){if(op.some(o=>o.kind===(cat==='D'?'dsess':'fsess')||o.kind==='shower'||o.kind==='mch'))return true;if(hygOn()&&showerToday()&&!showerDoneToday()&&!(xsToday()&&!xsToday().plan.d&&cat==='D')&&!(xsToday()&&!xsToday().plan.f&&cat==='F'))return true;if(((S.hyg&&S.hyg.log)||[]).some(x=>Date.now()-x.at<2*36e5))return true;}
   return false;}
 function leadBlock(cat){showMsg(mpick(['ld_block_'+cat.toLowerCase(),'ld_block']),{icon:'ic_lock',btn:'Proszę, panie',sub:`${esc(alias(cat))} tylko na rozkaz pana${cat!=='M'?' albo podczas rytuału prysznica':''}.`,then:()=>leadAsk(cat)});}
 function leadAsk(cat){const M=S.master,now=Date.now();M.lask=(M.lask||[]).filter(t=>now-t<24*36e5);if(M.lask.length>=2){showMsg(mpick('ld_ask_limit'),{icon:'ic_lock',sub:'Dwie prośby na dobę.'});return;}M.lask.push(now);
@@ -2523,7 +2550,7 @@ const ACT={
   ldel(d){if(!confirmDel){confirmDel=true;toast('Dotknij ✕ jeszcze raz');setTimeout(()=>confirmDel=false,3000);return;}confirmDel=false;S.links=S.links.filter(z=>z.id!==d.id);save();render();},
   lopen(d){if(galLock()){toast('Galeria zamknięta przez pana.');return;}const l=(S.links||[]).find(z=>z.id===d.id);if(!l)return;l.last=Date.now();save();if((S.settings.linkApp||'chrome')==='chrome')location.href=chromeUrl(l.url);else window.open(l.url,'_blank','noopener');},
   gview(d){galView(d.id);},
-  shower(){showerSheet();},
+  xshower(){xsAsk();},shower(){showerSheet();},
   hday(d){const i=+d.v,a=S.hyg.days;const j=a.indexOf(i);if(j>=0)a.splice(j,1);else a.push(i);save();render();},
   mback(){S.master.breakUntil=0;save();render();},
   pen(d){const p=S.master.pens.find(z=>z.id===d.id);if(!p)return;showMsg(mpick('m_pen_'+p.kind,{n:p.n})||penLine(p),{icon:'cel_skull',sub:`⛓ ${esc(penLine(p))}<br>termin: ${new Date(p.due).toLocaleString('pl-PL',{weekday:'short',hour:'2-digit',minute:'2-digit'})}`+(PK[p.kind].hard?'<br>Zaliczy się samo, jeśli wytrzymasz do terminu.':'<br>Zaliczy się samo po zapisaniu pasującej sesji.')});},
