@@ -134,7 +134,7 @@ td.r,th.r{text-align:right}
 .gadd{width:auto!important;padding:8px 14px!important;margin:0!important}.ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.gcell{position:relative;aspect-ratio:1;overflow:hidden;border-radius:8px;background:#222;padding:0}
 .pact{display:flex;gap:8px;margin:10px 0}.pact>div{flex:1;background:rgba(255,255,255,.05);border-radius:12px;padding:10px}.pact small{display:block;font-size:10px;letter-spacing:1px;color:var(--tx3);margin-bottom:4px}.pact b{font-size:14px;line-height:1.35}
 .mood{font-size:12px;font-weight:600;color:#C9A8E0;margin-left:4px}.eye{display:inline-block;width:18px;height:10px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#000 0 2px,#FF4D6A 3px 4px,#ffd9df 5px);vertical-align:middle;animation:blink 6s infinite}@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
-.card.camp{cursor:pointer}.cvch{border-top:1px solid rgba(255,255,255,.07)}.cvh{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;color:inherit;padding:10px 2px;text-align:left;font:inherit}.cvh small{color:var(--tx3);font-size:12px}.cvch.done .cvh b{color:#E0567A}.cvch.cur .cvh b{color:#FF9AAE}.cvch.fut .cvh b{color:var(--tx2)}.cvb{padding:0 2px 12px}.cvt{font-size:14px;line-height:1.45;background:rgba(255,255,255,.04);border-radius:10px;padding:8px 10px;margin-top:4px}
+.card.camp{cursor:pointer}.tapc{display:flex;flex-direction:column;align-items:center;justify-content:center;width:160px;height:160px;margin:10px auto;border-radius:50%;border:2px solid #B33DFF;background:radial-gradient(circle,#3a1650,#1a0d24);color:#fff}.tapc b{font-size:48px}.tapc small{color:var(--tx3)}.cvch{border-top:1px solid rgba(255,255,255,.07)}.cvh{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;color:inherit;padding:10px 2px;text-align:left;font:inherit}.cvh small{color:var(--tx3);font-size:12px}.cvch.done .cvh b{color:#E0567A}.cvch.cur .cvh b{color:#FF9AAE}.cvch.fut .cvh b{color:var(--tx2)}.cvb{padding:0 2px 12px}.cvt{font-size:14px;line-height:1.45;background:rgba(255,255,255,.04);border-radius:10px;padding:8px 10px;margin-top:4px}
 .card.camp{border-color:#5A0A14;background:linear-gradient(160deg,#2A0A10,var(--card) 70%)}.card.camp .mch-h{display:flex;justify-content:space-between}.card.camp .mch-h span{font-size:12px;color:#FF9AAE}.campd{display:flex;gap:4px;margin-top:8px}.campd i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.08)}.campd i.on{background:#E0567A}.campd i.cur{background:linear-gradient(90deg,#E0567A,rgba(224,86,122,.2))}
 .chart{width:100%;height:auto;margin:4px 0 10px}.chart text{font-size:9px;fill:var(--tx3)}.wkd{padding:8px 0;border-top:1px solid rgba(255,255,255,.07)}.wkd b{font-size:13px}.wki{font-size:14px;margin:4px 0 0 4px}.wki small{color:var(--tx3)}
 html[data-heat="2"] body{background:radial-gradient(120% 60% at 50% 0%,rgba(120,30,90,.25),transparent 70%),var(--bg)}html[data-heat="3"] body{background:radial-gradient(120% 70% at 50% 0%,rgba(150,20,50,.35),transparent 70%),var(--bg)}
@@ -1144,7 +1144,7 @@ function computeGame0(now=Date.now()){
       if(y===ny&&nm===11)season={type:'adv',days,n};}}
   let mHold=0,mNo=0,mPerm=0,mPen=0,mOrd=0;
   if(S.master){for(const a of S.master.asks){if(a.at>now)continue;if(a.res==='hold'){mHold++;add(a.at,40,'mhold');}else if(a.res==='no')mNo++;}
-    for(const p of S.master.pens){if(p.st==='done'&&p.fin<=now){mPen++;add(p.fin,p.src==='task'?80:60,'pen');}else if(p.st==='fail'&&p.fin<=now)add(p.fin,-40,'penf');}}
+    for(const p of S.master.pens){if(p.st==='done'&&p.fin<=now){mPen++;add(p.fin,(p.src==='task'?80:60)*(p.stack||1),'pen');}else if(p.st==='fail'&&p.fin<=now)add(p.fin,-40,'penf');}}
   for(const x of ((S.hyg&&S.hyg.log)||[]))if(x.at<=now)add(x.at,40+(x.lew?20:0)+(x.sh||[]).length*10,'hyg');
   for(const x of (S.seans||[]))if(x.at<=now)add(x.at,60,'ord');
   for(const P of ((S.master&&S.master.pacts)||[]))if(P.st==='fail'&&P.fin<=now)add(P.fin,-150,'penf');
@@ -1565,7 +1565,7 @@ function renderSet(){
   h+=`<div class="sec">Dostęp</div><button class="setbtn" data-act="lock">Zablokuj teraz</button><button class="setbtn" data-act="chpin">Zmień PIN</button>${META.wFace?'<button class="setbtn" data-act="faceOff">🙂 Wyłącz Face ID</button>':'<button class="setbtn" data-act="faceOn">🙂 Włącz Face ID</button>'}<div class="info" style="margin:-2px 0 10px">Face ID tworzy klucz dostępu „dziennik” w aplikacji Hasła (iOS 18+). PIN działa zawsze jako zapasowy; licznik błędnych prób dotyczy tylko PIN-u.</div>`;
   h+=`<div class="sec">Kopia zapasowa</div><p class="info">Ostatnia kopia: ${S.seen.lastExp?Math.floor((Date.now()-S.seen.lastExp)/864e5)+' d temu':'nigdy'}</p><button class="setbtn" data-act="exp">Eksportuj zaszyfrowaną kopię</button><button class="setbtn" data-act="imp">Importuj kopię</button>`;
   h+=`<div class="sec">Strefa ryzyka</div><button class="setbtn danger" data-act="wipeAll">Usuń wszystkie dane</button>`;
-  h+=`<div class="info">Dane są tylko na tym urządzeniu, zaszyfrowane AES-256-GCM kluczem z PIN-u (PBKDF2, ${ITER.toLocaleString('pl-PL')} iteracji). Aplikacja nie ma dostępu do sieci. Wersja: v54.<br>Sesji: ${S.sessions.length} · zdarzeń: ${S.events.length} · przedmiotów: ${S.items.length}</div>`;
+  h+=`<div class="info">Dane są tylko na tym urządzeniu, zaszyfrowane AES-256-GCM kluczem z PIN-u (PBKDF2, ${ITER.toLocaleString('pl-PL')} iteracji). Aplikacja nie ma dostępu do sieci. Wersja: v55.<br>Sesji: ${S.sessions.length} · zdarzeń: ${S.events.length} · przedmiotów: ${S.items.length}</div>`;
   $('#view').innerHTML=h;
 }
 
@@ -1959,14 +1959,43 @@ function penCheck(p,now=Date.now()){if(p.st!=='open')return p.st;const ss=S.sess
     case 'ring':return ss.some(s=>s.cat==='R'&&s.end&&wearMs(s)>=p.n*36e5)?'done':null;
     case 'shave':return ((S.hyg&&S.hyg.log)||[]).some(x=>x.at>p.at&&SHZ.every(([z])=>(x.sh||[]).includes(z)))?'done':null;}return null;})();
   return ok||(now>p.due?'fail':'open');}
-function penSweep(){if(!S.master||!mOn())return[];const out=[];for(const p of S.master.pens){if(p.st!=='open')continue;const r=penCheck(p);if(r!=='open'){p.st=r;p.fin=Date.now();out.push(p);
+function penSweep(){if(!S.master||!mOn())return[];penDedupe();const out=[];for(const p of S.master.pens){if(p.st!=='open')continue;const r=penCheck(p);if(r!=='open'){p.st=r;p.fin=Date.now();out.push(p);
     if(r==='fail'&&!p.esc){p.esc=1;const k=penAvail();const np=mkPen(k[Math.floor(Math.random()*k.length)],2,48,'fail');S.master.pens.push(np);p.next=np.id;}}}
   if(out.length)save();return out;}
+/* ---------- dowody wykonania + scalanie pokut ---------- */
+const QRE=/^\s*\[(n|c\d+|t\d+|w:[^\]|]+)(\|[pdrs])?\]\s*/i;
+function qParse(t){const m=String(t||'').match(QRE);if(!m)return{t:String(t||''),pf:null};const k=m[1],need=m[2]?m[2].slice(1):'';const pf=k==='n'?{k:'n'}:k[0]==='c'?{k:'c',n:+k.slice(1)}:k[0]==='t'?{k:'t',n:+k.slice(1)}:{k:'w',ph:k.slice(2).trim()};pf.need=need;return{t:String(t).replace(QRE,''),pf};}
+const qClean=t=>qParse(t).t;
+const qNorm=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
+function qDone(o,extra){o.p.ok=true;o.st='done';o.fin=Date.now();if(extra)Object.assign(o.p,extra);save();render();toast(mpick('ord_done')+' +'+(o.xp||15)+' XP');}
+function qNeedOK(pf){if(!pf.need)return '';const act=S.sessions.filter(s=>!s.end&&!s.pauseAt);if(pf.need==='p'&&!act.some(s=>s.cat==='P'))return `Nie widzę trwającej sesji ${alias('P')}. Rozkaz dotyczy korka, który masz w środku — najpierw ją zapisz.`;if(pf.need==='d'&&!act.some(s=>s.cat==='D'))return `Nie widzę trwającej sesji ${alias('D')}.`;if(pf.need==='r'&&!act.some(s=>s.cat==='R'))return `Nie widzę trwającej sesji ${alias('R')}.`;if(pf.need==='s'&&!act.some(s=>['P','D','F'].includes(s.cat)))return 'Nie widzę trwającej sesji P, D albo F.';return '';}
+function proofSheet(o){const {t,pf}=qParse(o.p.t);if(!pf){qDone(o);return;}const w={c:0,txt:''};
+  openSheet(()=>{const nb=qNeedOK(pf);return `<div class="grab"></div><button class="chx" data-x="close">✕</button><h3>👑 Dowód wykonania</h3><div class="kt${S.settings.discreet?' blur':''}">${esc(t)}</div>
+   ${nb?`<p class="hint" style="color:#FF9AAE">${esc(nb)}</p>`:''}
+   ${pf.k==='c'?`<p class="hint">Dotknij przy każdym powtórzeniu. Zaliczy się po ${pf.n}.</p><button class="tapc" data-x="tap"><b class="num">${pf.n-w.c}</b><small>zostało</small></button>`:''}
+   ${pf.k==='t'?`<p class="hint">Pan odmierza czas. Licznik ${pf.n} min — zaliczy się, gdy dobiegnie końca${pf.need==='p'?` i przez cały czas trwa sesja ${esc(alias('P'))}`:pf.need==='d'?` i przez cały czas trwa sesja ${esc(alias('D'))}`:pf.need==='r'?` i przez cały czas trwa sesja ${esc(alias('R'))}`:''}.</p><button class="save" data-x="tm"${S.master.timer||nb?' disabled style="opacity:.4"':''}>▶ Start licznika · ${pf.n} min</button>`:''}
+   ${pf.k==='w'?`<p class="hint">Przepisz dokładnie, kiedy to zrobisz:</p><div class="kt" style="font-weight:600">„${esc(pf.ph)}”</div><input data-k="txt" autocomplete="off" value="${esc(w.txt)}" placeholder="przepisz zdanie">`:''}
+   ${pf.k==='n'?`<p class="hint">Napisz panu tutaj, co najmniej 40 znaków. Pan to zapamięta i do tego wróci.</p><textarea data-k="txt" rows="4" style="width:100%">${esc(w.txt)}</textarea>`:''}
+   ${pf.k==='c'||pf.k==='w'||pf.k==='n'?`<button class="save" data-x="ok"${nb?' disabled style="opacity:.4"':''}>Wykonane, panie</button>`:''}
+   <p class="hint">Aplikacja nie widzi twojego ciała. Sprawdza to, co da się sprawdzić: sesje, czas, liczbę, twoje słowa. Reszta to twoja uczciwość wobec pana.</p>`;},
+  (x,v,r)=>{const nb=qNeedOK(pf);if(x==='tap'){if(w.c<pf.n){w.c++;navigator.vibrate&&navigator.vibrate(25);}r();}
+   else if(x==='tm'){if(nb||S.master.timer)return;closeSheet();o.due=Math.max(o.due,Date.now()+(pf.n+30)*6e4);save();tmStart({txt:t,min:pf.n,cat:{p:'P',d:'D',r:'R'}[pf.need]||null,src:'agq',oid:o.id});}
+   else if(x==='ok'){if(nb)return toast(nb);
+     if(pf.k==='c'&&w.c<pf.n)return toast(`Jeszcze ${pf.n-w.c}.`);
+     if(pf.k==='w'&&qNorm(w.txt)!==qNorm(pf.ph))return toast('Nie tak. Przepisz dokładnie.');
+     if(pf.k==='n'){if(w.txt.trim().length<40)return toast(`Za krótko: ${w.txt.trim().length}/40 znaków.`);S.master.notes=(S.master.notes||[]).concat([{at:Date.now(),t:w.txt.trim()}]).slice(-50);}
+     closeSheet();qDone(o,pf.k==='c'?{cnt:pf.n}:null);}
+   else closeSheet();},e=>{const k=e.target.dataset.k;if(k)w[k]=e.target.value;});}
+function noteQuote(){const N=(S.master.notes||[]).filter(n=>Date.now()-n.at<72*36e5&&Date.now()-n.at>2*36e5);if(!N.length||postE())return null;const n=N[Math.floor(Math.random()*N.length)];return mpick('nt_quote',{q:n.t.length>140?n.t.slice(0,137)+'…':n.t});}
+const PSTEP={dhf:10,deep:10,plug:2,big:15,ring:1,abst:2,nopen:1};
+function penMerge(q,p){q.stack=(q.stack||1)+1;if(PSTEP[q.kind])q.n=(q.n||0)+PSTEP[q.kind];if(q.kind==='abst'||q.kind==='nopen')q.due+=PSTEP[q.kind]*864e5;else q.due=Math.max(q.due,p.due);if(q.kind==='fist')q.n=Math.max(q.n||1,p.n||1);return q;}
+function penDedupe(){if(!S.master)return;const op=S.master.pens.filter(p=>p.st==='open'&&!p.pact).sort((a,b)=>a.at-b.at),seen={};let ch=false;
+  for(const p of op){const q=seen[p.kind];if(!q){seen[p.kind]=p;continue;}penMerge(q,p);p.st='merged';p.into=q.id;p.fin=Date.now();ch=true;}if(ch)save();}
 function assignPens(lost,src){const openK=new Set(S.master.pens.filter(p=>p.st==='open').map(p=>p.kind));const k0=penAvail(),k=k0.filter(x=>!openK.has(x)).length?k0.filter(x=>!openK.has(x)):k0,sev=lost>=10?3:lost>=5?2:1,out=[];
   if(src==='broke'){out.push(mkPen('abst',sev,0,src));if(!openK.has('nopen'))out.push(mkPen('nopen',Math.max(0,sev-1),0,src));}
   const pool=[...k];for(let i=0;i<(src==='broke'?1+(sev>=2?1:0):1);i++){if(!pool.length)break;out.push(mkPen(pool.splice(Math.floor(Math.random()*pool.length),1)[0],sev,src==='task'?24:48,src));}
-  S.master.pens.push(...out);save();return out;}
-const penLine=p=>`${PK[p.kind].lab(p)}`;
+  const res=[];for(const p of out){const q=S.master.pens.find(z=>z.st==='open'&&!z.pact&&z.kind===p.kind);if(q){penMerge(q,p);if(!res.includes(q))res.push(q);}else{S.master.pens.push(p);res.push(p);}}save();return res;}
+const penLine=p=>`${PK[p.kind].lab(p)}${p.stack>1?` · ×${p.stack}`:''}`;
 function penCard(){if(!mOn())return '';const op=S.master.pens.filter(p=>p.st==='open');if(!op.length)return '';
   return `<div class="card pen"><div class="mch-h"><b>⛓ Pokuta</b><span>${op.length} ${plF(op.length,['zadanie','zadania','zadań'])}</span></div>${op.map(p=>{const left=p.due-Date.now(),h=Math.max(0,Math.ceil(left/36e5));
     return `<button class="penr" data-act="pen" data-id="${p.id}"><span>${p.src==='task'?'📋':'⛓'} ${esc(penLine(p))}</span><small class="num">${PK[p.kind].hard?'trwa · ':''}${h>=48?Math.ceil(h/24)+' d':h+' h'}</small></button>`;}).join('')}</div>`;}
@@ -2053,6 +2082,7 @@ function tmStart(o){if(S.master.timer)return toast('Trwa już inny licznik.');S.
 function tmLeft(){const t=S.master&&S.master.timer;return t?t.start+t.min*6e4-Date.now():0;}
 function tmFinish(){const t=S.master.timer;if(!t||t.fin)return;t.fin=true;const cov=tmCover(t),ok=cov>=0.9;S.master.timer=null;
   const m=t.src==='chat'?chatLog.find(z=>z.tid===t.id):null;
+  if(ok&&t.oid){const o=(S.master.ag||[]).find(z=>z.id===t.oid);if(o&&o.st==='open'){o.p.ok=true;o.st='done';o.fin=Date.now();}}
   if(ok){const ss=t.sid&&S.sessions.find(z=>z.id===t.sid);if(ss)(ss.orders=ss.orders||[]).push({at:Date.now(),r:'d',t:t.min});else S.master.chatDone=(S.master.chatDone||[]).concat([{at:Date.now(),t:t.min}]).slice(-300);
     if(m)m.done=true;save();render();navigator.vibrate&&navigator.vibrate([120,80,120]);if(gfxOn())confetti();
     showMsg(mpick('tm_done'),{then:()=>{if(Math.random()<.4)galReward();else render();},icon:'ic_time',btn:'Dziękuję, panie',sub:`⏱ ${dur(t.min*6e4)} · +${10+Math.min(50,Math.round(t.min))} XP`+(t.cat?` · ✓ ${esc(alias(t.cat))} potwierdzone`:'')});}
@@ -2234,7 +2264,7 @@ const AGK={
   rest:{lab:()=>'odpoczynek — bez zadań',xp:()=>0},
   pstreak:{lab:p=>`${alias('P')} non stop ${p.d} ${plF(p.d,['dzień','dni','dni'])} · przerwy ≤ 45 min · duży też się liczy`,xp:p=>100*p.d,start:'P'},
   gsess:{lab:p=>`${(S.items.find(i=>i.big&&!i.planned)||{}).alias||alias('P')} ≥ ${p.min} min`,xp:p=>40+Math.round(p.min/2)},
-  quick:{lab:p=>p.t,xp:()=>15,quick:1},
+  quick:{lab:p=>qClean(p.t),xp:()=>15,quick:1},
   insp:{lab:()=>`Kontrola: ${alias('P')} w środku w 15 min`,xp:()=>25,start:'P'}};
 function smallGap(a,b){const iv=[];for(const s of S.sessions){if(s.cat!=='P')continue;const st=s.start,en=s.end||Date.now();if(en<=a||st>=b)continue;let segs=[[Math.max(a,st),Math.min(b,en)]];const pz=[...(s.pauses||[])];if(s.pauseAt&&!s.end)pz.push([s.pauseAt,Date.now()]);
   for(const [p0,p1] of pz){const nx=[];for(const [x,y] of segs){if(p1<=x||p0>=y){nx.push([x,y]);continue;}if(p0>x)nx.push([x,p0]);if(p1<y)nx.push([p1,y]);}segs=nx;}iv.push(...segs);}
@@ -2339,7 +2369,7 @@ function leadAsk(cat){const M=S.master,now=Date.now();M.lask=(M.lask||[]).filter
   if(yes){const o=cat==='M'?mkOrd('mperm',{e:2+Math.floor(Math.random()*3)},3):cat==='F'?mkOrd('fsess',{st:Math.max(1,fistState().un)},3):mkOrd('dsess',{min:15+5*Math.floor(Math.random()*3),act:null},3);o.xp=AGK[o.kind].xp(o.p);o.seen=true;M.ag.push(o);save();render();showMsg(mpick('ld_ask_yes'),{icon:'cel_throne',sub:'Rozkaz: '+esc(agLine(o))+' · do '+hmd(o.due)});}
   else{save();showMsg(mpick('ld_ask_no'),{icon:'cel_cage',sub:`szansa ${p}%`});}}
 function leadCard(){if(!leadOn())return '';agSweep();const op=agOpen().filter(o=>o.kind!=='rest'),rest=agOpen().find(o=>o.kind==='rest');const k=dayKey(Date.now())+'|'+Math.floor(new Date().getHours()/3)+'|'+op.length;
-  if(leadCard.k!==k){leadCard.k=k;leadCard.t=(Math.random()<.6&&calHead())||mpick(rest?'ld_rest':op.length?'ld_head':'ld_none');}
+  if(leadCard.k!==k){leadCard.k=k;leadCard.t=(Math.random()<.3&&noteQuote())||(Math.random()<.6&&calHead())||mpick(rest?'ld_rest':op.length?'ld_head':'ld_none');}
   const md=MOODS[mood()];return `<div class="card lead"><div class="mch-h"><b>👑 Pan <span class="eye"></span> <small class="mood">${md.em} ${md.lab}</small> <small class="mood">${dayChip()}</small></b><span>${op.length?op.length+' '+plF(op.length,['rozkaz','rozkazy','rozkazów']):'brak rozkazów'}</span></div>
    <button class="msg m2 mm${S.settings.discreet?' blur':''}" data-act="chat">${esc(leadCard.t||'')}</button>
    ${op.map(o=>{const pr=agProg(o),st=AGK[o.kind].start,can=st&&!S.sessions.some(s=>!s.end&&s.cat===st);return `<div class="agr"><div class="agt"><span>${esc(agLine(o))}</span><small class="num">do ${hmd(o.due)} · +${o.xp} XP</small></div>${pr>0?`<div class="tb"><i style="width:${Math.round(pr*100)}%"></i></div>`:''}
@@ -2585,7 +2615,7 @@ const ACT={
   ask(){askSheet();},
   chat(){if(!S.master.on){toast('Tryb pana jest wyłączony w Ustawieniach.');return;}chatOpen();},
   tmcancel(){tmCancel();},
-  agsn(d){snSheet(d.id);},agq(d){const o=(S.master.ag||[]).find(z=>z.id===d.id);if(o&&o.st==='open'){o.p.ok=true;o.st='done';o.fin=Date.now();save();render();toast(mpick('ord_done')+' +15 XP');}},
+  agsn(d){snSheet(d.id);},agq(d){const o=(S.master.ag||[]).find(z=>z.id===d.id);if(o&&o.st==='open'){if(o.kind==='quick'&&qParse(o.p.t).pf)proofSheet(o);else qDone(o);}},
   vault(){vaultSheet();},camp(){campSheet();},week(){weekSheet();},calendar(){calSheet();},box(){boxSheet();},shortcuts(){scSheet();},vtest(){S.master.voice=true;say(mpick('m_t2')||'Słyszysz mnie?');},report(){reportSheet(false);},contract(){contractSheet();},
   galf(d){galFilter=d.v;render();},
   gseg(d){galSeg=d.v;render();},seans(){if(galLock())return render();seansStart();},linkadd(){linkAddSheet();},
