@@ -1324,7 +1324,7 @@ function celebrate(then){
 function renderNow(){
   const act=S.sessions.filter(s=>!s.end).sort((a,b)=>a.start-b.start),d=new Date();
   let h=`<div class="hdr"><b>Teraz</b><span>${DN[d.getDay()]} ${d.getDate()} ${MN[d.getMonth()]}</span></div>`;
-  const g=computeGame();if(leadOn()){const nw=agendaGen();if(nw.length&&!leadCard.pop){leadCard.pop=1;setTimeout(()=>{leadCard.pop=0;leadPop();},700);}}h+=pfCard()+cfCard()+ciCard()+leadCard()+wkCard()+cgCard()+heroCard(g);
+  const g=computeGame();if(leadOn()){const nw=agendaGen();if(nw.length&&!leadCard.pop){leadCard.pop=1;setTimeout(()=>{leadCard.pop=0;leadPop();},700);}}h+=pfCard()+dcCard()+cfCard()+ciCard()+leadCard()+wkCard()+cgCard()+heroCard(g);
   for(const s of act){
     const k=S.cats[s.cat],lim=k.limit,it=itemName(s.itemId);
     h+=`<div class="active" style="background:linear-gradient(160deg,${k.color}38,var(--card) 65%);border-color:${k.color}66"><div class="top">${sym(s.cat)}<span class="t num" data-start="${s.start+pauseTotal(s)}"${s.pauseAt?` data-frozen="1"`:''}>${hms(wearMs(s))}</span><button class="stop" data-act="stop" data-id="${s.id}">Stop</button></div>`;
@@ -1450,7 +1450,7 @@ function renderStats(){
   const rated=LL.filter(x=>x.r),avgR=rated.length?rated.reduce((s,x)=>s+x.r,0)/rated.length:null;
   const cur=all.length?now-all[all.length-1].t:null;
   let longest=0;for(let i=1;i<LL.length;i++)longest=Math.max(longest,LL[i].t-LL[i-1].t);if(cur!=null&&n)longest=Math.max(longest,cur);
-  let h=`<div class="hdr"><b>Statystyki</b></div>`+(mOn()?`<div class="chips" style="margin:0 0 10px"><button class="chip" data-act="report">📊 Raport pana</button><button class="chip" data-act="contract">📜 Kontrakt${S.contract?' ✓':''}</button><button class="chip" data-act="vault">🔐 Sejf${S.vault&&S.vault.set?' ✓':''}</button><button class="chip" data-act="week">🗓 Plan tygodnia</button><button class="chip" data-act="box">🔑 Kasetka</button></div>`+campCard():'')+recordsCard()+chartsCard()+progressCard()+yearCal();
+  let h=`<div class="hdr"><b>Statystyki</b></div>`+(mOn()?`<div class="chips" style="margin:0 0 10px"><button class="chip" data-act="report">📊 Raport pana</button><button class="chip" data-act="contract">📜 Kontrakt${S.contract?' ✓':''}</button><button class="chip" data-act="vault">🔐 Sejf${S.vault&&S.vault.set?' ✓':''}</button><button class="chip" data-act="week">🗓 Plan tygodnia</button><button class="chip" data-act="box">🔑 Kasetka</button></div>`+campCard():'')+recordsCard()+ygCard()+chartsCard()+progressCard()+yearCal();
   h+=`<div class="seg">${CATS.filter(catOn).map(x=>`<button class="${x===c?'on':''}" data-act="sc" data-v="${x}" style="color:${S.cats[x].color}">${alias(x)}</button>`).join('')}</div>`;
   h+=`<div class="seg">${[[30,'30 dni'],[90,'90 dni'],[365,'rok'],[0,'całość']].map(([v,l])=>`<button class="${stat.range===v?'on':''}" data-act="sr" data-v="${v}">${l}</button>`).join('')}</div>`;
   const K=(l,v)=>`<div class="kpi"><small>${l}</small><b class="num">${v}</b></div>`;
@@ -1552,7 +1552,7 @@ function renderSet(){
    <div class="setrow"><label class="grow">🍑 dzień zatkanej dupy${yn('pday',!!(S.plugDay&&S.plugDay.on))}</label><label class="grow">w<select data-set="pdow">${['pn','wt','śr','cz','pt','sb','nd'].map((d,i)=>`<option value="${i}"${S.plugDay.dow===i?' selected':''}>${d}</option>`).join('')}</select></label></div>
    <div class="setrow"><span class="grow">dni prysznica</span><div class="chips">${['pn','wt','śr','cz','pt','sb','nd'].map((d,i)=>`<button class="chip${S.hyg.days.includes(i)?' on':''}" data-act="hday" data-v="${i}">${d}</button>`).join('')}</div></div>
    <div class="setrow"><label class="grow">🔊 głos pana${yn('mvoice',!!S.master.voice)}</label><label class="grow">tempo<select data-set="mvrate">${[['0.75','wolno'],['0.85','powoli'],['1','normalnie']].map(([a,b])=>`<option value="${a}"${String(S.master.vrate||'0.85')===a?' selected':''}>${b}</option>`).join('')}</select></label><button class="chip" data-act="vtest">▶ test</button></div>
-   <div class="setrow"><button class="chip" data-act="pfview">🙏 Profil upodobań i granic</button></div>
+   <div class="setrow"><button class="chip" data-act="pfview">🙏 Profil upodobań i granic</button><button class="chip" data-act="dcall">🕯 Głęboka spowiedź</button><button class="chip" data-act="dcexp">📤 Spowiedź do analizy</button></div>
    <div class="setrow"><button class="chip" data-act="calendar">📅 Kalendarz: praca, urlop, święta</button></div>
    <div class="setrow"><button class="chip" data-act="shortcuts">📲 Pan pisze sam — automatyzacje w Skrótach</button></div>
    <div class="setrow"><label class="grow">nie wygaszaj ekranu w sesji${yn('mwake',!!S.master.wake)}</label><span class="grow info" style="margin:0">Rozkazy przychodzą tylko przy otwartej aplikacji.</span></div>
@@ -1569,7 +1569,7 @@ function renderSet(){
   h+=`<div class="sec">Dostęp</div><button class="setbtn" data-act="lock">Zablokuj teraz</button><button class="setbtn" data-act="chpin">Zmień PIN</button>${META.wFace?'<button class="setbtn" data-act="faceOff">🙂 Wyłącz Face ID</button>':'<button class="setbtn" data-act="faceOn">🙂 Włącz Face ID</button>'}<div class="info" style="margin:-2px 0 10px">Face ID tworzy klucz dostępu „dziennik” w aplikacji Hasła (iOS 18+). PIN działa zawsze jako zapasowy; licznik błędnych prób dotyczy tylko PIN-u.</div>`;
   h+=`<div class="sec">Kopia zapasowa</div><p class="info">Ostatnia kopia: ${S.seen.lastExp?Math.floor((Date.now()-S.seen.lastExp)/864e5)+' d temu':'nigdy'}</p><button class="setbtn" data-act="exp">Eksportuj zaszyfrowaną kopię</button><button class="setbtn" data-act="imp">Importuj kopię</button>`;
   h+=`<div class="sec">Strefa ryzyka</div><button class="setbtn danger" data-act="wipeAll">Usuń wszystkie dane</button>`;
-  h+=`<div class="info">Dane są tylko na tym urządzeniu, zaszyfrowane AES-256-GCM kluczem z PIN-u (PBKDF2, ${ITER.toLocaleString('pl-PL')} iteracji). Aplikacja nie ma dostępu do sieci. Wersja: v61.<br>Sesji: ${S.sessions.length} · zdarzeń: ${S.events.length} · przedmiotów: ${S.items.length}</div>`;
+  h+=`<div class="info">Dane są tylko na tym urządzeniu, zaszyfrowane AES-256-GCM kluczem z PIN-u (PBKDF2, ${ITER.toLocaleString('pl-PL')} iteracji). Aplikacja nie ma dostępu do sieci. Wersja: v63.<br>Sesji: ${S.sessions.length} · zdarzeń: ${S.events.length} · przedmiotów: ${S.items.length}</div>`;
   $('#view').innerHTML=h;
 }
 
@@ -1938,7 +1938,7 @@ function tension(){const st=status(),since=st.lastE||S.created||0;let ed=0;for(c
   return Math.min(100,Math.round(st.streak*10+ed*2+ords));}
 const tTier=t=>t>=70?3:t>=35?2:1;
 function maxItem(c){const its=S.items.filter(i=>i.cat===c&&!i.planned);if(!its.length)return null;const k=c==='D'?'len':'dia';return its.sort((a,b)=>(b[k]||0)-(a[k]||0))[0];}
-function mVars(extra={}){const st=status(),F=fistState(),md=maxItem('D'),mp=S.items.filter(i=>i.cat==='P'&&!i.planned&&!i.big).sort((a,b)=>(b.dia||0)-(a.dia||0))[0],gk=S.items.find(i=>i.cat==='P'&&i.big&&!i.planned);
+function mVars(extra={}){extra=Object.assign({ty:(typeof dcNick==='function'&&dcNick())||'chłopcze'},extra);const st=status(),F=fistState(),md=maxItem('D'),mp=S.items.filter(i=>i.cat==='P'&&!i.planned&&!i.big).sort((a,b)=>(b.dia||0)-(a.dia||0))[0],gk=S.items.find(i=>i.cat==='P'&&i.big&&!i.planned);
   return Object.assign({dni:st.streak,mnoznik:'×'+multOf(st.streak).toFixed(1).replace('.',','),napiecie:tension()+'%',max:md?md.alias:alias('D'),korek:mp?mp.alias:alias('P'),gk:gk?gk.alias:alias('P'),etap:fsName(F.un),n:3+Math.floor(Math.random()*8)},extra);}
 const mStyle=pl=>{const a=[].concat(pl);return (S.master&&S.master.style||'tempt')==='tempt'?a.flatMap(n=>['t_'+n,n]):a;};
 const mpick=(pools0,ex)=>{const pools=mStyle(pools0);PFILT=cleanAss()?null:(t=>!ATMRE.test(t));try{if(cleanAss()&&Array.isArray(pools0)&&/^(ord_|c_what|c_use|c_horny)/.test([].concat(pools0)[0])&&Math.random()<.35){const t=pick(mStyle([].concat(pools0)[0].startsWith('ord_')?'ord_clean':'c_clean'),mVars(ex));if(t)return t;}return pick(pools,mVars(ex));}finally{PFILT=null;}};
@@ -2005,9 +2005,10 @@ const PSTEP={dhf:10,deep:10,plug:2,big:15,ring:1,abst:2,nopen:1};
 function penMerge(q,p){q.stack=(q.stack||1)+1;if(PSTEP[q.kind])q.n=(q.n||0)+PSTEP[q.kind];if(q.kind==='abst'||q.kind==='nopen')q.due+=PSTEP[q.kind]*864e5;else q.due=Math.max(q.due,p.due);if(q.kind==='fist')q.n=Math.max(q.n||1,p.n||1);return q;}
 function penDedupe(){if(!S.master)return;const op=S.master.pens.filter(p=>p.st==='open'&&!p.pact).sort((a,b)=>a.at-b.at),seen={};let ch=false;
   for(const p of op){if(p.kind==='deg')continue;const q=seen[p.kind];if(!q){seen[p.kind]=p;continue;}penMerge(q,p);p.st='merged';p.into=q.id;p.fin=Date.now();ch=true;}if(ch)save();}
-function assignPens(lost,src){const openK=new Set(S.master.pens.filter(p=>p.st==='open').map(p=>p.kind));const k0=penAvail(),k=k0.filter(x=>x==='deg'||!openK.has(x)).length?k0.filter(x=>x==='deg'||!openK.has(x)):k0,sev=lost>=10?3:lost>=5?2:1,out=[];
+function assignPens(lost,src){const openK=new Set(S.master.pens.filter(p=>p.st==='open').map(p=>p.kind));const k0=penAvail(),k=k0.filter(x=>x==='deg'||!openK.has(x)).length?k0.filter(x=>x==='deg'||!openK.has(x)):k0,sev=Math.min(3,(lost>=10?3:lost>=5?2:1)+(S.prof&&S.prof.dc&&S.prof.dc.carrot===0?1:0)),out=[];
   if(src==='broke'){if(hygOn()&&!S.hyg.punShave)S.hyg.punShave=Date.now();out.push(mkPen('abst',sev,0,src));if(!openK.has('nopen'))out.push(mkPen('nopen',Math.max(0,sev-1),0,src));}
   const pool=[...k];for(let i=0;i<(src==='broke'?1+(sev>=2?1:0):1);i++){if(!pool.length)break;out.push(mkPen(pool.splice(Math.floor(Math.random()*pool.length),1)[0],sev,src==='task'?24:48,src));}
+  if(dcTrig('po pokucie')){const open=S.master.pens.filter(z=>z.st==='open').length;if(open>=3)out.length=Math.min(out.length,1);}
   const res=[];for(const p of out){const q=p.kind==='deg'?null:S.master.pens.find(z=>z.st==='open'&&!z.pact&&z.kind===p.kind);if(q){penMerge(q,p);if(!res.includes(q))res.push(q);}else{S.master.pens.push(p);res.push(p);}}save();return res;}
 const penLine=p=>`${PK[p.kind].lab(p)}${p.stack>1?` · ×${p.stack}`:''}`;
 function penCard(){if(!mOn())return '';const op=S.master.pens.filter(p=>p.st==='open');if(!op.length)return '';
@@ -2071,7 +2072,7 @@ async function wakeSync(){try{const want=mOn()&&S.master.wake&&S.sessions.some(s
 function postE(){const st=status();return st.lastE&&Date.now()-st.lastE<36*36e5;}
 function riskInfo(){const eT=realETimes();if(eT.length<4)return null;const gaps=[];for(let i=Math.max(1,eT.length-8);i<eT.length;i++)gaps.push((eT[i]-eT[i-1])/864e5);gaps.sort((a,b)=>a-b);const med=Math.round(gaps[Math.floor(gaps.length/2)]);const d=status().streak;const pd=adapt().pad;return{med,d,on:med>=2&&d>=med-1-pd&&d<=med+1};}
 function masterLine(){if(!mOn()||!S.settings.msgs)return '';
-  if(postE()){const k='post|'+dayKey(Date.now());if(masterLine.k!==k){masterLine.k=k;masterLine.t=pick('m_post');}return masterLine.t?`<button class="msg m2 mm" data-act="chat"><small>👑 pan · odpoczynek po ${esc(alias('E'))}</small>${esc(masterLine.t)}</button>`:'';}
+  if(postE()){const k='post|'+dayKey(Date.now());if(masterLine.k!==k){masterLine.k=k;const na=S.prof&&S.prof.dc&&S.prof.dc.needAfter;const pk=na!=null?['m_post_n'+na,'m_post']:'m_post';masterLine.t=na===3?'':pick(pk);}return masterLine.t?`<button class="msg m2 mm" data-act="chat"><small>👑 pan · odpoczynek po ${esc(alias('E'))}</small>${esc(masterLine.t)}</button>`:'';}
   {const st=status();if(st.lastE&&Date.now()-st.lastE<96*36e5){const k='back|'+dayKey(Date.now())+'|'+Math.floor(new Date().getHours()/6);if(masterLine.k!==k){masterLine.k=k;masterLine.t=mpick('m_back');}if(masterLine.t)return `<button class="msg m2 mm${S.settings.discreet?' blur':''}" data-act="chat"><small>👑 pan · wróciłeś</small>${esc(masterLine.t)}</button>`;}}
   const rk=riskInfo();if(rk&&rk.on){const k='risk|'+dayKey(Date.now())+'|'+Math.floor(new Date().getHours()/4);if(masterLine.k!==k){masterLine.k=k;masterLine.t=mpick('m_risk',{typ:rk.med});}return masterLine.t?`<button class="msg m2 mm risk${S.settings.discreet?' blur':''}" data-act="chat"><small>⚠ strefa ryzyka · zwykle pękasz po ${rk.med} d · dziś ${rk.d}. dzień</small>${esc(masterLine.t)}</button>`:'';}const t=tension(),k=dayKey(Date.now())+'|'+Math.floor(new Date().getHours()/6)+'|'+tTier(t);
   if(masterLine.k!==k){masterLine.k=k;masterLine.t=mpick('m_t'+tTier(t));}
@@ -2239,6 +2240,8 @@ function intentOf(txt){const t=nrm(txt);for(const [k,re] of INTS())if(re.test(t)
 function brainLine(top){const ins=insights();if(!ins.length)return '';const want={horny:['br_hot','br_dow','br_hour','br_edge'],cum:['br_hot','br_dow','br_hour','br_record','br_noanal'],what:['br_lew','br_act','br_noanal','br_obey_low'],resist:['br_obey_low','br_obey_hi'],why:['br_dow','br_hour','br_edge','br_noanal','br_miss'],free:['br_hot','br_obey_hi','br_obey_low','br_record','br_act'],done:['br_obey_hi','br_record'],use:['br_act','br_lew']}[top]||[];
   const cand=ins.filter(i=>want.includes(i[0]));if(!cand.length)return '';return insTxt(cand[Math.floor(Math.random()*cand.length)]);}
 function compose(top){let r;if((top==='hello'||top==='what')&&!postE()&&Math.random()<.4){const m=memLine();if(m){const r0=chatReply(top);r0.txt=m+' '+r0.txt;return r0;}}
+  if(top==='tell'&&mOn()&&!postE()&&S.prof&&S.prof.dc&&S.prof.dc.fant_scene&&S.prof.dc.fant_scene.length>=10&&Math.random()<.4){const r0=chatReply('tell');r0.txt=mpick('dc_tell',{q:S.prof.dc.fant_scene.length>160?S.prof.dc.fant_scene.slice(0,157)+'…':S.prof.dc.fant_scene})||r0.txt;return r0;}
+  if(top==='tell'&&mOn()&&!postE()&&S.prof&&S.prof.dc&&S.prof.dc.fant_int!=null&&Math.random()<.5){const r0=chatReply('tell');const fi=S.prof.dc.fant_int;const t=mpick(fi===2?['hell','wz']:fi===1?['wz','sl']:['wz_soft','wz']);if(t)r0.txt=t;return r0;}
   if(top==='cum'&&mOn()&&!postE()&&Math.random()<.35){const r0=chatReply('cum');r0.pact=Date.now()<graceUntil()?'grace':'perm';r0.txt+=' '+(mpick('pact_tease')||'');return r0;}
   if(top==='confess'){const st=status();const rec=st.lastE&&Date.now()-st.lastE<3*36e5;r={txt:mpick(rec?'c_confess_rec':'c_confess'),ord:false,top:rec?'after':'cum',calm:rec};if(!rec)r.ask=true;return r;}
   if(top==='resist'){let t=mpick('c_resist');const o=t.startsWith('!');if(o)t=t.slice(1).trim();r={txt:t,ord:o,top:'punish'};}
@@ -2388,7 +2391,7 @@ function leadAsk(cat){const M=S.master,now=Date.now();M.lask=(M.lask||[]).filter
   if(yes){const o=cat==='M'?mkOrd('mperm',{e:2+Math.floor(Math.random()*3)},3):cat==='F'?mkOrd('fsess',{st:Math.max(1,fistState().un)},3):mkOrd('dsess',{min:15+5*Math.floor(Math.random()*3),act:null},3);o.xp=AGK[o.kind].xp(o.p);o.seen=true;M.ag.push(o);save();render();showMsg(mpick('ld_ask_yes'),{icon:'cel_throne',sub:'Rozkaz: '+esc(agLine(o))+' · do '+hmd(o.due)});}
   else{save();showMsg(mpick('ld_ask_no'),{icon:'cel_cage',sub:`szansa ${p}%`});}}
 function leadCard(){if(!leadOn())return '';agSweep();const op=agOpen().filter(o=>o.kind!=='rest'),rest=agOpen().find(o=>o.kind==='rest');const k=dayKey(Date.now())+'|'+Math.floor(new Date().getHours()/3)+'|'+op.length;
-  if(leadCard.k!==k){leadCard.k=k;leadCard.t=(Math.random()<.3&&noteQuote())||(Math.random()<.3&&memLine())||(Math.random()<.6&&calHead())||mpick(rest?'ld_rest':op.length?'ld_head':'ld_none');}
+  if(leadCard.k!==k){leadCard.k=k;leadCard.t=(Math.random()<.3&&noteQuote())||(Math.random()<.3&&memLine())||(Math.random()<.25&&dcQuote())||(Math.random()<.15&&dcNick()&&mpick('nm_head'))||(Math.random()<.6&&calHead())||mpick(rest?'ld_rest':op.length?'ld_head':'ld_none');}
   const md=MOODS[mood()];return `<div class="card lead"><div class="mch-h"><b>👑 Pan <span class="eye"></span> <small class="mood">${md.em} ${md.lab}</small> <small class="mood">${dayChip()}</small></b><span>${op.length?op.length+' '+plF(op.length,['rozkaz','rozkazy','rozkazów']):'brak rozkazów'}</span></div>
    <button class="msg m2 mm${S.settings.discreet?' blur':''}" data-act="chat">${esc(leadCard.t||'')}</button>
    ${op.map(o=>{const pr=agProg(o),st=AGK[o.kind].start,can=st&&!S.sessions.some(s=>!s.end&&s.cat===st);return `<div class="agr"><div class="agt"><span>${esc(agLine(o))}</span><small class="num">do ${hmd(o.due)} · +${o.xp} XP</small></div>${pr>0?`<div class="tb"><i style="width:${Math.round(pr*100)}%"></i></div>`:''}
@@ -2664,8 +2667,8 @@ function pf(k){const a=S.prof&&S.prof.a;return a&&a[k]!=null?a[k]:2;}
 const pOK=k=>pf(k)>=2;
 let _tg=null,_tgSrc=null;function tagRE(){const T=S.msg&&S.msg.tagre;if(_tgSrc!==T){_tgSrc=T;_tg=T?Object.entries(T).map(([k,r])=>{try{return[k,new RegExp(r,'i')];}catch(e){return null;}}).filter(Boolean):[];}return _tg;}
 function tagsOf(t){const s=String(t||'');return tagRE().filter(([k,r])=>r.test(s)).map(x=>x[0]);}
-const PHARD=t=>!tagsOf(t).some(k=>pf(k)<=1);
-const PLOVE=t=>tagsOf(t).some(k=>pf(k)===4);
+const PHARD=t=>{if(tagsOf(t).some(k=>pf(k)<=1))return false;const nw=(S.prof&&S.prof.dc&&S.prof.dc.nowords)?dcNoWords():null;if(nw&&nw.length){const lt=String(t).toLowerCase();if(nw.some(w=>lt.includes(w)))return false;}return true;};
+const PLOVE=t=>{const ls=loveSet();return tagsOf(t).some(k=>ls.has(k));};
 function pfAsk(k,then){const C=PFK.find(x=>x.k===k);const q=mpick('pfq_'+k)||mpick('pfq_gen',{x:pfLab(k)})||pfLab(k);
   openSheet(()=>`<div class="grab"></div><button class="chx" data-x="close">✕</button><h3>🙏 ${esc(pfCat(C?C.c:0))}</h3><div class="cb p${S.settings.discreet?' blur':''}" style="max-width:100%">${esc(q)}</div><div class="kt" style="font-weight:600">${esc(pfLab(k))}</div>
    <div class="pfa">${PFA.map(([v,l,e])=>`<button class="chk${pf(k)===v&&S.prof&&S.prof.a[k]!=null?' on':''}" data-x="a" data-v="${v}">${e} ${l}</button>`).join('')}</div>`,
@@ -2679,7 +2682,7 @@ function pfConfess(start){S.prof=S.prof||{a:{},at:{}};const w={i:start!=null?sta
      <div class="pfa">${PFA.map(([v,l,e])=>`<button class="chk${cur===v?' on':''}" data-x="a" data-v="${v}">${e} ${l}</button>`).join('')}</div>
      <div class="row2"><button class="link" data-x="back"${w.i?'':' disabled'}>← wstecz</button><button class="link" data-x="skip">pomiń</button></div><p class="hint">Możesz przerwać w każdej chwili — wrócisz tam, gdzie skończyłeś.</p>`;},
   (x,v,r)=>{if(x==='a'){pfSet(PFK[w.i].k,+v);w.i++;if(w.i>=PFK.length){S.prof.done=Date.now();save();}r();}else if(x==='back'){w.i=Math.max(0,w.i-1);r();}else if(x==='skip'){w.i++;r();}else{closeSheet();render();}});}
-function pfView(){openSheet(()=>`<div class="grab"></div><button class="chx" data-x="close">✕</button><h3>🙏 Profil upodobań</h3><button class="save" data-x="all">Spowiedź od początku</button>
+function pfView(){openSheet(()=>`<div class="grab"></div><button class="chx" data-x="close">✕</button><h3>🙏 Profil upodobań</h3><button class="save" data-x="all">Spowiedź od początku</button>${(()=>{const x=[...new Set(dcKw().concat(dcMotifTags()))].filter(k=>pf(k)!==4);return x.length?`<p class="hint">🔍 Pan wyczytał z twoich odpowiedzi i traktuje jak „uwielbiam”: <span class="${S.settings.discreet?'blur':''}">${x.map(k=>esc(pfLab(k))).join(', ')}</span></p>`:'';})()}
    ${PFI.map(([c,ks])=>`<span class="f">${esc(pfCat(c).toUpperCase())}</span>${ks.map(k=>{const a=S.prof&&S.prof.a[k];const A=PFA.find(z=>z[0]===a);return `<button class="penr" data-x="one" data-v="${k}"><span class="${S.settings.discreet?'blur':''}">${esc(pfLab(k))}</span><small>${A?A[2]+' '+A[1]:'—'}</small></button>`;}).join('')}`).join('')}`,
   (x,v)=>{if(x==='all'){closeSheet();pfConfess(0);}else if(x==='one'){closeSheet();pfAsk(v,pfView);}else closeSheet();});}
 function pfCard(){if(!mOn()||(S.prof&&S.prof.done))return '';const n=S.prof?Object.keys(S.prof.a).length:0;return `<div class="card pfc"><div class="mch-h"><b>🙏 Pan chce cię poznać</b><span>${n}/${PFK.length}</span></div><p class="hint">Spowiedź z upodobań i granic — ok. 5 minut. Od niej zależy, czym pan cię karmi, czym karze, a czego nigdy nie zrobi.</p><button class="save" data-act="pfconf">${n?'Dokończ spowiedź':'Zaczynam spowiedź'}</button></div>`;}
@@ -2697,14 +2700,16 @@ function ciCard(){if(!mOn()||ciToday()||new Date().getHours()<6)return '';const 
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.ci;if(!k||!ciCard.w)return;ciCard.w[k]=+e.target.value;const b=document.querySelector(`[data-civ="${k}"]`);if(b)b.textContent=e.target.value;});
 function ciSave(){const w=ciCard.w;if(!w)return;S.ci=(S.ci||[]).concat([{at:Date.now(),t:w.t,s:w.s,e:w.e,a:w.a,f:w.f}]).slice(-400);ciCard.w=null;save();render();
   const pool=w.e<=3||w.s<=3?'ci_tired':w.t>=8?'ci_hot':w.a>=7&&w.f>=3?'ci_hungry':'ci_ok';const t=mpick(pool);say(t);toast(t?t.slice(0,90):'Zapisane.');}
-function ciAdjust(add,has){const c=ciToday();if(!c)return;const now=Date.now(),hh=new Date().getHours();
-  if(c.e<=3||c.s<=3){for(let i=add.length-1;i>=0;i--)if(['dsess','gsess','fsess','milk'].includes(add[i].kind))add.splice(i,1);return;}
+function ciAdjust(add,has){const c=ciToday();const now=Date.now(),hh=new Date().getHours();
+  if(dcTrig('przy nudzie, gdy wszystko się powtarza')&&leadOn()&&!has('quick')&&hh>=9&&hh<22&&!(S.master.calDone||{})['nd'+dayKey(now)]){(S.master.calDone=S.master.calDone||{})['nd'+dayKey(now)]=1;const t=mpick('ld_q');if(t)add.push(mkOrd('quick',{t},2));}
+  if(!c)return;
+  if(c.e<=3||c.s<=3||(dcTrig('przy stresie i zmęczeniu')&&c.t>=8&&c.e<=5)){for(let i=add.length-1;i>=0;i--)if(['dsess','gsess','fsess','milk'].includes(add[i].kind))add.splice(i,1);return;}
   if(c.e>=7&&c.a>=7&&c.f>=3&&!has('dsess')&&!has('gsess')&&!(S.master.calDone||{})['ci'+dayKey(now)]&&hh<21){(S.master.calDone=S.master.calDone||{})['ci'+dayKey(now)]=1;
     const gk=S.items.find(i=>i.big&&!i.planned);if(gk&&pOK('gk')&&Math.random()<.5)add.push(mkOrd('gsess',{min:Math.round(45*scOf('gsess'))},0,endOfDay()));else if(pOK('dildo'))add.push(mkOrd('dsess',{min:Math.round(40*scOf('dsess')),act:'deep'},0,endOfDay()));}}
 /* --- ocena sesji + adaptacja --- */
 const SCK={D:'dsess',F:'fsess',R:'rwear',K:'klock'};
 function scOf(k){const v=S.master&&S.master.sc&&S.master.sc[k];return v||1;}
-function scUpd(k,d){if(!S.master)return;const sc=(S.master.sc=S.master.sc||{});sc[k]=Math.max(0.6,Math.min(2,Math.round(((sc[k]||1)+d)*100)/100));save();}
+function scUpd(k,d){if(!S.master)return;const sc=(S.master.sc=S.master.sc||{});if(d<0&&dcTrig('gdy rozkazy są za trudne'))d*=1.7;sc[k]=Math.max(0.6,Math.min(dcTrig('gdy rozkazy są za trudne')?1.5:2,Math.round(((sc[k]||1)+d)*100)/100));save();}
 function adaptAdd(add){for(const o of add){const f=scOf(o.kind);if(f===1||!o.p)continue;if(o.p.min)o.p.min=Math.max(5,Math.round(o.p.min*f/5)*5);if(o.p.h&&o.kind!=='klock')o.p.h=Math.max(1,Math.round(o.p.h*f));if(AGK[o.kind]&&AGK[o.kind].xp)o.xp=AGK[o.kind].xp(o.p);}}
 function scFromOrd(o){if(!['dsess','gsess','fsess','pwear','rwear','ktease'].includes(o.kind))return;const M=S.master,st=(M.scs=M.scs||{});if(o.st==='done'){st[o.kind]=(st[o.kind]||0)+1;if(st[o.kind]>=3){st[o.kind]=0;scUpd(o.kind,0.1);}}else if(o.st==='fail'){st[o.kind]=0;scUpd(o.kind,-0.15);}}
 function fbSheet(s,then){if(!mOn()||!['P','D','F','K','R'].includes(s.cat)||s.end-s.start<5*6e4)return then();const k=s.cat==='P'?(isBig(s)?'gsess':'pwear'):SCK[s.cat];
@@ -2713,7 +2718,7 @@ function fbSheet(s,then){if(!mOn()||!['P','D','F','K','R'].includes(s.cat)||s.en
 /* --- przechwytywanie pęknięć --- */
 let _icT=0;function icTick(){const now=Date.now();if(now-_icT<60e3)return;_icT=now;if(!mOn()||postE()||!document.getElementById('sheet').hidden)return;const M=S.master,h=new Date().getHours();if(h<8||h>=23)return;
   if(M.icDay===dayKey(now))return;const b=brain(),rk=riskInfo(),c=ciToday();const hot=(rk&&rk.on)||b.hot||(c&&c.t>=8);if(!hot)return;
-  const band=HB[b.hi]||[17,21];const near=b.n>=3?(h>=band[0]-1&&h<=band[1]):(h>=18);if(!near)return;
+  const band=HB[b.hi]||[17,21];let near=b.n>=3?(h>=band[0]-1&&h<=band[1]):(h>=18);if(!near&&S.prof&&S.prof.dc){if(dcHas('weak','wieczór')&&h>=19&&h<=22)near=true;if(dcHas('weak','noc')&&h>=22)near=true;if(dcHas('weak','weekend')&&typeof isFree==='function'&&isFree()&&h>=12)near=true;}if(!near)return;
   M.icDay=dayKey(now);M.icUntil=now+3*36e5;let ord=null;
   if(catOn('K')&&pOK('klatka')&&!caged()&&cg().ban<now&&!(M.ag||[]).some(o=>o.st==='open'&&o.kind==='klock')){ord=mkOrd('klock',{h:KST[cg().stage].a,ic:1},1);}
   else{const t=mpick('ic_ord');if(t)ord=mkOrd('quick',{t},1);}
@@ -2728,7 +2733,7 @@ function memLine(){const now=Date.now(),D=864e5,f=[];const asksM=(S.master.asks|
     const dw=new Date(le.at).getDay();if(new Date(now).getDay()===dw&&now-le.at<35*D)f.push(['mem_dow',{dzien:DOWA[(dw+6)%7]}]);}
   const g=computeGame();if(g.bestNoE>status().streak)f.push(['mem_rec',{rek:g.bestNoE,brak:g.bestNoE-status().streak}]);
   const pf0=(S.master.pens||[]).filter(p=>p.st==='fail').pop();if(pf0&&now-pf0.fin<14*D)f.push(['mem_pfail',{co:penLine(pf0),kiedy:Math.max(1,Math.round((now-pf0.fin)/D))}]);
-  const lv=Object.entries((S.prof&&S.prof.a)||{}).filter(([k,v])=>v===4).map(([k])=>k);if(lv.length)f.push(['mem_love',{x:pfLab(lv[Math.floor(Math.random()*lv.length)])}]);
+  const lv=[...loveSet()];if(lv.length)f.push(['mem_love',{x:pfLab(lv[Math.floor(Math.random()*lv.length)])}]);
   const cf=(S.master.cf||[]).slice(-1)[0];if(cf&&cf.a[1]&&now-cf.at<10*D)f.push(['mem_cf',{q:cf.a[1].length>100?cf.a[1].slice(0,97)+'…':cf.a[1]}]);
   if(!f.length)return null;const x=f[Math.floor(Math.random()*f.length)];return mpick(x[0],x[1]);}
 /* --- niedzielna spowiedź + cele tygodnia --- */
@@ -2736,17 +2741,18 @@ function wkGoalsGen(){const M=S.master,now=Date.now(),D=864e5,wk=weekKey(now);if
   const ph=[1,2,3,4].map(i=>wearIn('P',now-i*7*D,now-(i-1)*7*D)/36e5);const avg=ph.reduce((a,x)=>a+x,0)/4;
   c.push({t:'ph',n:Math.max(10,Math.round(avg*1.2))});c.push({t:'noe',n:1});if(leadOn())c.push({t:'ord',n:Math.max(6,Math.round(b.od*1.1)+2)});
   if(pOK('dildo'))c.push({t:'dn',n:3});if(catOn('K')&&pOK('klatka'))c.push({t:'kh',n:KST[cg().stage].a>=20?48:12});if(hygOn())c.push({t:'sh',n:2});c.push({t:'pen',n:2});
-  const must=[];const lastE=realE().filter(e=>!e.perm&&e.plan!==true&&e.at>now-7*D).length;if(lastE)must.push('noe');if(b.obey<0.75&&leadOn())must.push('ord');
+  ygWeekCands(c);const ygc=c.filter(x=>x.y);
+  const must=[];if(ygc.length)must.push(ygc[Math.floor(Math.random()*ygc.length)].t);const lastE=realE().filter(e=>!e.perm&&e.plan!==true&&e.at>now-7*D).length;if(lastE)must.push('noe');if(b.obey<0.75&&leadOn())must.push('ord');
   const pickd=c.filter(x=>must.includes(x.t));const rest=c.filter(x=>!must.includes(x.t));while(pickd.length<3&&rest.length)pickd.push(rest.splice(Math.floor(Math.random()*rest.length),1)[0]);
   M.wk={k:wk,at:dayStart(now)-((new Date(now).getDay()+6)%7)*D,g:pickd.slice(0,3)};save();return M.wk;}
-const WKL={ph:n=>`${alias('P')} łącznie ≥ ${n} h`,noe:()=>`zero ${alias('E')} bez zgody`,ord:n=>`${n} rozkazów wykonanych`,dn:n=>`${n}× ${alias('D')}`,kh:n=>`${alias('K')} ≥ ${n} h`,sh:n=>`${n} rytuały prysznica`,pen:n=>`${n} pokuty odbyte`};
-function wkVal(g,a,b){const now=Math.min(Date.now(),b);switch(g.t){case 'ph':return wearIn('P',a,now)/36e5;case 'noe':return realE().some(e=>!e.perm&&e.plan!==true&&e.kind!=='milk'&&e.at>=a&&e.at<b)?0:(Date.now()>=b?1:0.99);
+const WKL={gkh:n=>`duży ${alias('P')} łącznie ≥ ${n} h`,fs:n=>`${n}× ${alias('F')}`,ph:n=>`${alias('P')} łącznie ≥ ${n} h`,noe:()=>`zero ${alias('E')} bez zgody`,ord:n=>`${n} rozkazów wykonanych`,dn:n=>`${n}× ${alias('D')}`,kh:n=>`${alias('K')} ≥ ${n} h`,sh:n=>`${n} rytuały prysznica`,pen:n=>`${n} pokuty odbyte`};
+function wkVal(g,a,b){const now=Math.min(Date.now(),b);switch(g.t){case 'gkh':return wearIn('P',a,now,true)/36e5;case 'fs':return S.sessions.filter(s=>s.cat==='F'&&s.start>=a&&s.start<b&&s.end).length;case 'ph':return wearIn('P',a,now)/36e5;case 'noe':return realE().some(e=>!e.perm&&e.plan!==true&&e.kind!=='milk'&&e.at>=a&&e.at<b)?0:(Date.now()>=b?1:0.99);
   case 'ord':return (S.master.ag||[]).filter(o=>o.st==='done'&&o.fin>=a&&o.fin<b).length;case 'dn':return S.sessions.filter(s=>s.cat==='D'&&s.start>=a&&s.start<b&&s.end).length;case 'kh':return wearIn('K',a,now)/36e5;
   case 'sh':return ((S.hyg&&S.hyg.log)||[]).filter(x=>x.at>=a&&x.at<b).length;case 'pen':return (S.master.pens||[]).filter(p=>p.st==='done'&&p.fin>=a&&p.fin<b).length;}return 0;}
 function wkSettle(force){const M=S.master;if(!M||!M.wk)return;const now=Date.now();if(!force&&now<M.wk.at+7*864e5)return;if(M.wk.at>now)return;const a=M.wk.at,b=a+7*864e5;const res=M.wk.g.map(g=>({t:g.t,n:g.n,ok:wkVal(g,a,b)>=g.n}));
   M.wkHist=(M.wkHist||[]).concat([{k:M.wk.k,at:b,res}]).slice(-60);M.wk=null;save();}
 function wkCard(){if(!leadOn())return '';wkSettle();const W=wkGoalsGen(),a=W.at,b=a+7*864e5;
-  return `<div class="card wkg"><div class="mch-h"><b>🎯 Cele tygodnia od pana</b><span>${a>Date.now()?'od pon.':'do nd'}</span></div>${W.g.map(g=>{const v=wkVal(g,a,b),p=Math.min(1,v/g.n);return `<div class="tens"><span>${p>=1?'✓ ':''}${esc(WKL[g.t](g.n))}</span><div class="tb"><i style="width:${Math.round(p*100)}%"></i></div><b class="num">${g.t==='noe'?(v>0?'ok':'✕'):Math.floor(v)+'/'+g.n}</b></div>`;}).join('')}<p class="hint">+100 XP za każdy cel osiągnięty do niedzieli.</p></div>`;}
+  return `<div class="card wkg"><div class="mch-h"><b>🎯 Cele tygodnia od pana</b><span>${a>Date.now()?'od pon.':'do nd'}</span></div>${W.g.map(g=>{const v=wkVal(g,a,b),p=Math.min(1,v/g.n);return `<div class="tens"><span>${p>=1?'✓ ':''}${esc(WKL[g.t](g.n))}</span><div class="tb"><i style="width:${Math.round(p*100)}%"></i></div><b class="num">${g.t==='noe'?(v>0?'ok':'✕'):Math.floor(v)+'/'+g.n}</b></div>`;}).join('')}<p class="hint">+100 XP za każdy cel osiągnięty do niedzieli.</p>${dcTrig('gdy nie widzę postępu')?(()=>{const n=Date.now(),D7=7*864e5,a1=wearIn('P',n-D7,n)/36e5,a0=wearIn('P',n-2*D7,n-D7)/36e5,g1=wearIn('P',n-D7,n,true)/36e5,g0=wearIn('P',n-2*D7,n-D7,true)/36e5;return `<p class="hint">📈 Postęp: ${alias('P')} ${Math.round(a1)} h (${a1>=a0?'+':''}${Math.round(a1-a0)} h vs poprz. tydz.) · duży ${Math.round(g1*10)/10} h (${g1>=g0?'+':''}${Math.round((g1-g0)*10)/10})</p>`;})():''}</div>`;}
 function cfDue(){if(!mOn())return false;const now=Date.now(),d=new Date(now),wk=weekKey(now),M=S.master;const done=(M.cf||[]).some(x=>x.wk===wk);if(done)return false;return (d.getDay()===0&&d.getHours()>=17)||(d.getDay()===1&&!(M.cf||[]).some(x=>x.wk===weekKey(now-864e5)));}
 function cfCard(){return cfDue()?`<div class="card pfc"><div class="mch-h"><b>🙏 Niedzielna spowiedź</b><span>ok. 3 min</span></div><p class="hint">Pan chce wiedzieć, jaki był ten tydzień. Potem wyznaczy cele na następny.</p><button class="save" data-act="cfopen">Spowiadam się</button></div>`:'';}
 function cfSheet(){const w={a:['','',''],re:null};const reK=PFK.map(x=>x.k).filter(k=>S.prof&&S.prof.a[k]!=null&&S.prof.a[k]<=2&&S.prof.a[k]>=1);w.re=reK.length?reK[Math.floor(Math.random()*reK.length)]:null;const Q=[mpick('cf_q1'),mpick('cf_q2'),mpick('cf_q3')];
@@ -2762,6 +2768,71 @@ function cfSheet(){const w={a:['','',''],re:null};const reK=PFK.map(x=>x.k).filt
      const W=wkGoalsGen0next();render();const t=mpick('cf_done');say(t);showMsg(t,{icon:'cel_throne',sub:'Cele na tydzień:<br>'+W.g.map(g=>'🎯 '+esc(WKL[g.t](g.n))).join('<br>')+'<br>+50 XP za spowiedź'});}
    else closeSheet();},e=>{const k=e.target.dataset.k;if(k!=null&&w.a[+k]!=null)w.a[+k]=e.target.value;});}
 function wkGoalsGen0next(){const now=Date.now(),D=864e5;const M=S.master;if(new Date(now).getDay()!==0){return wkGoalsGen();}M.wk=null;const W=wkGoalsGen();W.k=weekKey(now+D);W.at=dayStart(now+D);save();return W;}
+/* ---------- v62: głęboka spowiedź ---------- */
+const DCS=['Doświadczenia','Fantazje','Motywacja','Psychika','Kim się stajesz'];
+const DCQ=[
+ [0,'since','c',['mniej niż rok','1–3 lata','3–10 lat','ponad 10 lat']],[0,'men','c',['nigdy','raz','kilka razy','regularnie']],[0,'first','t'],[0,'maxsize','t'],
+ [0,'abst_life','n'],[0,'plug_life','n'],[0,'ao','c',['nigdy','raz','kilka razy','regularnie']],[0,'best','t'],
+ [1,'fant_motifs','m','@motif'],[1,'fant_int','c',['czule, powoli','ostro','brutalnie, bez litości']],[1,'fant_main','t'],[1,'fant_shame','t'],[1,'fant_scene','t'],[1,'fant_themes','m','@fant'],
+ [2,'why','m',['przyjemność','oddanie kontroli','upokorzenie','dyscyplina','ciekawość','ucieczka od stresu','samotność']],[2,'motiv','m',['XP i poziomy','pochwały pana','strach przed karą','nagrody','postęp ciała','wstyd']],[2,'carrot','c',['kary działają lepiej','po równo','nagrody działają lepiej']],[2,'quit_trig','m',['po wytrysku','po pokucie','gdy rozkazy są za trudne','przy nudzie, gdy wszystko się powtarza','przy stresie i zmęczeniu','gdy nie widzę postępu']],[2,'quit','t'],
+ [3,'afterE','m',['pustka','wstyd','ulga','chcę skasować aplikację','obojętność','senność']],[3,'weak','m',['wieczór','noc','weekend','samotność','stres w pracy','nuda','alkohol']],[3,'needAfter','c',['surowości','spokoju','przypomnienia celu','ciszy']],[3,'mind','t'],[3,'nowords','t'],
+ [4,'goals','m','@goal'],[4,'year','t'],[4,'body','m','@body'],[4,'nick','c','@nick'],[4,'end','t']];
+function dcOpts(o){if(o==='@fant')return PFI.find(z=>z[0]===6)[1].map(pfLab).concat((S.msg&&S.msg.pools&&S.msg.pools.dc_fant_extra)||[]);if(o==='@motif')return (S.msg&&S.msg.pools&&S.msg.pools.dc_motif_opts)||['motyw'];if(o==='@goal')return (S.msg&&S.msg.pools&&S.msg.pools.dc_goal_opts)||['cel'];if(o==='@body')return (S.msg&&S.msg.pools&&S.msg.pools.dc_body_opts)||['ciało A','ciało B'];if(o==='@nick')return ((S.msg&&S.msg.pools&&S.msg.pools.dc_nick_opts)||['chłopcze']).concat(['własne']);return o;}
+const DC=()=>((S.prof=S.prof||{a:{},at:{}}).dc=S.prof.dc||{});
+function dcNick(){const d=DC();if(d.nick==null)return '';const o=dcOpts('@nick');return o[d.nick]==='własne'?(d.nick_own||''):o[d.nick]||'';}
+function dcNoWords(){const t=(DC().nowords||'').toLowerCase();return t.split(/[,;\n]+/).map(x=>x.trim()).filter(x=>x.length>=3);}
+function dcSheet(start){const D=DC();const w={i:start||0,txt:null};
+  openSheet(()=>{if(w.i>=DCQ.length)return `<div class="grab"></div><button class="chx" data-x="close">✕</button><h3>🕯 Głęboka spowiedź</h3><div class="cb p" style="max-width:100%">${esc(mpick('dc_end')||'')}</div><p class="hint">Odpowiedzi są tylko w tej aplikacji, zaszyfrowane jak reszta danych. Zmienisz je w Ustawieniach.</p><button class="save" data-x="close">Dziękuję, panie</button>`;
+    const [sec,k,ty,op]=DCQ[w.i],opts=dcOpts(op),v=D[k],q=mpick('dcq_'+k)||k;if(w.txt==null)w.txt=ty==='t'||ty==='n'?(v!=null?String(v):''):'';
+    const body=ty==='c'?`<div class="pfa">${opts.map((o,j)=>`<button class="chk${v===j?' on':''}" data-x="c" data-v="${j}">${esc(o)}</button>`).join('')}</div>${op==='@nick'&&opts[v]==='własne'?`<input data-k="own" placeholder="jak mam cię nazywać" value="${esc(D.nick_own||'')}"><button class="save" data-x="next">Dalej</button>`:''}`:
+      ty==='m'?`<div class="pfa">${opts.map((o,j)=>`<button class="chk${(v||[]).includes(j)?' on':''}" data-x="m" data-v="${j}">${(v||[]).includes(j)?'☑':'☐'} ${esc(o)}</button>`).join('')}</div><button class="save" data-x="next">Dalej</button>`:
+      ty==='n'?`<input data-k="txt" inputmode="numeric" value="${esc(w.txt)}" placeholder="liczba dni"><button class="save" data-x="next">Dalej</button>`:
+      `<textarea data-k="txt" rows="4" style="width:100%" placeholder="pisz szczerze — to zostaje między nami">${esc(w.txt)}</textarea><button class="save" data-x="next">Dalej</button>`;
+    return `<div class="grab"></div><button class="chx" data-x="close">✕</button><h3>🕯 ${esc(DCS[sec])}</h3><div class="tens"><span>${sec+1}/5 · ${w.i+1}/${DCQ.length}</span><div class="tb"><i style="width:${Math.round(w.i/DCQ.length*100)}%"></i></div></div>
+      <div class="cb p${S.settings.discreet?' blur':''}" style="max-width:100%">${esc(q)}</div>${body}<div class="row2"><button class="link" data-x="back"${w.i?'':' disabled'}>← wstecz</button><button class="link" data-x="skip">pomiń</button></div>`;},
+  (x,v,r)=>{const q=DCQ[w.i];const go=()=>{w.i++;w.txt=null;if(w.i>=DCQ.length){D.done=Date.now();}save();r();};
+    if(x==='c'){D[q[1]]=+v;if(q[3]==='@nick'&&dcOpts('@nick')[+v]==='własne'){save();r();return;}go();}
+    else if(x==='m'){const a=D[q[1]]||[];const j=+v;D[q[1]]=a.includes(j)?a.filter(z=>z!==j):a.concat([j]);save();r();}
+    else if(x==='next'){if(q[2]==='t'&&w.txt!=null)D[q[1]]=w.txt.trim().slice(0,1500);if(q[2]==='n'){const n=parseInt(w.txt);if(!isNaN(n))D[q[1]]=n;}go();}
+    else if(x==='back'){w.i=Math.max(0,w.i-1);w.txt=null;r();}else if(x==='skip')go();else{closeSheet();render();}},
+  e=>{const k=e.target.dataset.k;if(k==='txt')w.txt=e.target.value;else if(k==='own'){DC().nick_own=e.target.value.slice(0,30);}});}
+function dcCard(){if(!mOn()||!(S.prof&&S.prof.done)||(S.prof.dc&&S.prof.dc.done))return '';return `<div class="card pfc"><div class="mch-h"><b>🕯 Głęboka spowiedź</b><span>ok. 10 min</span></div><p class="hint">Doświadczenia, fantazje, motywacja, głowa. Pan wykorzysta to, jak cię prowadzi, czym cię kusi i jak cię łapie, zanim pękniesz.</p><button class="save" data-act="dcopen">${Object.keys(DC()).length?'Dokończ':'Zaczynam'}</button></div>`;}
+function dcQuote(){const D=DC(),c=[];for(const [k,pool] of [['fant_main','mem_dc_main'],['fant_scene','mem_dc_scene'],['year','mem_dc_year'],['fant_shame','mem_dc_shame']])if(D[k]&&D[k].length>=10)c.push([pool,{q:D[k].length>140?D[k].slice(0,137)+'…':D[k]}]);
+  if(D.abst_life&&D.abst_life>computeGame().bestNoE)c.push(['mem_dc_life',{n:D.abst_life}]);if(!c.length)return null;const x=c[Math.floor(Math.random()*c.length)];return mpick(x[0],x[1]);}
+const dcHas=(k,lab)=>{const D=DC(),q=DCQ.find(z=>z[1]===k);if(!q||D[k]==null)return false;const o=dcOpts(q[3]);const j=o.indexOf(lab);return Array.isArray(D[k])?D[k].includes(j):D[k]===j;};
+/* ---------- v63: analiza odpowiedzi, cele roczne, eksport do analizy ---------- */
+function dcKw(){const D=(S.prof&&S.prof.dc)||{};const txt=['fant_main','fant_scene','fant_shame','best','first','mind','year','end'].map(k=>D[k]||'').join(' \n ');if(txt.trim().length<5)return [];if(dcKw.src===txt)return dcKw.v;dcKw.src=txt;dcKw.v=tagsOf(txt).filter(k=>pf(k)>=2);return dcKw.v;}
+function dcMotifTags(){const D=(S.prof&&S.prof.dc)||{},sel=D.fant_motifs||[],T=(S.msg&&S.msg.pools&&S.msg.pools.dc_motif_tags)||[];return sel.map(i=>T[i]).filter(Boolean).flatMap(x=>x.split('+')).filter(k=>pf(k)>=2);}
+function loveSet(){const s=new Set(Object.entries((S.prof&&S.prof.a)||{}).filter(([k,v])=>v===4).map(([k])=>k));for(const k of dcKw())s.add(k);for(const k of dcMotifTags())s.add(k);return s;}
+const dcTrig=lab=>typeof dcHas==='function'&&dcHas('quit_trig',lab);
+const YG=[['gk_day',()=>S.sessions.filter(s=>s.cat==='P'&&isBig(s)).reduce((m,s)=>Math.max(m,wearMs(s)),0)/36e5,8,' h'],['cage_week',()=>kMaxD(),7,' d'],['ao',()=>computeGame().ao||0,1,''],['fist_full',()=>fistState().maxStage||0,6,''],['abst30',()=>Math.max(computeGame().bestNoE||0,status().streak),30,' d'],['plug10',()=>pRunDays(),10,' d']];
+function ygCard(){const D=(S.prof&&S.prof.dc)||{},sel=D.goals||[];if(!mOn()||!sel.length)return '';const O=(S.msg&&S.msg.pools&&S.msg.pools.dc_goal_opts)||[];
+  return `<div class="sec">🎯 Twoje cele ze spowiedzi</div><div class="card">${sel.map(i=>{const g=YG[i];if(!g)return '';const v=g[1](),p=Math.min(1,v/g[2]);return `<div class="tens"><span>${p>=1?'✓ ':''}${esc(O[i]||g[0])}</span><div class="tb"><i style="width:${Math.round(p*100)}%"></i></div><b class="num">${g[3]===' d'||g[3]===' h'?Math.floor(v*10)/10:Math.floor(v)}/${g[2]}${g[3]}</b></div>`;}).join('')}<p class="hint">Pan układa cele tygodnia tak, żeby cię do nich prowadzić.</p></div>`;}
+function ygWeekCands(c0){const c={push:x=>{const e=c0.find(z=>z.t===x.t);if(e){e.y=1;e.n=Math.max(e.n,x.n);}else c0.push(x);}};const D=(S.prof&&S.prof.dc)||{},sel=D.goals||[];const now=Date.now(),D7=7*864e5;
+  if(sel.includes(0))c.push({t:'gkh',n:Math.max(4,Math.round(wearIn('P',now-D7,now,true)/36e5*1.25)+1),y:1});
+  if(sel.includes(1)&&catOn('K'))c.push({t:'kh',n:Math.max(12,Math.round(wearIn('K',now-D7,now)/36e5*1.3)),y:1});
+  if(sel.includes(4))c.push({t:'noe',n:1,y:1});if(sel.includes(5))c.push({t:'ph',n:Math.max(40,Math.round(wearIn('P',now-D7,now)/36e5*1.2)),y:1});
+  if(sel.includes(3)&&pOK('fist'))c.push({t:'fs',n:2,y:1});}
+function dcExport(){const D=(S.prof&&S.prof.dc)||{},A=(S.prof&&S.prof.a)||{},now=Date.now(),g=computeGame(),b=brain(),L1=[];
+  L1.push('=== SPOWIEDŹ DO ANALIZY · '+new Date().toLocaleDateString('pl-PL')+' ===','','## Profil upodobań');
+  for(const [c,ks] of PFI){L1.push('# '+pfCat(c));for(const k of ks){const a=A[k];L1.push('- '+pfLab(k)+': '+(a==null?'brak odpowiedzi':PFA.find(z=>z[0]===a)[1]));}}
+  L1.push('','## Głęboka spowiedź');for(const [sec,k,ty,op] of DCQ){const v=D[k];if(v==null||v==='')continue;const q=(S.msg&&S.msg.pools&&S.msg.pools['dcq_'+k]||[k])[0];const o=op?dcOpts(op):null;
+    L1.push('Q: '+q,'A: '+(ty==='c'?o[v]+(op==='@nick'&&o[v]==='własne'?' ('+(D.nick_own||'')+')':''):ty==='m'?v.map(i=>o[i]).join(', '):String(v)),'');}
+  const kw=dcKw(),mt=dcMotifTags();if(kw.length||mt.length)L1.push('Motywy wykryte przez aplikację: '+[...new Set(kw.concat(mt))].map(pfLab).join(', '),'');
+  L1.push('## Dane z aplikacji (30 dni)');const E30=realE().filter(e=>e.at>now-30*864e5);
+  L1.push(`- poziom ${g.level}, XP ${g.xp}; seria bez E teraz ${status().streak} d, rekord ${g.bestNoE} d`,`- wytryski 30 d: ${E30.length} (bez zgody: ${E30.filter(e=>!e.perm&&e.plan!==true&&e.kind!=='milk').length})`,
+    `- P łącznie 30 d: ${Math.round(wearIn('P',now-30*864e5,now)/36e5)} h; duży korek: ${Math.round(wearIn('P',now-30*864e5,now,true)/36e5)} h; najdłużej non stop: ${Math.round(pRunDays()*10)/10} d`,
+    `- rozkazy 30 d: wykonane ${(S.master.ag||[]).filter(o=>o.st==='done'&&o.fin>now-30*864e5).length}, przegrane ${(S.master.ag||[]).filter(o=>o.st==='fail'&&o.fin>now-30*864e5).length}; posłuszeństwo 7 d ${Math.round(b.obey*100)}%`,
+    `- pokuty 30 d: odbyte ${b.pd}, przegrane ${b.pf}; F etap max ${fistState().maxStage||0}; AO ${g.ao||0}; klatka etap ${S.cage?S.cage.stage:'-'}`,
+    `- skala trudności pana: ${JSON.stringify((S.master&&S.master.sc)||{})}`);
+  if(b.n>=3)L1.push(`- wzorce pęknięć: najczęściej ${DOWA[b.di]} (${Math.round(b.dShare*100)}%), ${HB[b.hi][2]} (${Math.round(b.hShare*100)}%); bez analu przed pęknięciem ${Math.round(b.noAnal*100)}%`);
+  const ci=(S.ci||[]).filter(x=>x.at>now-30*864e5);if(ci.length){const av=k=>Math.round(ci.reduce((a,x)=>a+x[k],0)/ci.length*10)/10;L1.push(`- meldunki (${ci.length}): napięcie ${av('t')}, sen ${av('s')}, energia ${av('e')}, ochota na anal ${av('a')}`);}
+  const cf=(S.master.cf||[]).slice(-4);if(cf.length){L1.push('','## Niedzielne spowiedzi');for(const c of cf)L1.push(new Date(c.at).toLocaleDateString('pl-PL')+': '+c.a.filter(Boolean).join(' | '));}
+  const N=(S.master.notes||[]).slice(-10);if(N.length){L1.push('','## Wiadomości do pana (ostatnie)');for(const n of N)L1.push('- '+n.t);}
+  L1.push('','=== KONIEC ===');return L1.join('\n');}
+function dcExportSheet(){const t=dcExport();openSheet(()=>`<div class="grab"></div><button class="chx" data-x="close">✕</button><h3>📤 Spowiedź do analizy</h3><p class="hint">Skopiuj i wklej w rozmowie z Claude. Na tej podstawie powstanie osobista paczka tekstów pana. Tekst zawiera intymne dane — nie wklejaj go nigdzie indziej i nie zapisuj w notatkach.</p>
+   <button class="save" data-x="cp">📋 Kopiuj</button><textarea readonly rows="12" style="width:100%;font-size:12px">${esc(t)}</textarea>`,
+  (x)=>{if(x==='cp'){try{navigator.clipboard.writeText(t).then(()=>toast('Skopiowane.'),()=>toast('Zaznacz tekst i skopiuj ręcznie.'));}catch(e){toast('Zaznacz tekst i skopiuj ręcznie.');}}else closeSheet();});}
 /* ---------- rozmowa z panem ---------- */
 const CTOP=[['horny','🔥','Jestem napalony, panie'],['cum','💦','Chcę się spuścić'],['what','👉','Co mam teraz robić?'],['use','⛓','Użyj mnie, panie'],['tell','🗣','Powiedz, co mi zrobisz'],
   ['punish','💀','Ukarz mnie'],['praise','👑','Pochwal mnie'],['thanks','🙏','Dziękuję, panie'],['doubt','💭','Mam wątpliwości'],['after','😶','Czuję się źle po wytrysku'],['much','⏸','Chyba przesadzam'],['pain','🩹','Boli / coś jest nie tak'],['show','🎞','Pokaż mi coś, panie']];
@@ -2851,7 +2922,7 @@ const ACT={
   chat(){if(!S.master.on){toast('Tryb pana jest wyłączony w Ustawieniach.');return;}chatOpen();},
   tmcancel(){tmCancel();},
   agsn(d){snSheet(d.id);},agq(d){const o=(S.master.ag||[]).find(z=>z.id===d.id);if(o&&o.st==='open'){if(o.kind==='quick'&&qParse(o.p.t).pf)proofSheet(o);else qDone(o);}},
-  vault(){vaultSheet();},camp(){campSheet();},week(){weekSheet();},calendar(){calSheet();},box(){caged()?cgKeySheet():cgLock();},cglock(){cgLock();},cgrelock(){cgLock(true);},cgkey(){cgKeySheet();},cgchk(){cgCheck();},cghealth(){cgHealth();},pfconf(){pfConfess();},pfview(){pfView();},cfopen(){cfSheet();},cisave(){ciSave();},cif(d){if(ciCard.w){ciCard.w.f=+d.v;render();}},cghc(){cgHC();},cgseal(){cgSealCfg();},shortcuts(){scSheet();},vtest(){S.master.voice=true;say(mpick('m_t2')||'Słyszysz mnie?');},report(){reportSheet(false);},contract(){contractSheet();},
+  vault(){vaultSheet();},camp(){campSheet();},week(){weekSheet();},calendar(){calSheet();},box(){caged()?cgKeySheet():cgLock();},cglock(){cgLock();},cgrelock(){cgLock(true);},cgkey(){cgKeySheet();},cgchk(){cgCheck();},cghealth(){cgHealth();},pfconf(){pfConfess();},dcopen(){const D=DC();dcSheet(Math.max(0,DCQ.findIndex(q=>D[q[1]]==null)));},dcall(){dcSheet(0);},dcexp(){dcExportSheet();},pfview(){pfView();},cfopen(){cfSheet();},cisave(){ciSave();},cif(d){if(ciCard.w){ciCard.w.f=+d.v;render();}},cghc(){cgHC();},cgseal(){cgSealCfg();},shortcuts(){scSheet();},vtest(){S.master.voice=true;say(mpick('m_t2')||'Słyszysz mnie?');},report(){reportSheet(false);},contract(){contractSheet();},
   galf(d){galFilter=d.v;render();},
   gseg(d){galSeg=d.v;render();},seans(){if(galLock())return render();seansStart();},linkadd(){linkAddSheet();},
   lrate(d){const l=(S.links||[]).find(z=>z.id===d.id);if(l){l.r=l.r===+d.v?0:+d.v;save();render();}},
