@@ -1569,7 +1569,7 @@ function renderSet(){
   h+=`<div class="sec">Dostęp</div><button class="setbtn" data-act="lock">Zablokuj teraz</button><button class="setbtn" data-act="chpin">Zmień PIN</button>${META.wFace?'<button class="setbtn" data-act="faceOff">🙂 Wyłącz Face ID</button>':'<button class="setbtn" data-act="faceOn">🙂 Włącz Face ID</button>'}<div class="info" style="margin:-2px 0 10px">Face ID tworzy klucz dostępu „dziennik” w aplikacji Hasła (iOS 18+). PIN działa zawsze jako zapasowy; licznik błędnych prób dotyczy tylko PIN-u.</div>`;
   h+=`<div class="sec">Kopia zapasowa</div><p class="info">Ostatnia kopia: ${S.seen.lastExp?Math.floor((Date.now()-S.seen.lastExp)/864e5)+' d temu':'nigdy'}</p><button class="setbtn" data-act="exp">Eksportuj zaszyfrowaną kopię</button><button class="setbtn" data-act="imp">Importuj kopię</button>`;
   h+=`<div class="sec">Strefa ryzyka</div><button class="setbtn danger" data-act="wipeAll">Usuń wszystkie dane</button>`;
-  h+=`<div class="info">Dane są tylko na tym urządzeniu, zaszyfrowane AES-256-GCM kluczem z PIN-u (PBKDF2, ${ITER.toLocaleString('pl-PL')} iteracji). Aplikacja nie ma dostępu do sieci. Wersja: v66.<br>Sesji: ${S.sessions.length} · zdarzeń: ${S.events.length} · przedmiotów: ${S.items.length}</div>`;
+  h+=`<div class="info">Dane są tylko na tym urządzeniu, zaszyfrowane AES-256-GCM kluczem z PIN-u (PBKDF2, ${ITER.toLocaleString('pl-PL')} iteracji). Aplikacja nie ma dostępu do sieci. Wersja: v67.<br>Sesji: ${S.sessions.length} · zdarzeń: ${S.events.length} · przedmiotów: ${S.items.length}</div>`;
   $('#view').innerHTML=h;
 }
 
@@ -1985,7 +1985,8 @@ function penGo(p){const cat=PGO[p.kind];const act=p.go&&!p.st.match(/done|fail/)
     if(cat==='H')return showerSheet();if(p.kind==='milk')return toast('Dojenie: po wszystkim zapisz E → dojenie.');
     const run=S.sessions.find(s=>!s.end&&s.cat===cat);if(run){if(!run.pen){run.pen=p.id;save();}toast('Trwająca sesja liczy się teraz jako pokuta.');return;}ACT.start({cat,pen:p.id});});}
 function penTag(s){if(!S.master||s.pen)return;const p=S.master.pens.find(z=>z.st==='open'&&z.go&&PGO[z.kind]===s.cat&&!S.sessions.some(x=>x.pen===z.id&&x!==s));if(p)s.pen=p.id;}
-function dOne(add){const now=Date.now(),eod=endOfDay(),M=S.master;const all=(M.ag||[]).filter(o=>o.st==='open').concat(add);
+function keepOne(){const M=S.master,now=Date.now(),by={};for(const o of (M.ag||[]).filter(o=>o.st==='open'&&o.kind==='keep')){const c=o.p.cat;if(!by[c]){by[c]=o;continue;}const k=by[c].p.until>=o.p.until?by[c]:o,d=k===o?by[c]:o;k.xp=Math.max(k.xp||0,d.xp||0);d.st='void';d.fin=now;by[c]=k;}}
+function dOne(add){keepOne();const now=Date.now(),eod=endOfDay(),M=S.master;const all=(M.ag||[]).filter(o=>o.st==='open').concat(add);
   const sh=all.find(o=>o.kind==='shower'&&o.p&&o.p.d>0&&o.due<=eod+60e3);if(!sh)return;
   for(const o of all){if(o.kind!=='dsess'||o.due>eod+60e3)continue;sh.p.d=Math.max(sh.p.d,o.p.min||0);if(o.p.act&&!sh.p.act)sh.p.act=o.p.act;sh.xp=AGK.shower.xp?AGK.shower.xp(sh.p):sh.xp;const i=add.indexOf(o);if(i>=0)add.splice(i,1);else{o.st='void';o.fin=now;}}}
 function penSweep(){if(!S.master||!mOn())return[];penDedupe();const out=[];for(const p of S.master.pens){if(p.st!=='open')continue;const r=penCheck(p);if(r!=='open'){p.st=r;p.fin=Date.now();out.push(p);
@@ -2314,7 +2315,7 @@ function agCheck(o,now=Date.now()){const a=o.at,b=o.due,p=o.p;const ss=S.session
   switch(o.kind){
     case 'pwear':return wearIn('P',a,Math.min(b,now),false)>=p.h*36e5?'done':now>b?'fail':'open';
     case 'rwear':return wearIn('R',a,Math.min(b,now))>=p.h*36e5?'done':now>b?'fail':'open';
-    case 'keep':{const s=S.sessions.find(z=>z.id===p.sid);if(!s)return'fail';if(s.end&&s.end<p.until-6e4)return'fail';return now>=p.until?'done':'open';}
+    case 'keep':{if(p.cat==='P'){const e=Math.min(now,p.until),gap=(e-a)-wearIn('P',a,e);if(gap>45*6e4)return'fail';return now>=p.until?'done':'open';}const s=S.sessions.find(z=>z.id===p.sid);if(!s)return'fail';if(s.end&&s.end<p.until-6e4)return'fail';return now>=p.until?'done':'open';}
     case 'shower':return ((S.hyg&&S.hyg.log)||[]).some(x=>x.at>=a&&x.at<=b&&(!p.lew||x.lew))&&ss.some(s=>s.cat==='D'&&!s.pen&&szOK(s,p)&&s.end&&wearMs(s)>=p.d*6e4)?'done':now>b?'fail':'open';
     case 'dsess':return ss.some(s=>s.cat==='D'&&!s.pen&&szOK(s,p)&&s.end&&wearMs(s)>=p.min*6e4&&(!p.act||(s.acts||[]).includes(p.act)))?'done':now>b?'fail':'open';
     case 'fsess':return ss.some(s=>s.cat==='F'&&s.end&&(s.stage||0)>=p.st)?'done':now>b?'fail':'open';
@@ -2337,7 +2338,7 @@ function agendaGen(){if(!leadOn())return[];const M=S.master;M.ag=M.ag||[];agSwee
   const op=agOpen(),add=[],has=k=>op.some(o=>o.kind===k)||add.some(o=>o.kind===k);const b=brain(),act=S.sessions.filter(s=>!s.end);
   if(postE()){if(!has('rest'))add.push(mkOrd('rest',{},0,status().lastE+36*36e5));}
   else{
-    for(const s of act){if(['P','R','K'].includes(s.cat)&&!(s.cat==='P'&&op.some(o=>o.kind==='pstreak'))&&!op.some(o=>o.kind==='keep'&&o.p.sid===s.id)&&!s.pauseAt){
+    for(const s of act){if(['P','R','K'].includes(s.cat)&&!(s.cat==='P'&&op.some(o=>o.kind==='pstreak'))&&!op.some(o=>o.kind==='keep'&&(o.p.sid===s.id||o.p.cat===s.cat))&&!add.some(o=>o.kind==='keep'&&o.p.cat===s.cat)&&!s.pauseAt){
       const day=dayStart(now),rnd=(a,b)=>a+Math.random()*(b-a);let until;
       if(s.cat==='R'){const cap=Math.min(s.start+16*36e5,day+23*36e5);until=round15(Math.min(cap,now+rnd(3,10)*36e5));}
       else if(s.cat==='P'&&isBig(s)){until=round15(Math.min(s.start+2*36e5,now+rnd(0.75,1.5)*36e5,day+22.5*36e5));}
