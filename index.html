@@ -1450,7 +1450,7 @@ function renderStats(){
   const rated=LL.filter(x=>x.r),avgR=rated.length?rated.reduce((s,x)=>s+x.r,0)/rated.length:null;
   const cur=all.length?now-all[all.length-1].t:null;
   let longest=0;for(let i=1;i<LL.length;i++)longest=Math.max(longest,LL[i].t-LL[i-1].t);if(cur!=null&&n)longest=Math.max(longest,cur);
-  let h=`<div class="hdr"><b>Statystyki</b></div>`+(mOn()?`<div class="chips" style="margin:0 0 10px"><button class="chip" data-act="report">📊 Raport pana</button><button class="chip" data-act="contract">📜 Kontrakt${S.contract?' ✓':''}</button><button class="chip" data-act="vault">🔐 Sejf${S.vault&&S.vault.set?' ✓':''}</button><button class="chip" data-act="week">🗓 Plan tygodnia</button><button class="chip" data-act="box">🔑 Kasetka</button></div>`+campCard():'')+recordsCard()+ygCard()+chartsCard()+progressCard()+yearCal();
+  let h=`<div class="hdr"><b>Statystyki</b></div>`+(mOn()?`<div class="chips" style="margin:0 0 10px"><button class="chip" data-act="report">📊 Raport pana</button><button class="chip" data-act="contract">📜 Kontrakt${S.contract?' ✓':''}</button><button class="chip" data-act="vault">🔐 Sejf${S.vault&&S.vault.set?' ✓':''}</button><button class="chip" data-act="week">🗓 Plan tygodnia</button><button class="chip" data-act="box">🔑 Kasetka</button></div>`+campCard():'')+recordsCard()+szCard()+ygCard()+chartsCard()+progressCard()+yearCal();
   h+=`<div class="seg">${CATS.filter(catOn).map(x=>`<button class="${x===c?'on':''}" data-act="sc" data-v="${x}" style="color:${S.cats[x].color}">${alias(x)}</button>`).join('')}</div>`;
   h+=`<div class="seg">${[[30,'30 dni'],[90,'90 dni'],[365,'rok'],[0,'całość']].map(([v,l])=>`<button class="${stat.range===v?'on':''}" data-act="sr" data-v="${v}">${l}</button>`).join('')}</div>`;
   const K=(l,v)=>`<div class="kpi"><small>${l}</small><b class="num">${v}</b></div>`;
@@ -1569,7 +1569,7 @@ function renderSet(){
   h+=`<div class="sec">Dostęp</div><button class="setbtn" data-act="lock">Zablokuj teraz</button><button class="setbtn" data-act="chpin">Zmień PIN</button>${META.wFace?'<button class="setbtn" data-act="faceOff">🙂 Wyłącz Face ID</button>':'<button class="setbtn" data-act="faceOn">🙂 Włącz Face ID</button>'}<div class="info" style="margin:-2px 0 10px">Face ID tworzy klucz dostępu „dziennik” w aplikacji Hasła (iOS 18+). PIN działa zawsze jako zapasowy; licznik błędnych prób dotyczy tylko PIN-u.</div>`;
   h+=`<div class="sec">Kopia zapasowa</div><p class="info">Ostatnia kopia: ${S.seen.lastExp?Math.floor((Date.now()-S.seen.lastExp)/864e5)+' d temu':'nigdy'}</p><button class="setbtn" data-act="exp">Eksportuj zaszyfrowaną kopię</button><button class="setbtn" data-act="imp">Importuj kopię</button>`;
   h+=`<div class="sec">Strefa ryzyka</div><button class="setbtn danger" data-act="wipeAll">Usuń wszystkie dane</button>`;
-  h+=`<div class="info">Dane są tylko na tym urządzeniu, zaszyfrowane AES-256-GCM kluczem z PIN-u (PBKDF2, ${ITER.toLocaleString('pl-PL')} iteracji). Aplikacja nie ma dostępu do sieci. Wersja: v64.<br>Sesji: ${S.sessions.length} · zdarzeń: ${S.events.length} · przedmiotów: ${S.items.length}</div>`;
+  h+=`<div class="info">Dane są tylko na tym urządzeniu, zaszyfrowane AES-256-GCM kluczem z PIN-u (PBKDF2, ${ITER.toLocaleString('pl-PL')} iteracji). Aplikacja nie ma dostępu do sieci. Wersja: v66.<br>Sesji: ${S.sessions.length} · zdarzeń: ${S.events.length} · przedmiotów: ${S.items.length}</div>`;
   $('#view').innerHTML=h;
 }
 
@@ -1891,7 +1891,7 @@ function showerSheet(){const ord=shaveOrder(),w={lew:false,sh:{},t0:Date.now(),o
     <button class="save" data-x="fin">Zapisz prysznic · +40 XP</button>`;},
   (x,v,r)=>{if(x==='lew'){w.lew=!w.lew;r();}
     else if(x==='sh'){w.sh[v]=!w.sh[v];r();}
-    else if(x==='sd'){S.sessions.push({id:uid(),cat:'D',start:Date.now(),end:null,itemId:null,rating:null,note:'',shower:1});save();r();toast('▶ '+alias('D'));}
+    else if(x==='sd'){S.sessions.push({id:uid(),cat:'D',start:Date.now(),end:null,itemId:(mOn()&&szFor('D'))||null,rating:null,note:'',shower:1});save();r();toast('▶ '+alias('D'));}
     else if(x==='sg'){S.sessions.push({id:uid(),cat:'P',start:Date.now(),end:null,itemId:gk.id,rating:null,note:'',shower:1});save();r();toast('▶ '+gk.alias);}
     else if(x==='fin'){const now=Date.now(),sh=Object.keys(w.sh).filter(z=>w.sh[z]&&w.ord.includes(z));S.hyg.log.push({at:now,lew:w.lew,sh});S.hyg.log=S.hyg.log.slice(-400);S.hyg.shave=S.hyg.shave||{};for(const z of sh)S.hyg.shave[z]=now;save();closeSheet();render();
       if(gfxOn())confetti();showMsg(pick(w.lew?['hy_done_lew','hy_done']:'hy_done'),{icon:'ic_drop',btn:'Dalej',sub:`+${40+(w.lew?20:0)+sh.length*10} XP`+(w.lew?'<br>🧼 okno po lewatywie: 3 h':'')+(S.sessions.some(s=>!s.end)?'<br>Trwające sesje zakończ jak zwykle.':'')});}
@@ -1959,20 +1959,35 @@ function penAvail(){const F=fistState(),out=['deg','deg','deg','deg'];if(pOK('ko
 function mkPen(kind,sev,hrs,src){const F=fistState(),n={abst:Math.min(7,3+sev),dhf:20+10*sev,deep:15+10*sev,plug:3+2*sev,big:45+15*Math.min(sev,3),fist:Math.max(1,Math.min(F.un,F.un)),nopen:2+sev,milk:1,ring:2+sev,shave:3}[kind];
   const P0={id:uid(),kind,n,at:Date.now(),due:Date.now()+(kind==='abst'||kind==='nopen'?n*864e5:kind==='shave'?72*36e5:(hrs||48)*36e5),src,st:'open'};
   if(kind==='deg'){const used=new Set(S.master.pens.filter(z=>z.kind==='deg'&&z.st==='open').map(z=>z.t));let t='';for(let i=0;i<6&&(!t||used.has(t));i++)t=mpick(sev>=2&&pOK('pokuty_ostre')&&Math.random()<.6?['pen_deg_hi','pen_deg']:'pen_deg')||'';P0.t=t||'[w:Jestem nikim bez pana.] Przepisz.';P0.due=Date.now()+Math.min(hrs||48,24)*36e5;}return P0;}
-function penCheck(p,now=Date.now()){if(p.st!=='open')return p.st;const ss=S.sessions.filter(s=>s.start>=p.at-6e4);
+function penCheck(p,now=Date.now()){if(p.st!=='open')return p.st;if(PGO[p.kind]&&!p.go)return now>p.due?'fail':'open';const g0=p.go||p.at;const ss=S.sessions.filter(s=>s.start>=g0-6e4&&(!PGO[p.kind]||s.pen===p.id||p.kind==='shave'||p.kind==='milk'));
   const ok=(()=>{switch(p.kind){
     case 'abst':return realE().some(e=>e.at>p.at)?'merged':now>=p.due?'done':'open';
     case 'nopen':return S.sessions.some(s=>s.cat==='M'&&s.start>p.at)?'fail':now>=p.due?'done':'open';
-    case 'dhf':return ss.some(s=>s.cat==='D'&&s.end&&wearMs(s)>=p.n*6e4&&(s.acts||[]).includes('nohand'))?'done':null;
-    case 'deep':return ss.some(s=>s.cat==='D'&&s.end&&wearMs(s)>=p.n*6e4&&(s.acts||[]).includes('deep'))?'done':null;
-    case 'plug':{let t=0;for(const s of S.sessions)if(s.cat==='P'&&s.end&&s.end>p.at)t+=Math.max(0,wearMs(s)-Math.max(0,p.at-s.start));return t>=p.n*36e5?'done':null;}
-    case 'big':return ss.some(s=>s.cat==='P'&&isBig(s)&&s.end&&wearMs(s)>=p.n*6e4)?'done':null;
+    case 'dhf':return ss.some(s=>s.cat==='D'&&szOK(s,p)&&s.end&&wearMs(s)>=p.n*6e4&&(s.acts||[]).includes('nohand'))?'done':null;
+    case 'deep':return ss.some(s=>s.cat==='D'&&szOK(s,p)&&s.end&&wearMs(s)>=p.n*6e4&&(s.acts||[]).includes('deep'))?'done':null;
+    case 'plug':{let t=0;for(const s of S.sessions)if(s.cat==='P'&&s.pen===p.id&&s.end)t+=wearMs(s);return t>=p.n*36e5?'done':null;}
+    case 'big':return ss.some(s=>s.cat==='P'&&isBig(s)&&szOK(s,p)&&s.end&&wearMs(s)>=p.n*6e4)?'done':null;
     case 'fist':return ss.some(s=>s.cat==='F'&&s.end&&(s.stage||0)>=p.n)?'done':null;
-    case 'milk':return S.events.some(e=>e.kind==='milk'&&e.at>p.at)?'done':null;
+    case 'milk':return S.events.some(e=>e.kind==='milk'&&e.at>g0)?'done':null;
     case 'ring':return ss.some(s=>s.cat==='R'&&s.end&&wearMs(s)>=p.n*36e5)?'done':null;
-    case 'shave':return ((S.hyg&&S.hyg.log)||[]).some(x=>x.at>p.at&&SHZ.every(([z])=>(x.sh||[]).includes(z)))?'done':null;
+    case 'shave':return ((S.hyg&&S.hyg.log)||[]).some(x=>x.at>g0&&SHZ.every(([z])=>(x.sh||[]).includes(z)))?'done':null;
     case 'deg':return p.ok?'done':null;}return null;})();
   return ok||(now>p.due?'fail':'open');}
+/* ---------- v65: świadome pokuty, jedno dildo dziennie ---------- */
+const PGO={dhf:'D',deep:'D',milk:'D',plug:'P',big:'P',fist:'F',ring:'R',shave:'H'};
+function penGo(p){const cat=PGO[p.kind];const act=p.go&&!p.st.match(/done|fail/);
+  openSheet(()=>`<div class="grab"></div><button class="chx" data-x="close">✕</button><h3>⛓ Pokuta</h3><div class="kt" style="font-weight:600">${esc(penLine(p))}</div>
+   <div class="cb p${S.settings.discreet?' blur':''}" style="max-width:100%">${esc(mpick('m_pen_'+p.kind,{n:p.n})||'')}</div>
+   <p class="hint">Termin: ${new Date(p.due).toLocaleString('pl-PL',{weekday:'short',hour:'2-digit',minute:'2-digit'})}. Pokuta liczy się dopiero od chwili, gdy ją rozpoczniesz — ${cat==='H'?'rytuał prysznica z goleniem po starcie':'sesja zaczęta po starcie, oznaczona jako pokuta'}. Nie zalicza się przy okazji innych rozkazów.</p>
+   ${p.go?`<p class="hint" style="color:#FF9AAE">▶ Rozpoczęta ${hmd(p.go)}.</p>`:''}
+   <button class="save" data-x="go">${p.go?'Kontynuuj pokutę':'Zaczynam pokutę'}</button>`,
+  (x)=>{if(x!=='go')return closeSheet();if(!p.go){p.go=Date.now();save();}closeSheet();render();
+    if(cat==='H')return showerSheet();if(p.kind==='milk')return toast('Dojenie: po wszystkim zapisz E → dojenie.');
+    const run=S.sessions.find(s=>!s.end&&s.cat===cat);if(run){if(!run.pen){run.pen=p.id;save();}toast('Trwająca sesja liczy się teraz jako pokuta.');return;}ACT.start({cat,pen:p.id});});}
+function penTag(s){if(!S.master||s.pen)return;const p=S.master.pens.find(z=>z.st==='open'&&z.go&&PGO[z.kind]===s.cat&&!S.sessions.some(x=>x.pen===z.id&&x!==s));if(p)s.pen=p.id;}
+function dOne(add){const now=Date.now(),eod=endOfDay(),M=S.master;const all=(M.ag||[]).filter(o=>o.st==='open').concat(add);
+  const sh=all.find(o=>o.kind==='shower'&&o.p&&o.p.d>0&&o.due<=eod+60e3);if(!sh)return;
+  for(const o of all){if(o.kind!=='dsess'||o.due>eod+60e3)continue;sh.p.d=Math.max(sh.p.d,o.p.min||0);if(o.p.act&&!sh.p.act)sh.p.act=o.p.act;sh.xp=AGK.shower.xp?AGK.shower.xp(sh.p):sh.xp;const i=add.indexOf(o);if(i>=0)add.splice(i,1);else{o.st='void';o.fin=now;}}}
 function penSweep(){if(!S.master||!mOn())return[];penDedupe();const out=[];for(const p of S.master.pens){if(p.st!=='open')continue;const r=penCheck(p);if(r!=='open'){p.st=r;p.fin=Date.now();out.push(p);
     if(r==='fail'&&!p.esc){p.esc=1;const k=penAvail();const np=mkPen(k[Math.floor(Math.random()*k.length)],2,48,'fail');S.master.pens.push(np);p.next=np.id;}}}
   if(out.length)save();return out;}
@@ -2010,11 +2025,12 @@ function assignPens(lost,src){const openK=new Set(S.master.pens.filter(p=>p.st==
   if(src==='broke'){if(hygOn()&&!S.hyg.punShave)S.hyg.punShave=Date.now();out.push(mkPen('abst',sev,0,src));if(!openK.has('nopen'))out.push(mkPen('nopen',Math.max(0,sev-1),0,src));}
   const pool=[...k];for(let i=0;i<(src==='broke'?1+(sev>=2?1:0):1);i++){if(!pool.length)break;out.push(mkPen(pool.splice(Math.floor(Math.random()*pool.length),1)[0],sev,src==='task'?24:48,src));}
   if(dcTrig('po pokucie')){const open=S.master.pens.filter(z=>z.st==='open').length;if(open>=3)out.length=Math.min(out.length,1);}
+  for(const p of out)szPen(p);
   const res=[];for(const p of out){const q=p.kind==='deg'?null:S.master.pens.find(z=>z.st==='open'&&!z.pact&&z.kind===p.kind);if(q){penMerge(q,p);if(!res.includes(q))res.push(q);}else{S.master.pens.push(p);res.push(p);}}save();return res;}
-const penLine=p=>`${PK[p.kind].lab(p)}${p.stack>1?` · ×${p.stack}`:''}`;
+const penLine=p=>`${PK[p.kind].lab(p)}${szTxt(p)}${p.stack>1?` · ×${p.stack}`:''}`;
 function penCard(){if(!mOn())return '';const op=S.master.pens.filter(p=>p.st==='open');if(!op.length)return '';
   return `<div class="card pen"><div class="mch-h"><b>⛓ Pokuta</b><span>${op.length} ${plF(op.length,['zadanie','zadania','zadań'])}</span></div>${op.map(p=>{const left=p.due-Date.now(),h=Math.max(0,Math.ceil(left/36e5));
-    return `<button class="penr" data-act="pen" data-id="${p.id}"><span>${p.src==='task'?'📋':'⛓'} ${esc(penLine(p))}</span><small class="num">${PK[p.kind].hard?'trwa · ':''}${h>=48?Math.ceil(h/24)+' d':h+' h'}</small></button>`;}).join('')}</div>`;}
+    return `<button class="penr" data-act="pen" data-id="${p.id}"><span>${p.src==='task'?'📋':'⛓'} ${esc(penLine(p))}</span><small class="num">${PGO[p.kind]?(p.go?'▶ w toku · ':'▷ start · '):''}${PK[p.kind].hard?'trwa · ':''}${h>=48?Math.ceil(h/24)+' d':h+' h'}</small></button>`;}).join('')}<p class="hint">Dotknij pokuty, żeby ją rozpocząć. Liczy się tylko to, co zrobisz po starcie.</p></div>`;}
 /* --- prośba o pozwolenie --- */
 const MWAIT=10*6e4;
 function mChance(){const st=status(),d=st.streak,now=Date.now();
@@ -2299,8 +2315,8 @@ function agCheck(o,now=Date.now()){const a=o.at,b=o.due,p=o.p;const ss=S.session
     case 'pwear':return wearIn('P',a,Math.min(b,now),false)>=p.h*36e5?'done':now>b?'fail':'open';
     case 'rwear':return wearIn('R',a,Math.min(b,now))>=p.h*36e5?'done':now>b?'fail':'open';
     case 'keep':{const s=S.sessions.find(z=>z.id===p.sid);if(!s)return'fail';if(s.end&&s.end<p.until-6e4)return'fail';return now>=p.until?'done':'open';}
-    case 'shower':return ((S.hyg&&S.hyg.log)||[]).some(x=>x.at>=a&&x.at<=b&&(!p.lew||x.lew))&&ss.some(s=>s.cat==='D'&&s.end&&wearMs(s)>=p.d*6e4)?'done':now>b?'fail':'open';
-    case 'dsess':return ss.some(s=>s.cat==='D'&&s.end&&wearMs(s)>=p.min*6e4&&(!p.act||(s.acts||[]).includes(p.act)))?'done':now>b?'fail':'open';
+    case 'shower':return ((S.hyg&&S.hyg.log)||[]).some(x=>x.at>=a&&x.at<=b&&(!p.lew||x.lew))&&ss.some(s=>s.cat==='D'&&!s.pen&&szOK(s,p)&&s.end&&wearMs(s)>=p.d*6e4)?'done':now>b?'fail':'open';
+    case 'dsess':return ss.some(s=>s.cat==='D'&&!s.pen&&szOK(s,p)&&s.end&&wearMs(s)>=p.min*6e4&&(!p.act||(s.acts||[]).includes(p.act)))?'done':now>b?'fail':'open';
     case 'fsess':return ss.some(s=>s.cat==='F'&&s.end&&(s.stage||0)>=p.st)?'done':now>b?'fail':'open';
     case 'mperm':if(realE().some(e=>e.at>=a&&e.at<=Math.min(b,now)&&!e.perm))return'fail';return ss.some(s=>s.cat==='M'&&s.end&&s.res==='none'&&(s.edges||0)>=p.e)?'done':now>b?'fail':'open';
     case 'milk':return S.events.some(e=>e.kind==='milk'&&e.at>=a&&e.at<=b)?'done':now>b?'fail':'open';
@@ -2308,10 +2324,10 @@ function agCheck(o,now=Date.now()){const a=o.at,b=o.due,p=o.p;const ss=S.session
     case 'nopen':return S.sessions.some(s=>s.cat==='M'&&s.start>=a&&s.start<=Math.min(b,now)&&!agOpen().some(z=>z.kind==='mperm'))?'fail':now>=b?'done':'open';
     case 'rest':return now>=b?'done':'open';
     case 'pstreak':{const e=Math.min(b,now),g=smallGap(a,e);if(g.mg>45*6e4)return'fail';return now>=b?'done':'open';}
-    case 'gsess':return ss.some(s=>s.cat==='P'&&isBig(s)&&s.end&&wearMs(s)>=p.min*6e4)?'done':now>b?'fail':'open';
+    case 'gsess':return ss.some(s=>s.cat==='P'&&!s.pen&&isBig(s)&&szOK(s,p)&&s.end&&wearMs(s)>=p.min*6e4)?'done':now>b?'fail':'open';
     case 'quick':return p.ok?'done':now>b?'fail':'open';
     case 'klock':return p.ok?'done':now>b?'fail':'open';
-    case 'ktease':if(realE().some(e=>e.at>=a&&e.at<=Math.min(b,now)&&e.kind!=='milk'))return'fail';return ss.some(s=>s.cat==='D'&&s.end&&wearMs(s)>=p.min*6e4&&cagedAt(s.start+6e4))?'done':now>b?'fail':'open';
+    case 'ktease':if(realE().some(e=>e.at>=a&&e.at<=Math.min(b,now)&&e.kind!=='milk'))return'fail';return ss.some(s=>s.cat==='D'&&szOK(s,p)&&s.end&&wearMs(s)>=p.min*6e4&&cagedAt(s.start+6e4))?'done':now>b?'fail':'open';
     case 'insp':return S.sessions.some(s=>s.cat==='P'&&s.start>=a-6e4&&s.start<=b)?'done':now>b?'fail':'open';}return'open';}
 function agSweep(){if(!S.master||!S.master.ag)return[];const out=[];if(S.master.ag.some(o=>o.st==='open'&&o.kind==='pstreak'))for(const o of S.master.ag)if(o.st==='open'&&o.kind==='keep'&&o.p.cat==='P'){o.st='void';o.fin=Date.now();}for(const o of S.master.ag){if(o.st!=='open')continue;const r=agCheck(o);if(r!=='open'){o.st=r;o.fin=Date.now();out.push(o);}}if(out.length)save();return out;}
 function mkOrd(kind,p,dueH,due){const now=Date.now();return{id:uid(),kind,p,at:now,due:due||now+dueH*36e5,st:'open',seen:false};}
@@ -2353,12 +2369,12 @@ function agendaGen(){if(!leadOn())return[];const M=S.master;M.ag=M.ag||[];agSwee
     if(!has('dsess')&&!has('shower')&&now-lastD>D&&Math.random()<.3)add.push(mkOrd('dsess',{min:Math.round((20+5*Math.floor(Math.random()*6))*MOODS[mood()].dur),act:['nohand','deep','ride','inout'][Math.floor(Math.random()*4)]},24));
     const lastQ=Math.max(0,...(M.ag||[]).filter(o=>o.kind==='quick').map(o=>o.fin||o.at));
     if(!has('quick')&&now-lastQ>90*6e4&&h>=8&&h<23&&Math.random()<.6){let t=(famDay()&&!pOK('r_rodzina'))||(inWork()&&!pOK('r_praca'))?'':mpick(famDay()?'ld_q_fam':inWork()?'ld_q_work':act.some(s=>!s.end&&['P','D','F'].includes(s.cat))?['ld_q_sess','ld_q']:'ld_q');if(t){t=t.replace(/^!\s*/,'');add.push(mkOrd('quick',{t},2));}}}
-  if(!postE())calOrders(add,has,op,act,h);calFilter(add);cgOrders(add,has,act,h);ciAdjust(add,has);prefFilter(add);adaptAdd(add);
+  if(!postE())calOrders(add,has,op,act,h);calFilter(add);cgOrders(add,has,act,h);ciAdjust(add,has);prefFilter(add);adaptAdd(add);dOne(add);szAssign(add);szAssign((S.master.ag||[]).filter(o=>o.st==='open'));
   if(add.some(o=>o.kind==='pstreak')){for(let i=add.length-1;i>=0;i--)if(add[i].kind==='keep'&&add[i].p.cat==='P')add.splice(i,1);for(const o of op)if(o.kind==='keep'&&o.p.cat==='P'){const s2=S.sessions.find(z=>z.id===o.p.sid);if(s2&&!isBig(s2)){o.st='void';o.fin=now;}}}
   const room=Math.max(0,5-agOpen().filter(o=>o.kind!=='rest').length);const pri=['rest','keep','nopen','klock','ktease','shower','pstreak','quick','pwear','dsess','gsess','mch','rwear','mperm','milk'];add.sort((x,y)=>pri.indexOf(x.kind)-pri.indexOf(y.kind));
   for(const o of add.slice(0,Math.min(4,room+(add[0]&&add[0].kind==='rest'?1:0)))){o.xp=AGK[o.kind].xp(o.p);M.ag.push(o);}
   M.ag=M.ag.slice(-200);M.agAt=now;if(add.length)save();return add.slice(0,3);}
-function agLine(o){return AGK[o.kind].lab(o.p)+(o.p&&o.p.tw?' · '+o.p.tw:'');}
+function agLine(o){return AGK[o.kind].lab(o.p)+szTxt(o.p)+(o.p&&o.p.tw?' · '+o.p.tw:'');}
 function leadPop(){snWake();const nw=((S.master&&S.master.ag)||[]).filter(o=>o.st==='open'&&!o.seen);if(!nw.length||!document.getElementById('sheet').hidden)return;nw.forEach(o=>o.seen=true);save();
   const rest=nw.find(o=>o.kind==='rest');navigator.vibrate&&navigator.vibrate([60,40,60]);const lt=mpick(rest?'ld_rest':nw.every(o=>o.snPing)?'sn_wake':'ld_new');say(lt+' '+nw.filter(o=>o.kind!=='rest').map(agLine).join('. '));
   showMsg(lt,{icon:rest?null:'ic_crown',btn:'Tak, panie',sub:nw.filter(o=>o.kind!=='rest').map(o=>`👉 ${esc(agLine(o))} · do ${hmd(o.due)}`).join('<br>')});}
@@ -2380,7 +2396,7 @@ function snSheet(id){const o=(S.master.ag||[]).find(z=>z.id===id);if(!o||o.st!==
     if(Math.random()*100>=p){save();closeSheet();const t=mpick('sn_no');say(t);showMsg(t,{icon:'cel_cage',btn:'Tak, panie',sub:`szansa była ${p}% · rozkaz zostaje: ${esc(agLine(o))}`});return;}
     const now2=Date.now(),until=now2+min*6e4;o.sn=(o.sn||0)+1;o.snUntil=until;o.snPing=false;o.xp=Math.max(5,Math.round(o.xp*0.85));
     if(o.kind==='quick'||o.kind==='insp')o.due=Math.max(o.due,until+(o.kind==='insp'?15:60)*6e4);else o.due=Math.max(o.due+min*6e4,until+30*6e4);
-    let tw='';if(Math.random()<.4){tw=mpick('sn_twist')||'';if(tw)o.p.tw=((o.p.tw?o.p.tw+' ':'')+tw).trim();}
+    let tw='';if(Math.random()<.4){for(let i=0;i<6;i++){tw=mpick('sn_twist')||'';if(!/wąs/i.test(tw)||/wąs/i.test(o.p&&o.p.t||''))break;tw='';}if(tw)o.p.tw=((o.p.tw?o.p.tw+' ':'')+tw).trim();}
     save();closeSheet();render();const t=mpick('sn_yes');say(t);showMsg(t,{icon:'ic_crown',btn:'Dziękuję, panie',sub:`odłożone do ${hmd(until)} · termin ${hmd(o.due)} · +${o.xp} XP${tw?'<br>Odsetki pana: <b>'+esc(tw)+'</b>':''}`});});}
 function leadAllowed(cat){if(!leadOn())return true;if(['P','R','K','E'].includes(cat))return true;const op=agOpen();
   if(cat==='M')return op.some(o=>o.kind==='mperm');
@@ -2835,6 +2851,30 @@ function dcExport(){const D=(S.prof&&S.prof.dc)||{},A=(S.prof&&S.prof.a)||{},now
 function dcExportSheet(){const t=dcExport();openSheet(()=>`<div class="grab"></div><button class="chx" data-x="close">✕</button><h3>📤 Spowiedź do analizy</h3><p class="hint">Skopiuj i wklej w rozmowie z Claude. Na tej podstawie powstanie osobista paczka tekstów pana. Tekst zawiera intymne dane — nie wklejaj go nigdzie indziej i nie zapisuj w notatkach.</p>
    <button class="save" data-x="cp">📋 Kopiuj</button><textarea readonly rows="12" style="width:100%;font-size:12px">${esc(t)}</textarea>`,
   (x)=>{if(x==='cp'){try{navigator.clipboard.writeText(t).then(()=>toast('Skopiowane.'),()=>toast('Zaznacz tekst i skopiuj ręcznie.'));}catch(e){toast('Zaznacz tekst i skopiuj ręcznie.');}}else closeSheet();});}
+/* ---------- v66: plan rozmiarów pana ---------- */
+const szOf=i=>!i?0:i.cat==='D'?(i.len||0)*100+(i.dia||0):(i.dia||0);
+const itemOf=id=>S.items.find(i=>i.id===id)||null;
+function szList(cat,big){return S.items.filter(i=>i.cat===cat&&!i.planned&&(cat==='D'?(i.len||i.dia):i.dia)&&(big==null||!!i.big===big)).sort((a,b)=>szOf(a)-szOf(b));}
+function szStat(i){const ss=S.sessions.filter(s=>s.itemId===i.id&&s.end).slice(-8);const good=s=>s.fb!==-1&&(s.comfort!=null?s.comfort>=4:wearMs(s)>=15*6e4);
+  return{n:ss.length,good:ss.filter(good).length,bad:ss.slice(-2).some(s=>s.fb===-1||(s.comfort!=null&&s.comfort<=2)),min:Math.round(ss.reduce((a,s)=>a+wearMs(s),0)/6e4),last:ss.length?ss[ss.length-1].end:0};}
+function szPlan(cat,big){const L=szList(cat,big);if(!L.length)return null;const need=cat==='D'?60:(big?180:600);let bi=0;
+  L.forEach((i,j)=>{const st=szStat(i);if(st.good>=3&&st.min>=need)bi=j;});if(szStat(L[bi]).bad&&bi>0)bi--;
+  return{L,base:L[bi],next:L[bi+1]||null,need};}
+function szPick(cat,mode){const big=cat==='P'?(mode==='big'):null;const P=szPlan(cat,big);if(!P)return null;
+  if(cat==='P'&&mode==='wear'){const h=new Date().getHours(),sm=P.L;const it=(typeof inWork==='function'&&inWork())||h<16?sm[0]:sm[Math.min(sm.length-1,P.L.indexOf(P.base))];return{item:it.id};}
+  const md=mood();let it=P.base,warm=null;if(P.next&&!szStat(P.next).bad){const pr=(md==='okrutny'?0.5:md==='laskawy'?0.2:0.35)*(mode==='pen'?1.4:1);if(Math.random()<pr){it=P.next;warm=P.base.id;}}
+  return{item:it.id,warm};}
+function szTxt(p){if(!p||!p.item)return '';const it=itemOf(p.item);if(!it)return '';const w=p.warm&&itemOf(p.warm);return ` · ${it.alias||it.name||''}${w?` (rozgrzewka: ${w.alias||w.name||''})`:''}`;}
+function szOK(s,p){if(!p||!p.item)return true;const need=itemOf(p.item);if(!need)return true;const it=s.itemId&&itemOf(s.itemId);return !!it&&it.cat===need.cat&&szOf(it)>=szOf(need);}
+function szAssign(list){for(const o of list){if(!o.p||o.p.item)continue;let r=null;
+  if(['dsess','ktease'].includes(o.kind)||(o.kind==='shower'&&o.p.d>0))r=szPick('D','order');else if(o.kind==='gsess')r=szPick('P','big');else if(o.kind==='pwear'||o.kind==='pstreak')r=szPick('P','wear');
+  if(r){o.p.item=r.item;if(r.warm)o.p.warm=r.warm;}}}
+function szPen(p){if(p.item)return;const r=['dhf','deep'].includes(p.kind)?szPick('D','pen'):p.kind==='big'?szPick('P','big'):p.kind==='plug'?szPick('P','wear'):null;if(r){p.item=r.item;if(r.warm)p.warm=r.warm;}}
+function szFor(cat){const now=Date.now();const pen=(S.master&&S.master.pens||[]).find(z=>z.st==='open'&&z.go&&z.item&&PGO[z.kind]===cat);if(pen)return pen.item;
+  const o=((S.master&&S.master.ag)||[]).filter(z=>z.st==='open'&&z.p&&z.p.item&&itemOf(z.p.item)&&itemOf(z.p.item).cat===cat).sort((a,b)=>a.due-b.due)[0];return o?o.p.item:null;}
+function szCard(){if(!mOn())return '';const rows=[['D',null,alias('D')],['P',true,'duży '+alias('P')],['P',false,alias('P')+' na co dzień']].map(([c,b,l])=>{const P=szPlan(c,b);if(!P)return '';const st=P.next?szStat(P.next):null;const bs=szStat(P.base);
+  return `<div class="tens"><span>${esc(l)}: <b>${esc(P.base.alias||'')}</b>${P.next?` → ${esc(P.next.alias||'')}`:' (szczyt)'}</span><div class="tb"><i style="width:${Math.round(Math.min(1,(P.next?Math.min(st.good/3,st.min/P.need):1))*100)}%"></i></div><b class="num">${P.next?st.good+'/3':'✓'}</b></div>`;}).join('');
+  return rows?`<div class="sec">📏 Plan rozmiarów pana</div><div class="card">${rows}<p class="hint">Pan przydziela rozmiar w każdym rozkazie i pokucie. Następny rozmiar jest „opanowany” po 3 dobrych sesjach (komfort ≥ 4, bez „za dużo”) i odpowiednim czasie. Dwie złe sesje z rzędu = krok w dół.</p></div>`:'';}
 /* ---------- rozmowa z panem ---------- */
 const CTOP=[['horny','🔥','Jestem napalony, panie'],['cum','💦','Chcę się spuścić'],['what','👉','Co mam teraz robić?'],['use','⛓','Użyj mnie, panie'],['tell','🗣','Powiedz, co mi zrobisz'],
   ['punish','💀','Ukarz mnie'],['praise','👑','Pochwal mnie'],['thanks','🙏','Dziękuję, panie'],['doubt','💭','Mam wątpliwości'],['after','😶','Czuję się źle po wytrysku'],['much','⏸','Chyba przesadzam'],['pain','🩹','Boli / coś jest nie tak'],['show','🎞','Pokaż mi coś, panie']];
@@ -2882,7 +2922,7 @@ function chatDraw(showAll){const last=chatLog[chatLog.length-1],nx=showAll||!las
 const ACT={
   pin(d){if(busyOn)return;if(d.v==='del')pin=pin.slice(0,-1);else if(d.v==='ok'){submitPin();return;}else if(pin.length<8)pin+=d.v;renderLock();if(pin.length===8)submitPin();},
   tab(d){tab=d.tab;window.scrollTo(0,0);render();},
-  start(d){if(caged()&&['M','R','K'].includes(d.cat))return showMsg(mpick('cg_block')||'Jesteś zamknięty.',{icon:'cel_cage',sub:d.cat==='K'?'Klatka już trwa.':`Z ${alias('K')} nie ma ${alias(d.cat)}. Klucz ma pan.`});if(d.cat==='K'&&catOn('K'))return cgLock();if(!leadAllowed(d.cat))return leadBlock(d.cat);S.sessions.push({id:uid(),cat:d.cat,start:Date.now(),end:null,itemId:null,rating:null,note:''});save();render();if(d.cat==='K')fxFrost();quick('start_'+d.cat,{});celebrate();},
+  start(d){if(caged()&&['M','R','K'].includes(d.cat))return showMsg(mpick('cg_block')||'Jesteś zamknięty.',{icon:'cel_cage',sub:d.cat==='K'?'Klatka już trwa.':`Z ${alias('K')} nie ma ${alias(d.cat)}. Klucz ma pan.`});if(d.cat==='K'&&catOn('K'))return cgLock();const penAct=d.pen||(S.master&&S.master.pens.some(z=>z.st==='open'&&z.go&&PGO[z.kind]===d.cat));if(!leadAllowed(d.cat)&&!penAct)return leadBlock(d.cat);{const ns={id:uid(),cat:d.cat,start:Date.now(),end:null,itemId:null,rating:null,note:''};if(d.pen)ns.pen=d.pen;else penTag(ns);if(mOn()){const si=d.item||szFor(d.cat);if(si){ns.itemId=si;const it=itemOf(si);if(it)setTimeout(()=>toast('👑 Pan wybrał: '+(it.alias||'')),300);}}S.sessions.push(ns);}save();render();if(d.cat==='K')fxFrost();quick('start_'+d.cat,{});celebrate();},
   reveal(d,t){t.classList.toggle('blur');},
   tips(){const T=allTips();if(!T.length)return;let off=tipOfDay().i;let cat=null;
     const list=()=>cat?T.map((x,i)=>[x,i]).filter(([x])=>x[0]===cat):T.map((x,i)=>[x,i]);
@@ -2934,7 +2974,7 @@ const ACT={
   xshower(){xsAsk();},shower(){showerSheet();},
   hday(d){const i=+d.v,a=S.hyg.days;const j=a.indexOf(i);if(j>=0)a.splice(j,1);else a.push(i);save();render();},
   mback(){S.master.breakUntil=0;save();render();},
-  pen(d){const p=S.master.pens.find(z=>z.id===d.id);if(!p)return;if(p.kind==='deg'&&p.st==='open'){const o={id:'pen_'+p.id,p:{t:p.t},st:'open',xp:(p.src==='task'?80:60),due:p.due,_pen:p};return proofSheet(o);}showMsg(mpick('m_pen_'+p.kind,{n:p.n})||penLine(p),{icon:'cel_skull',sub:`⛓ ${esc(penLine(p))}<br>termin: ${new Date(p.due).toLocaleString('pl-PL',{weekday:'short',hour:'2-digit',minute:'2-digit'})}`+(PK[p.kind].hard?'<br>Zaliczy się samo, jeśli wytrzymasz do terminu.':'<br>Zaliczy się samo po zapisaniu pasującej sesji.')});},
+  pen(d){const p=S.master.pens.find(z=>z.id===d.id);if(!p)return;if(p.st==='open'&&PGO[p.kind])return penGo(p);if(p.kind==='deg'&&p.st==='open'){const o={id:'pen_'+p.id,p:{t:p.t},st:'open',xp:(p.src==='task'?80:60),due:p.due,_pen:p};return proofSheet(o);}showMsg(mpick('m_pen_'+p.kind,{n:p.n})||penLine(p),{icon:'cel_skull',sub:`⛓ ${esc(penLine(p))}<br>termin: ${new Date(p.due).toLocaleString('pl-PL',{weekday:'short',hour:'2-digit',minute:'2-digit'})}`+(PK[p.kind].hard?'<br>Zaliczy się samo, jeśli wytrzymasz do terminu.':'<br>Zaliczy się samo po zapisaniu pasującej sesji.')});},
   _evOld(){const prev=status().streak,ps=planState();const e={id:uid(),at:Date.now(),rating:null,sessionId:null,tag:'',note:'',sw:false};
     if(ps.mode!=='off')e.plan=!!ps.allowed;S.events.push(e);S.seen.ms='';headMsg.key='';save();render();
     const pool=e.plan===true?['ejac_plan','ejac']:e.plan===false?['ejac_off','ejac']:'ejac';
