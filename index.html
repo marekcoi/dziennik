@@ -1570,7 +1570,7 @@ function renderSet(){
   h+=`<div class="sec">Dostęp</div><button class="setbtn" data-act="lock">Zablokuj teraz</button><button class="setbtn" data-act="chpin">Zmień PIN</button>${META.wFace?'<button class="setbtn" data-act="faceOff">🙂 Wyłącz Face ID</button>':'<button class="setbtn" data-act="faceOn">🙂 Włącz Face ID</button>'}<div class="info" style="margin:-2px 0 10px">Face ID tworzy klucz dostępu „dziennik” w aplikacji Hasła (iOS 18+). PIN działa zawsze jako zapasowy; licznik błędnych prób dotyczy tylko PIN-u.</div>`;
   h+=`<div class="sec">Kopia zapasowa</div><p class="info">Ostatnia kopia: ${S.seen.lastExp?Math.floor((Date.now()-S.seen.lastExp)/864e5)+' d temu':'nigdy'}</p><button class="setbtn" data-act="exp">Eksportuj zaszyfrowaną kopię</button><button class="setbtn" data-act="imp">Importuj kopię</button>`;
   h+=`<div class="sec">Strefa ryzyka</div><button class="setbtn danger" data-act="wipeAll">Usuń wszystkie dane</button>`;
-  h+=`<div class="info">Dane są tylko na tym urządzeniu, zaszyfrowane AES-256-GCM kluczem z PIN-u (PBKDF2, ${ITER.toLocaleString('pl-PL')} iteracji). Aplikacja nie ma dostępu do sieci. Wersja: v75.<br>Sesji: ${S.sessions.length} · zdarzeń: ${S.events.length} · przedmiotów: ${S.items.length}</div>`;
+  h+=`<div class="info">Dane są tylko na tym urządzeniu, zaszyfrowane AES-256-GCM kluczem z PIN-u (PBKDF2, ${ITER.toLocaleString('pl-PL')} iteracji). Aplikacja nie ma dostępu do sieci. Wersja: v76.<br>Sesji: ${S.sessions.length} · zdarzeń: ${S.events.length} · przedmiotów: ${S.items.length}</div>`;
   $('#view').innerHTML=h;
 }
 
@@ -2609,10 +2609,10 @@ function cgLock(relock){const C=cg();if(!catOn('K'))return toast('Włącz katego
      ${[['ok1','Skóra czysta i sucha, bez otarć i zaczerwienień'],['ok2','Pierścień: palec wchodzi pod niego, nic nie uciska'],['ok3','Kolor i czucie normalne po 2–3 minutach w klatce']].map(([k,l])=>`<button class="chk${w[k]?' on':''}" data-x="t" data-v="${k}">${w[k]?'☑':'☐'} ${l}</button>`).join('')}
      <button class="save" data-x="n1"${w.ok1&&w.ok2&&w.ok3?'':' disabled style="opacity:.4"'}>Dalej</button>`;
     if(w.st===1)return `<div class="grab"></div><h3>🔑 Nowy szyfr kasetki</h3><p class="hint">Kluczyk leży w otwartej kasetce. Ustaw dokładnie ten szyfr, zamknij kasetkę i rozkręć pokrętła. Szyfr znika z ekranu — od teraz zna go tylko pan.</p>
-     <div class="vcode">${code}</div><span class="f">WPISZ USTAWIONY SZYFR (KONTROLA POMYŁKI)</span><input data-k="in" inputmode="numeric" maxlength="${C.digits}" value="${esc(w.in)}"><button class="save" data-x="n2">Kasetka zamknięta</button><p class="hint">Liczba cyfr kasetki: <button class="link" data-x="dg">${C.digits} — zmień</button></p>`;
+     ${C.code?`<div class="vrow"><div><small>poprzedni</small><div class="vcode">${esc(C.code)}</div></div><div><small>nowy</small><div class="vcode">${code}</div></div></div>`:`<div class="vcode">${code}</div>`}<span class="f">WPISZ USTAWIONY SZYFR (KONTROLA POMYŁKI)</span><input data-k="in" inputmode="numeric" maxlength="${C.digits}" value="${esc(w.in)}"><button class="save" data-x="n2">Kasetka zamknięta</button><p class="hint">Liczba cyfr kasetki: <button class="link" data-x="dg">${C.digits} — zmień</button></p>`;
     return '';},
   (x,v,r)=>{if(x==='t'){w[v]=!w[v];r();}else if(x==='n1'){w.st=1;r();}else if(x==='dg'){C.digits=C.digits===4?3:C.digits===3?5:4;save();closeSheet();cgLock(relock);}
-    else if(x==='n2'){if(w.in!==code)return toast('Szyfr się nie zgadza. Sprawdź kasetkę.');C.code=code;C.grant=null;if(C.useSeal&&!w.sealed){w.sealed=1;return sealSet(()=>onClickFinish());}onClickFinish();}
+    else if(x==='n2'){if(w.in!==code)return toast('Szyfr się nie zgadza. Sprawdź kasetkę.');if(C.code&&C.code!==code)C.prev=C.code;C.code=code;C.grant=null;if(C.useSeal&&!w.sealed){w.sealed=1;return sealSet(()=>onClickFinish());}onClickFinish();}
     else closeSheet();
   function onClickFinish(){const now=Date.now();
       if(relock){C.clean=null;C.lastClean=now;const s=cgSess();if(s&&s.pauseAt){s.pauses=(s.pauses||[]).concat([[s.pauseAt,now]]);s.pauseAt=null;}C.log.push({at:now,t:'relock'});save();closeSheet();render();showMsg(mpick('cg_relock'),{icon:'cel_cage',sub:'Nowy szyfr zamknięty. Mycie zaliczone · +15 XP'});return;}
