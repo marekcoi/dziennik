@@ -1342,10 +1342,13 @@ function celebrate(then){
 
 let moreO=false;const foldO={};
 function fold(k,lab,sub,html){if(!html)return '';if(foldO[k])return `<div class="fopen">${html}<button class="fclose" data-act="fold" data-v="${k}">▴ zwiń</button></div>`;return `<button class="frow" data-act="fold" data-v="${k}"><span>${esc(lab)}</span><small>${esc(sub||'')}</small><b>›</b></button>`;}
-function stBar(g){const st=status(),c=[];c.push(`<span class="stc${g.todayDone?' ok':''}">🔥 <b>${g.streak}</b> ${g.streak===1?'dzień':'dni'}</span>`);
+function cgRehide(){const C=cg(),ks=cgSess();if(!C.v83){C.v83=Date.now();save();}if(!C.hc||!ks||C.rehid===ks.id||ks.start>=C.v83)return;const st=KST[C.stage],now=Date.now(),old=C.target,mf={okrutny:0.8,glodny:0.5,laskawy:0.25}[mood()]||0.5,f=(mf+0.45)%1,lo=ks.start+st.a*36e5,hi=ks.start+st.b*1.5*36e5;
+  let t=lo+f*(hi-lo);if(Math.abs(t-old)<60*6e4)t=t+(t-lo>hi-t?-1:1)*90*6e4;if(!st.night){const cap=new Date(now);cap.setHours(22,30,0,0);t=Math.min(t,cap.getTime());}t=Math.max(t,lo,now+30*6e4);
+  C.target=Math.round(t/6e4)*6e4;C.rehid=ks.id;C.log.push({at:now,t:'rehide'});save();}
+function stBar(g){if(catOn('K')&&caged())cgRehide();const st=status(),c=[];c.push(`<span class="stc${g.todayDone?' ok':''}">🔥 <b>${g.streak}</b> ${g.streak===1?'dzień':'dni'}</span>`);
   if(catOn('E'))c.push(`<span class="stc">⏳ <b>${st.streak}</b> d bez ${esc(alias('E'))}</span>`);
   if(mOn())c.push(`<span class="stc">⚡ <b>${tension()}</b>%</span>`);
-  if(catOn('K')&&caged()){const C=cg();c.push(`<span class="stc cg">🔒 ${C.target>Date.now()?'do <b>'+hmd(C.target)+'</b>':'<b>pan decyduje</b>'}</span>`);}
+  if(catOn('K')&&caged()){const C=cg();const ks=cgSess();c.push(`<span class="stc cg">🔒 ${C.hc?'<b>'+dur(Date.now()-(ks?ks.start:Date.now()))+'</b> · koniec zna pan':C.target>Date.now()?'do <b>'+hmd(C.target)+'</b>':'<b>pan decyduje</b>'}</span>`);}
   return `<div class="stbar">${c.join('')}</div>`;}
 function renderNow(){
   const act=S.sessions.filter(s=>!s.end).sort((a,b)=>a.start-b.start),d=new Date();
@@ -1601,7 +1604,7 @@ function renderSet(){
   {const C=cg(),L=(C.codes||[]).slice().reverse(),cur=C.code,hide=caged();if(catOn('K'))h+=`<div class="sec">Szyfry kasetki</div><div class="card">${L.length?L.map(x=>`<div class="setrow"><span class="grow"><b class="num" style="font-size:18px;letter-spacing:2px">${x.c===cur&&hide?'••••':esc(x.c)}</b>${x.c===cur?' <small class="hint">aktualny'+(hide?' — ukryty, dopóki jesteś zamknięty':'')+'</small>':''}</span><small class="hint">${x.at?new Date(x.at).toLocaleString('pl-PL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'data nieznana'}<br>${esc(x.src||'')}</small></div>`).join(''):'<p class="hint">Brak zapisanych szyfrów.</p>'}<div class="hint">Wszystkie szyfry, które pan podał. Aktualny jest ukryty, gdy klatka jest zamknięta — klucz ma pan.</div></div>`;}
   h+=`<div class="sec">Kopia zapasowa</div><p class="info">Ostatnia kopia: ${S.seen.lastExp?Math.floor((Date.now()-S.seen.lastExp)/864e5)+' d temu':'nigdy'}</p><button class="setbtn" data-act="exp">Eksportuj zaszyfrowaną kopię</button><button class="setbtn" data-act="imp">Importuj kopię</button>`;
   h+=`<div class="sec">Strefa ryzyka</div><button class="setbtn danger" data-act="wipeAll">Usuń wszystkie dane</button>`;
-  h+=`<div class="info">Dane są tylko na tym urządzeniu, zaszyfrowane AES-256-GCM kluczem z PIN-u (PBKDF2, ${ITER.toLocaleString('pl-PL')} iteracji). Aplikacja nie ma dostępu do sieci. Wersja: v82.<br>Sesji: ${S.sessions.length} · zdarzeń: ${S.events.length} · przedmiotów: ${S.items.length}</div>`;
+  h+=`<div class="info">Dane są tylko na tym urządzeniu, zaszyfrowane AES-256-GCM kluczem z PIN-u (PBKDF2, ${ITER.toLocaleString('pl-PL')} iteracji). Aplikacja nie ma dostępu do sieci. Wersja: v83.<br>Sesji: ${S.sessions.length} · zdarzeń: ${S.events.length} · przedmiotów: ${S.items.length}</div>`;
   $('#view').innerHTML=h;
 }
 
